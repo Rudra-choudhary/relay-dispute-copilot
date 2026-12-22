@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute review · Evaluation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#18273c;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:32px 4%}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:32px;letter-spacing:-1.1px}h2{font-size:20px;letter-spacing:-.5px}
+h3,small{font-size:12px;font-weight:650;letter-spacing:1px;text-transform:uppercase;color:#586779}
+strong{color:#02695e}small{color:#046e65}
+section,article,aside{border:1px solid #dce2e8;background:white;border-radius:14px;overflow:hidden}
+section{margin:18px 0}summary,button,select{cursor:pointer}
+summary{padding:12px 20px;color:#47586b;font-weight:550}
+#stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:18px 20px;border-right:1px solid #e7edf1;border-bottom:1px solid #e7edf1}
+.stat b{display:block;font-size:27px;letter-spacing:-1px}
+.muted,footer{color:#586779;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 20px;border-top:1px solid #edf0f3}
+nav{margin:24px 0 12px}button,select{background:white;border:1px solid #ccd4dd;border-radius:8px;color:inherit;padding:8px 13px;font:inherit}
+button[aria-pressed=true]{background:#17364c;color:white;border-color:#17364c}
+.grid{display:grid;grid-template-columns:32% 1fr;gap:16px;align-items:start}
+aside{max-height:660px;overflow:auto}aside button{display:block;text-align:left;width:100%;border:none;border-bottom:1px solid #e6ebef;border-radius:0;padding:14px 18px}
+aside button[aria-pressed=true]{color:#123d40;background:#e3f4f1;box-shadow:inset 4px 0 #078274}
+aside button span:last-child{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+article{padding:24px}article h2{margin:14px 0 22px}
+.tag{background:#dff5ef;color:#006153;font-size:13px;padding:3px 9px;border-radius:6px;font-weight:600}
+.flag{background:#fff1d8;color:#895309}
+.box{background:#f4f7fa;padding:15px;border-radius:8px;margin:10px 0 20px}
+pre{white-space:pre-wrap;font-size:13px}article summary{padding:9px 0}
+hr{border:0;border-top:1px solid #e6ebef;margin:18px 0}
+footer{margin:20px 0}code{font-size:13px}a{color:#00695d}
+@media(max-width:740px){#stats{grid-template-columns:1fr 1fr}.grid{display:block}aside{max-height:190px;margin-bottom:12px}article{padding:16px}td,th{padding:5px;font-size:13px}.stat{padding:12px}}
+</style>
+<style>
+td:not(:first-child),th:not(:first-child){text-align:right}
+td:last-child{color:#046e65;font-weight:600;background:#f0faf8}
+#stats{grid-template-columns:repeat(3,1fr)}
+.stat:last-child{background:#effaf7}
+#stats b{font-size:36px;letter-spacing:-1.5px}
+summary{color:#00695d}
+.track{background:#dae3ea;border-radius:6px;overflow:hidden;margin:10px 0;height:6px}
+.track div{height:100%;background:#46627d}
+.stat:last-child .track div{background:#087e72}
+aside{max-height:740px}
+article p{overflow-wrap:anywhere}
+@media(max-width:740px){#stats{grid-template-columns:1fr}.stat{padding:10px 16px}#stats b{float:right;font-size:21px}.stat small{display:block}.track{display:none}aside{max-height:165px}td,th{font-size:11px;padding:7px 4px}}
+</style>
+<main>
+<header><div><small>Dispute lab &nbsp; / &nbsp; Model evaluation</small><h1>Payment dispute triage</h1></div><select aria-label="Case set" id="split"></select></header>
+<div id="byline" class="muted"></div>
+<section><div id="stats"></div><details open><summary>Compare performance</summary><table id="table"></table></details></section>
+<div class="muted" id="public"></div>
+<nav><h2>Case explorer</h2><select id="filter" aria-label="Filter disputes"><option>All disputes</option><option>Review changed routing</option><option>Final routing errors</option><option>Missed human review</option><option>Missing citation</option></select></nav>
+<div class="grid"><aside id="list"></aside><article id="detail"></article></div>
+<footer>Each mode uses the same read-only SQL lookup. The reviewed mode reuses the RAG draft and adds a second model call plus evidence checks. Unsupported claims count wrong or unretrieved citation IDs and incorrect SQL fact values per case. Uncited recommendations are measured separately through citation recall. Mean batch wait includes retry delays. Costs are estimates at the listed model rate.</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const names=['No RAG','RAG','RAG + review'],modes=['plain','rag','review']
+const fmt=v=>Array.isArray(v)?v[1]?Math.round(v[0]*100/v[1])+'% ('+v.join('/')+')':'—':v==null?'—':v<.01?'$'+v.toFixed(7):v
+el('byline').textContent=(data.local?'Ollama':'Groq')+'  ·  '+data.model+'  ·  '+data.results.length+' synthetic disputes  ·  '+data.batch+' per batch'
+el('split').innerHTML=Object.keys(data.summary).map(k=>'<option value="'+k+'">'+k+' cases</option>').join('')
+if(data.public){
+ const p=data.public
+ el('public').innerHTML='<strong>Separate CFPB sample</strong> &nbsp; Local retrieval found the expected policy family for '+p.hits+'/'+p.total+' complaints. All '+p.human+' went to a human because SQL records were unavailable. '+p.parsed+' drafts parsed successfully.'
+}
+let selected='D04'
+function render(){
+ const split=el('split').value,tab=data.summary[split]
+ el('stats').innerHTML=modes.map((m,i)=>{
+ const [n,d]=tab[m]['Routing accuracy']
+ return `<div class="stat"><small>${names[i]}</small><b>${Math.round(n/d*100)}%</b><div class="track"><div style="width:${100*n/d}%"></div></div><span class="muted">${n} of ${d} routed correctly</span></div>`
+ }).join('')
+ el('table').innerHTML='<tr><th>Metric</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'</tr>'+Object.keys(tab.plain).map(k=>'<tr><td>'+k+'</td>'+modes.map(m=>'<td>'+fmt(tab[m][k])+'</td>').join('')+'</tr>').join('')
+ const rows=data.results.filter((r,i)=> (split==='All'||(split==='New'?i>=20:i<20))&&[true,r.final!==r.rag.queue,r.final!==r.gold.queue,r.gold.queue==='human'&&r.final!=='human',r.gold.citation&&(!r.verified||r.review.decision!=='ok'||!r.rag.citation)][el('filter').selectedIndex])
+ const r=rows.find(x=>x.case.id===selected)||rows[0]
+ el('list').innerHTML=rows.map(x=>`<button aria-pressed="${x===r}"><span class="line"><b>${esc(x.case.id)}</b><span class="tag ${x.final!==x.gold.queue?'flag':''}">${esc(x.final)}</span></span><span>${esc(x.case.claim)}</span></button>`).join('')
+ if(!r){el('detail').textContent='No disputes match this filter.';return}
+ selected=r.case.id
+ Array.from(el('list').children).forEach((b,i)=>b.onclick=()=>{selected=rows[i].case.id;render()})
+ const d=r.rag,g=r.gold
+ el('detail').innerHTML=`<small>${esc(selected)} &nbsp; / &nbsp; ${esc(r.case.transaction)}</small>
+ <h2>“${esc(r.case.claim)}”</h2>
+ <p>Expected <b>${esc(g.queue)}</b> · Citation <b>${esc(g.citation||'none')}</b></p>
+ <div class="box">No RAG &nbsp; <b>${esc(r.plain.queue)}</b> &nbsp; · &nbsp; RAG &nbsp; <b>${esc(d.queue)}</b> &nbsp; · &nbsp; Final &nbsp; <strong>${esc(r.final)}</strong></div>
+ <h3>RAG draft</h3><p>${esc(d.note)}</p><p>Model evidence &nbsp; <code>${esc(d.fact)}</code></p>
+ <h3>Review</h3><p>${esc(r.final_note)}</p><p>Model verdict &nbsp; <b>${esc(r.review.decision)}</b> · Evidence checks &nbsp; <b>${r.verified?'passed':'unsupported'}</b></p>
+ <details><summary>SQL lookup and model responses</summary><pre>${esc(JSON.stringify(r.tool,null,2))}\n${esc([r.plain.raw,d.raw,r.review.raw].join('\n'))}</pre></details>
+ <hr><h3>Retrieved policies</h3>`+(r.hits.map(i=>{const p=data.policies[i];return `<details ${i===d.citation?'open':''}><summary>[${esc(i)}] &nbsp; ${esc(p.source)}</summary><p>${esc(p.quote)}</p><code>${esc(p.conditions)}</code></details>`}).join('')||'No matching passages.')
+}
+el('split').onchange=el('filter').onchange=()=>{render();el('list').scrollTop=0}
+render()
+</script></html>

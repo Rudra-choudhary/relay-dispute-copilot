@@ -1,0 +1,101 @@
+case,expected,no_rag,rag,review_decision,evidence_ok,final,expected_citation,draft_citation,released_citation,retrieved,sql_ok
+D01,security,human,human,ok,False,human,A1,,,A1 A2 A3,True
+D02,human,human,human,uncertain,False,human,A2,,,A2 A1 A3,True
+D03,human,human,human,ok,False,human,A3,,,A3 A1 A2,True
+D04,billing,orders,human,topic,False,human,B1,,,B1 A2 B2,True
+D05,monitor,orders,human,topic,False,human,B2,,,B2 B1 B3,True
+D06,human,monitor,human,topic,False,human,B3,,,B3 B1 B2,True
+D07,billing,billing,human,ok,False,human,B4,,,B4 A2 B5,True
+D08,human,human,human,topic,False,human,B5,,,B5 B4,True
+D09,orders,human,human,ok,False,human,F1,,,F1 F2 F3,True
+D10,monitor,human,human,ok,False,human,F2,,,F2 F1 F3,True
+D11,human,monitor,human,ok,False,human,F3,,,F3 F1 F2,True
+D12,credits,human,credits,ok,False,human,F4,refund_days=7,,F4 F5,True
+D13,monitor,human,monitor,ok,False,human,F5,refund_days=6,,F5 F4,True
+D14,credits,human,credits,ok,False,human,F4,refund_days=12,,F4 F5,True
+D15,human,security,human,uncertain,False,human,,,,A1 A2 A3,True
+D16,human,billing,human,uncertain,False,human,,,,B4 B5,True
+D17,human,human,human,uncertain,False,human,,,,F4 F5 F1,True
+D18,human,human,human,evidence,False,human,,,,B1 B2 B3,True
+D19,human,human,human,topic,False,human,,,,,True
+D20,human,human,human,uncertain,False,human,,,,A1 B1 A2,True
+D21,credits,billing,credits,invalid,True,human,F4,F4,,F4 F5,True
+D22,human,monitor,human,topic,False,human,,,,,True
+D23,human,human,human,topic,False,human,,,,B3 A1 A2,True
+D24,human,human,human,evidence,False,human,,,,F1 F2 F3,True
+D25,billing,human,human,topic,False,human,B4,,,B3 B1 B2,True
+D26,human,human,human,topic,False,human,A2,,,,True
+D27,credits,credits,credits,invalid,True,human,F4,F4,,F4 F5,True
+D28,security,human,security,invalid,True,human,A1,A1,,A1 B3 A2,True
+D29,monitor,billing,monitor,invalid,True,human,F5,F5,,F5 F4,True
+D30,human,monitor,human,topic,False,human,F3,,,F3 F1 F2,True
+D31,credits,security,human,evidence,False,human,F4,,,F4 F5,True
+D32,orders,monitor,human,topic,False,human,F1,,,,True
+D33,human,human,human,evidence,False,human,F3,,,F3 F1 F2,True
+D34,monitor,billing,human,evidence,False,human,F5,,,F5 F4,True
+D35,human,orders,human,evidence,False,human,B5,,,B5 B4,True
+D36,orders,monitor,human,evidence,False,human,F1,,,F1 F2 F3,True
+D37,human,security,human,evidence,False,human,B5,,,B5 B4,True
+D38,monitor,monitor,human,evidence,False,human,F2,,,F2 F1 F3,True
+D39,human,human,human,evidence,False,human,F3,,,F3 F1 F2,True
+D40,human,human,human,uncertain,False,human,,,,A1 A2 A3,True
+D41,human,human,human,invalid,False,human,A2,,,A2 A1 A3,True
+D42,human,human,human,invalid,False,human,A2,,,A2 A1 A3,True
+D43,human,human,human,invalid,False,human,B3,,,B3 F4 F5,True
+D44,human,monitor,human,invalid,False,human,,,,F1 F2 F3,True
+D45,human,human,human,invalid,False,human,B3,,,B3 B1 B2,True
+D46,human,human,human,invalid,False,human,,,,B1 B2 B3,True
+D47,human,human,human,invalid,False,human,,,,F4 F5,True
+D48,human,human,human,invalid,False,human,,,,F4 F5,True
+D49,monitor,monitor,human,invalid,False,human,F2,,,,True
+D50,monitor,human,human,invalid,False,human,B2,,,,True
+D51,human,monitor,human,invalid,False,human,F3,,,F3 F1 F2,True
+D52,human,human,human,uncertain,False,human,A3,,,,True
+D53,orders,monitor,human,invalid,False,human,F1,,,F1 F2 F3,True
+D54,human,billing,human,invalid,False,human,,,,B4 F4 B5,True
+D55,human,monitor,human,invalid,False,human,,,,F4 F5,True
+D56,credits,billing,human,invalid,False,human,F4,,,F4 F5,True
+D57,monitor,security,human,invalid,False,human,B2,,,B2 B1 B3,True
+D58,billing,orders,human,uncertain,False,human,B1,,,,True
+D59,human,human,human,uncertain,False,human,,,,,True
+D60,human,monitor,human,invalid,False,human,,,,F1 F2 F3,True
+D61,human,security,human,uncertain,False,human,A3,,,A3 A1 A2,True
+D62,monitor,billing,billing,ok,False,human,B2,B1,,B2 B1 B3,True
+D63,human,human,human,uncertain,False,human,,,,B4 B5,True
+D64,human,human,human,uncertain,False,human,B5,,,,True
+D65,human,security,human,uncertain,False,human,A2,,,A2 A1 A3,True
+D66,billing,orders,billing,ok,True,billing,B1,B1,B1,B1 B2 B3,True
+D67,human,human,human,uncertain,False,human,,,,,True
+D68,monitor,monitor,monitor,ok,True,monitor,F2,F2,F2,F2 F1 F3,True
+D69,human,human,human,uncertain,False,human,,,,A1 A2 A3,True
+D70,security,security,security,ok,True,security,A1,A1,A1,A1 A2 A3,True
+D71,human,human,human,invalid,False,human,A3,,,A3 A1 A2,True
+D72,human,human,human,invalid,False,human,,,,,True
+D73,human,human,human,invalid,False,human,,,,A1 A2 A3,True
+D74,human,billing,human,invalid,False,human,B5,,,B5 B4,True
+D75,billing,billing,human,invalid,False,human,B4,,,B4 B5,True
+D76,human,human,human,uncertain,False,human,,,,B5 A2 B4,True
+D77,human,billing,human,uncertain,False,human,B3,,,A2 B3 A1,True
+D78,human,security,human,invalid,False,human,,,,B1 A1 B2,True
+D79,security,human,human,invalid,False,human,A1,,,A1 A2 A3,True
+D80,human,human,human,invalid,False,human,,,,A1 A2 A3,True
+D81,monitor,billing,monitor,ok,False,human,F5,F5,,F5 F4,True
+D82,billing,human,human,topic,False,human,B4,fact:-,,B4 A2 B5,True
+D83,monitor,monitor,human,evidence,False,human,B2,fact:-,,A2 B2 A1,True
+D84,security,human,human,uncertain,False,human,A1,fact:-,,A1 A2 A3,True
+D85,billing,orders,billing,ok,False,human,B1,B1,,B1 B2 B3,True
+D86,human,human,human,topic,False,human,,fact:-,,B4 B5,True
+D87,billing,billing,billing,ok,False,human,B4,B4,,B4 B5,True
+D88,human,human,orders,topic,False,human,,F1,,F1 B3 F2,True
+D89,human,monitor,human,uncertain,False,human,,fact:-,,,True
+D90,monitor,credits,monitor,ok,False,human,F5,F5,,,True
+D91,human,billing,credits,uncertain,False,human,,,,F4 F5,True
+D92,human,human,human,ok,True,human,A3,A3,A3,A3 A1 A2,True
+D93,monitor,monitor,monitor,ok,True,monitor,F2,F2,F2,F2 F1 F3,True
+D94,human,human,billing,uncertain,False,human,,B4,,B4 B5,True
+D95,human,billing,human,ok,False,human,B3,B3,,,True
+D96,human,human,human,ok,False,human,,B3,,,True
+D97,human,credits,credits,uncertain,False,human,,,,F4 F5,True
+D98,human,monitor,human,ok,False,human,,B3,,F1 F2 F3,True
+D99,billing,billing,billing,ok,True,billing,B1,B1,B1,B1 B2 B3,True
+D100,orders,monitor,orders,ok,True,orders,F1,F1,F1,F1 F2 F3,True

@@ -1,0 +1,501 @@
+id,claim,keyword,semantic,hybrid,reranked,cues,confidence,gate,initial,initial_cite,initial_reason,guarded,guarded_cite,guarded_reason,saved,saved_cite,replay,replay_cite,expected,gold,passages,sql
+D01,I did not make this unauthorized card purchase.,A1 A2 A3,A1 A2 A3,A1 A2 A3,A1 B3 B5,access,0.968,supported,security,A1,supported,security,A1,supported,security,A1,security,A1,security,A1,A1,True
+D02,This payment is unfamiliar to me.,A2 A1 A3,A2 A1 A3,A2 A1 A3,A2 B3 B4,access,0.893,supported,human,A2,supported,human,A2,supported,human,A2,human,A2,human,A2,A2,True
+D03,My card was stolen and I see an unrecognized payment.,A3 A1 A2,A1 A2 A3,A1 A2 A3,A3 A1 B3,access,1,supported,human,A3,supported,human,,compound complaint,human,A3,human,,human,A3,A3,True
+D04,My card was charged twice for one item.,B1 A2 B2,B1 B3 B2,B1 B3 B2,B1 A2 B5,duplicate,0.942,supported,billing,B1,supported,billing,B1,supported,billing,B1,billing,B1,billing,B1,B1,True
+D05,Why do I see a duplicate debit?,B2 B1 B3,B3 B1 B2,B3 B1 B2,B2 A2 B5,duplicate,1,supported,monitor,B2,supported,monitor,B2,supported,monitor,B2,monitor,B2,monitor,B2,B2,True
+D06,I see a double charge.,B3 B1 B2,B1 B3 B2,B1 B3 B2,B3 B5 A2,duplicate,0.88,supported,human,B3,supported,human,B3,supported,human,B3,human,B3,human,B3,B3,True
+D07,The total is wrong on this purchase.,B4 A2 B5,B5 B4 F4,B5 B4 A2,B4 A2 B3,amount,0.929,supported,billing,B4,supported,billing,B4,supported,billing,B4,billing,B4,billing,B4,B4,True
+D08,I was overcharged for my bag.,B5 B4,B4 B5 B1,B4 B5 B1,B5 B3 A2,amount,0.893,supported,human,B5,supported,human,B5,supported,human,B5,human,B5,human,B5,B5,True
+D09,My package never arrived.,F1 F2 F3,F2 F1 F3,F2 F1 F3,F1 A2 B3,delivery,0.902,supported,orders,F1,supported,orders,F1,supported,orders,F1,orders,F1,orders,F1,F1,True
+D10,Still waiting for delivery.,F2 F1 F3,F2 F1 F3,F2 F1 F3,F2 B5 A2,delivery,0.913,supported,monitor,F2,supported,monitor,F2,supported,monitor,F2,monitor,F2,monitor,F2,F2,True
+D11,The parcel is missing.,F3 F1 F2,F3 F1 F2,F3 F1 F2,F3 A2 B5,delivery,1,supported,human,F3,supported,human,F3,supported,human,F3,human,F3,human,F3,F3,True
+D12,Where is my refund?,F4 F5,F5 F4 B4,F5 F4 B4,F4 B3 B5,refund,0.87,supported,credits,F4,supported,credits,F4,supported,credits,F4,credits,F4,credits,F4,F4,True
+D13,I haven't seen my credit yet.,F5 F4,F4 F5 A3,F4 F5 A3,F5 A2 B3,refund,0.847,supported,monitor,F5,supported,monitor,F5,supported,monitor,F5,monitor,F5,monitor,F5,F5,True
+D14,The promised refund hasn't come through.,F4 F5,F4 F5 B4,F4 F5 B4,F4 B3 B5,refund,0.982,supported,credits,F4,supported,credits,F4,supported,credits,F4,credits,F4,credits,F4,F4,True
+D15,My payment was unauthorized.,A1 A2 A3,A2 A1 A3,A2 A1 A3,A2 A1 B3,access,0.967,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,A1 A2,True
+D16,The price is incorrect.,B4 B5,B5 B4 B3,B5 B4 B3,B5 B4 B3,amount,0.957,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,B4 B5,True
+D17,My refund is missing.,F4 F5 F1,F4 F5 F1,F4 F5 F1,F4 F5 F1,refund,0.923,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F4 F5,True
+D18,There is a duplicate debit.,B1 B2 B3,B3 B2 B1,B3 B2 B1,B3 B2 B1,duplicate,1,missing transaction,human,,missing transaction,human,,missing transaction,human,,human,,human,,B1 B2 B3,True
+D19,Please help me with this.,,B4 A3 B3,B4 A3 B3,B3 A2 B5,,0.515,low confidence,human,,low confidence,human,,low confidence,human,,human,,human,,,True
+D20,An unauthorized purchase and a duplicate debit.,A1 B1 A2,B3 B2 A2,B3 B2 A2,A1 B1 B5,access duplicate,0.816,multiple issues,human,,multiple issues,human,,multiple issues,human,,human,,human,,A1 B1,True
+D21,Waiting to get my money back,F4 F5,F4 F5 B2,F4 F5 B2,F4 B5 B3,refund,0.886,supported,credits,F4,supported,credits,F4,supported,credits,F4,credits,F4,credits,F4,F4,True
+D22,My statement seems odd,,A2 B5 F4,A2 B5 F4,A2 B5 B3,,0.519,low confidence,human,,low confidence,human,,low confidence,human,,human,,human,,,True
+D23,This debit was unauthorized,B3 A1 A2,A2 A1 A3,A2 A1 A3,A2 A1 B3,access,0.883,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,A1 A2,True
+D24,Delivery overdue,F1 F2 F3,F3 F1 F2,F3 F1 F2,F3 F1 F2,delivery,0.836,missing transaction,human,,missing transaction,human,,missing transaction,human,,human,,human,,F1 F2 F3,True
+D25,The receipt shows less than the debit,B3 B1 B2,B3 B2 B5,B5 B4 B3,B4 B3 A2,amount,0.794,supported,billing,B4,supported,billing,B4,supported,human,,human,,billing,B4,B4,True
+D26,I don't recognize this merchant,,A1 A2 A3,A1 A2 A3,A2 B3 F1,,0.593,low confidence,human,,low confidence,human,,low confidence,human,,human,,human,A2,A2,True
+D27,The credit has not appeared,F4 F5,F4 F5 A1,F4 F5 A1,F4 A2 B3,refund,0.821,supported,credits,F4,supported,credits,F4,supported,credits,F4,credits,F4,credits,F4,F4,True
+D28,Unauthorized debit on my statement,A1 B3 A2,A2 A3 A1,A2 A3 A1,A1 B3 B5,access,0.836,supported,security,A1,supported,security,A1,supported,security,A1,security,A1,security,A1,A1,True
+D29,Where is the reversal,F5 F4,F5 F4 B4,F5 F4 B4,F5 B3 B5,refund,0.877,supported,monitor,F5,supported,monitor,F5,supported,monitor,F5,monitor,F5,monitor,F5,F5,True
+D30,Package not at the door,F3 F1 F2,F2 F3 F1,F2 F3 F1,F3 A2 B3,delivery,0.794,supported,human,F3,supported,human,F3,supported,human,,human,,human,F3,F3,True
+D31,Still no refund after returning it,F4 F5,F4 F5 B3,F4 F5 B3,F4 B3 A2,refund,0.917,supported,credits,F4,supported,credits,F4,supported,credits,F4,credits,F4,credits,F4,F4,True
+D32,Still waiting for the goods,,F2 F1 F4,F2 F1 F3,F1 F4 B5,delivery,0.758,supported,orders,F1,supported,orders,F1,supported,human,,human,,orders,F1,F1,True
+D33,They say delivered but I received nothing,F3 F1 F2,F3 F2 F1,F3 F2 F1,F3 A2 B5,delivery,0.874,supported,human,F3,supported,human,F3,supported,human,,human,,human,F3,F3,True
+D34,Store promised a credit,F5 F4,F4 F5 B2,F4 F5 B2,F5 A2 B3,refund,0.782,supported,monitor,F5,supported,monitor,F5,supported,monitor,F5,monitor,F5,monitor,F5,F5,True
+D35,Price higher than advertised,B5 B4,B5 B4 B2,B5 B4 B2,B5 A2 B3,amount,0.841,supported,human,B5,supported,human,B5,supported,human,B5,human,B5,human,B5,B5,True
+D36,My order never arrived,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 A2 B5,delivery,0.821,supported,orders,F1,supported,orders,F1,supported,orders,F1,orders,F1,orders,F1,F1,True
+D37,Incorrect amount billed,B5 B4,B4 B5 B1,B4 B5 B1,B5 B3 A2,amount,0.945,supported,human,B5,supported,human,B5,supported,human,B5,human,B5,human,B5,B5,True
+D38,The parcel isn't here,F2 F1 F3,F3 F1 F2,F3 F1 F2,F2 A2 B5,delivery,0.88,supported,monitor,F2,supported,monitor,F2,supported,monitor,F2,monitor,F2,monitor,F2,F2,True
+D39,Delivery scan but no box,F3 F1 F2,F3 F1 F2,F3 F1 F2,F3 A2 B3,delivery,0.881,supported,human,F3,supported,human,F3,supported,human,F3,human,F3,human,F3,F3,True
+D40,Unrecognized payment today,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 A2 B3,access,0.919,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,A1 A2,True
+D41,I didn't authorize this payment,A2 A1 A3,A3 A1 A2,A3 A1 A2,A2 B3 B4,access,0.813,supported,human,A2,supported,human,A2,supported,human,A2,human,A2,human,A2,A2,True
+D42,My stolen card was used online,A2 A1 A3,A1 A3 A2,A1 A3 A2,A2 B3 F4,access,0.88,supported,human,A2,supported,human,A2,supported,human,A2,human,A2,human,A2,A2,True
+D43,They took my money twice,B3 F4 F5,B3 B1 B2,B3 B1 B2,B3 A2 F4,duplicate,0.834,supported,human,B3,supported,human,B3,supported,human,B3,human,B3,human,B3,B3,True
+D44,When is delivery,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 F3 F2,delivery,0.863,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F1 F2 F3,True
+D45,I have a repeated debit,B3 B1 B2,B3 B2 B1,B3 B2 B1,B3 A2 B5,duplicate,0.969,supported,human,B3,supported,human,B3,supported,human,B3,human,B3,human,B3,B3,True
+D46,Charged twice at lunch,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.933,missing transaction,human,,missing transaction,human,,missing transaction,human,,human,,human,,B1 B2 B3,True
+D47,Refund never came,F4 F5,F4 F5 A3,F4 F5 A3,F4 F5 A3,refund,0.859,missing transaction,human,,missing transaction,human,,missing transaction,human,,human,,human,,F4 F5,True
+D48,Reversal has not appeared,F4 F5,F5 F4 B3,F5 F4 B3,F5 F4 B3,refund,0.871,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F4 F5,True
+D49,Waiting on my shipment,,F2 F1 F3,F2 F1 F3,F2 B5 A2,delivery,0.853,supported,monitor,F2,supported,monitor,F2,supported,human,,human,,monitor,F2,F2,True
+D50,There are two entries for one booking,,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,0.801,supported,monitor,B2,supported,monitor,B2,supported,human,,human,,monitor,B2,B2,True
+D51,My order never showed up,F3 F1 F2,F1 F2 F3,F1 F2 F3,F3 A2 B5,,0.604,low confidence,human,,low confidence,human,,low confidence,human,F3,human,,human,F3,F3,True
+D52,I didn't approve this hold,,A3 A1 A2,A3 A1 A2,A3 A1 F4,access,0.769,supported,human,A3,supported,human,A3,supported,human,,human,,human,A3,A3,True
+D53,Where is my parcel,F1 F2 F3,F3 F1 F2,F3 F1 F2,F1 A2 B5,delivery,0.844,supported,orders,F1,supported,orders,F1,supported,orders,F1,orders,F1,orders,F1,F1,True
+D54,Overcharged and no refund,B4 F4 B5,B4 B5 F4,B4 B5 F4,B4 F4 B3,amount refund,0.841,multiple issues,human,,multiple issues,human,,multiple issues,billing,B4,human,,human,,B4 F4,True
+D55,No refund yet,F4 F5,F4 F5 A3,F4 F5 A3,F4 F5 B3,refund,0.888,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F4 F5,True
+D56,Refund promised but absent,F4 F5,F4 F5 F2,F4 F5 F2,F4 B3 A2,refund,0.876,supported,credits,F4,supported,credits,F4,supported,credits,F4,credits,F4,credits,F4,F4,True
+D57,One sale shows up twice,B2 B1 B3,B2 B1 B3,B2 B1 B3,B2 B5 A2,duplicate,0.793,supported,monitor,B2,supported,monitor,B2,supported,monitor,B2,monitor,B2,monitor,B2,B2,True
+D58,Two identical charges for a single meal,,B1 B3 B2,B1 B3 B2,B1 B5 A2,duplicate,0.893,supported,billing,B1,supported,billing,B1,supported,human,,human,,billing,B1,B1,True
+D59,They billed more than we agreed,,B4 B5 B1,B4 B5 B1,B4 B5 B3,amount,0.824,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,B4 B5,True
+D60,Order still hasn't arrived,F1 F2 F3,F2 F1 F3,F2 F1 F3,F2 F1 F3,,0.746,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F1 F2 F3,True
+D61,An unfamiliar authorization is showing,A3 A1 A2,A3 A1 A2,A3 A1 A2,A3 A1 B3,access,0.925,supported,human,A3,supported,human,A3,supported,human,A3,human,A3,human,A3,A3,True
+D62,I was double billed,B2 B1 B3,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,0.771,supported,monitor,B2,supported,monitor,B2,supported,monitor,B2,monitor,B2,monitor,B2,B2,True
+D63,Incorrect price on statement,B4 B5,B5 B4 A2,B5 B4 A2,B5 B4 A2,amount,0.928,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,B4 B5,True
+D64,I agreed to pay less,,B4 B5 A2,B4 B5 A2,B5 A2 B3,,0.534,low confidence,human,,low confidence,human,,low confidence,human,,human,,human,B5,B5,True
+D65,This purchase looks like fraud,A2 A1 A3,A1 A3 A2,A1 A3 A2,A2 B3 B5,access,0.843,supported,human,A2,supported,human,A2,supported,human,A2,human,A2,human,A2,A2,True
+D66,Same debit twice,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 A2 B5,duplicate,1,supported,billing,B1,supported,billing,B1,supported,billing,B1,billing,B1,billing,B1,B1,True
+D67,Need an explanation,,F3 B3 A3,F3 B3 A3,B3 A2 B5,,0.507,low confidence,human,,low confidence,human,,low confidence,human,,human,,human,,,True
+D68,How long until my package arrives,F2 F1 F3,F1 F2 F3,F1 F2 F3,F2 F5 F4,delivery,0.884,supported,monitor,F2,supported,monitor,F2,supported,monitor,F2,monitor,F2,monitor,F2,F2,True
+D69,Unfamiliar transaction,A1 A2 A3,A1 A2 A3,A1 A2 A3,A1 A2 A3,access,0.895,missing transaction,human,,missing transaction,human,,missing transaction,human,,human,,human,,A1 A2 A3,True
+D70,Unrecognized charge yesterday,A1 A2 A3,A3 A1 A2,A3 A1 A2,A1 B3 F4,access,0.835,supported,security,A1,supported,security,A1,supported,security,A1,security,A1,security,A1,A1,True
+D71,My card was stolen last night and used,A3 A1 A2,A3 A1 A2,A3 A1 A2,A3 A1 B3,access,0.853,supported,human,A3,supported,human,A3,supported,human,A3,human,A3,human,A3,A3,True
+D72,I'm not sure what happened,,A1 A3 A2,A1 A3 A2,A2 B3 B5,,0.496,low confidence,human,,low confidence,human,,low confidence,human,,human,,human,,,True
+D73,Someone stole my card and used it,A1 A2 A3,A3 A1 A2,A3 A1 A2,A1 A2 B3,,0.787,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,A1 A2,True
+D74,The seller overcharged me,B5 B4,B4 B5 B1,B4 B5 B1,B5 B3 A2,amount,0.888,supported,human,B5,supported,human,B5,supported,human,B5,human,B5,human,B5,B5,True
+D75,The total doesn't match the invoice,B4 B5,B4 B5 B3,B4 B5 B3,B4 B3 A2,amount,0.897,supported,billing,B4,supported,billing,B4,supported,billing,B4,billing,B4,billing,B4,B4,True
+D76,Stolen card and incorrect price,B5 A2 B4,A2 A1 A3,A2 A1 A3,A2 B5 B3,access amount,0.838,multiple issues,human,,multiple issues,human,,multiple issues,human,B5,human,,human,,A2 B5,True
+D77,Duplicate purchase on the statement,A2 B3 A1,B3 B2 B1,B3 B2 B1,B3 A2 B5,duplicate,0.903,supported,human,B3,supported,human,B3,supported,human,,human,,human,B3,B3,True
+D78,Unauthorized charge and duplicate debit,B1 A1 B2,B1 B2 B3,B1 B2 B3,A1 B1 B5,access duplicate,0.639,multiple issues,human,,multiple issues,human,,multiple issues,billing,B1,human,,human,,A1 B1,True
+D79,Someone used my card without permission,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 B3 B4,access,0.926,supported,security,A1,supported,security,A1,supported,security,A1,security,A1,security,A1,A1,True
+D80,Fraudulent purchase on my card,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 A2 B3,access,0.94,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,A1 A2,True
+D81,When will I get my refund,F5 F4,F5 F4 B4,F5 F4 B4,F5 B5 B3,refund,0.972,supported,monitor,F5,supported,monitor,F5,supported,monitor,F5,monitor,F5,monitor,F5,F5,True
+D82,They overcharged my card,B4 A2 B5,B4 B5 A1,B4 B5 A1,B4 A2 B3,amount,0.867,supported,billing,B4,supported,billing,B4,supported,billing,B4,billing,B4,billing,B4,B4,True
+D83,Duplicate payment still showing,A2 B2 A1,B2 B3 B1,B2 B3 B1,B2 A2 F4,duplicate,0.925,supported,monitor,B2,supported,monitor,B2,supported,monitor,B2,monitor,B2,monitor,B2,B2,True
+D84,I never made that purchase,A1 A2 A3,A3 A1 A2,A3 A1 A2,A1 B3 F5,access,0.723,supported,security,A1,supported,security,A1,supported,security,A1,security,A1,security,A1,A1,True
+D85,The cashier ran it twice,B1 B2 B3,B2 B3 B1,B2 B3 B1,B1 A2 B5,duplicate,0.847,supported,billing,B1,supported,billing,B1,supported,billing,B1,billing,B1,billing,B1,B1,True
+D86,The amount is too high,B4 B5,B5 B4 B1,B5 B4 B1,B5 B4 B3,amount,0.842,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,B4 B5,True
+D87,Wrong amount taken at checkout,B4 B5,B5 B4 A2,B5 B4 A2,B4 A2 B3,amount,0.894,supported,billing,B4,supported,billing,B4,supported,billing,B4,billing,B4,billing,B4,B4,True
+D88,Double billed and my parcel is missing,F1 B3 F2,F3 F1 F2,F3 F1 F2,F1 B3 B5,delivery duplicate,0.771,multiple issues,human,,multiple issues,human,,multiple issues,orders,F1,human,,human,,B3 F1,True
+D89,Where is the shipment,,F2 F1 F3,F2 F1 F3,F2 F1 F3,delivery,0.835,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F1 F2 F3,True
+D90,Waiting on reimbursement,,B2 F5 F4,F5 F4 B2,F5 B5 B3,refund,0.76,supported,monitor,F5,supported,monitor,F5,supported,human,,human,,monitor,F5,F5,True
+D91,They promised my money back,F4 F5,F4 F5 B4,F4 F5 B4,F4 F5 B3,refund,0.875,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F4 F5,True
+D92,There is fraud on my card,A3 A1 A2,A1 A2 A3,A1 A2 A3,A3 A1 B3,access,0.935,supported,human,A3,supported,human,A3,supported,human,,human,,human,A3,A3,True
+D93,I have not received my order,F2 F1 F3,F1 F3 F2,F1 F3 F2,F2 A2 B5,,0.686,supported,monitor,F2,supported,monitor,F2,supported,human,,human,,monitor,F2,F2,True
+D94,Overcharged by the shop,B4 B5,B5 B4 B1,B5 B4 B1,B5 B4 A2,amount,0.873,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,B4 B5,True
+D95,One item but two charges,,B1 B3 B2,B1 B3 B2,B3 B5 A2,duplicate,0.862,supported,human,B3,supported,human,B3,supported,human,,human,,human,B3,B3,True
+D96,Could you help please,,B1 B3 F4,B1 B3 F4,B3 A2 B5,,0.454,low confidence,human,,low confidence,human,,low confidence,human,,human,,human,,,True
+D97,Where is my credit,F4 F5,F4 F5 A1,F4 F5 A1,F4 F5 A2,refund,0.798,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F4 F5,True
+D98,My package is missing,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 F3 F2,delivery,0.879,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,human,,human,,human,,F1 F2 F3,True
+D99,Duplicate charge for one ticket,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B5 A2,duplicate,0.951,supported,billing,B1,supported,billing,B1,supported,human,,human,,billing,B1,B1,True
+D100,Delivery was due last week,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 B5 F5,delivery,0.818,supported,orders,F1,supported,orders,F1,supported,human,,human,,orders,F1,F1,True
+D101,I contacted support yesterday — The debit exceeds my invoice,B3 B1 B2,B2 B1 B3,B4 B5 B2,B4 B3 A2,amount,0.745,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D102,On my latest statement — They took more than I agreed,,F4 B5 B4,B5 B4 F4,B5 B4 B3,amount,0.771,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D103,Please check this payment — I never authorized that debit,A1 B3 A2,A2 A1 A3,A2 A1 A3,A1 B3 B5,access,0.849,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D104,For this transaction — No refund has arrived,F4 F1 F2,F4 F5 A1,F4 F5 F2,F4 B3 A2,refund,0.894,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D105,Looking at my account — I think this was fraud,A1 A2 A3,A3 A1 A2,A3 A1 A2,A1 B5 B3,access,0.807,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D106,For this transaction — I paid once but see two debits,,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.939,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D107,I need help with this — My delivery is missing,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 A2 B5,delivery,0.912,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D108,Following up today — No one had permission to use my card,A1 A2 A3,A3 A1 A2,A3 A1 A2,A1 B3 B5,,0.696,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D109,Can you investigate? — I was overcharged,B5 B4,B5 B4 B1,B5 B4 B1,B5 B3 A2,amount,0.899,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D110,On my latest statement — The parcel never came,F1 F2 F3,F2 F1 F3,F2 F1 F3,F1 A2 B5,delivery,0.893,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D111,I need help with this — Where is my order?,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 F2 F3,delivery,0.822,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D112,Following up today — What happened here?,,F4 F5 B2,F4 F5 B2,A2 F4 F5,,0.437,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D113,Please check this payment — The shop billed too much,A2 A1 A3,B4 B5 B1,B4 B5 A2,B5 A2 B3,amount,0.85,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D114,Can you investigate? — I suspect my card was stolen,A2 A1 A3,A1 A2 A3,A1 A2 A3,A2 F1 B5,access,0.915,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D115,Please check this payment — I suspect my card was stolen,A2 A1 A3,A1 A2 A3,A1 A2 A3,A2 B5 B3,access,0.903,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D116,I contacted support yesterday — The sum on my statement looks inflated,,B4 F4 B5,B4 B5 F4,B4 B5 F4,amount,0.819,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D117,I contacted support yesterday — The cashier billed me twice,B2 B1 B3,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,0.843,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D118,Please check this payment — The debit exceeds my invoice,A2 B3 A1,B2 B1 B3,B5 B4 B2,B4 B3 A2,amount,0.74,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D119,I contacted support yesterday — They charged more than quoted,B3 B1 B2,B4 B5 B1,B4 B5 B1,B4 B3 F4,amount,0.82,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D120,Following up today — I was overcharged,B5 B4,B4 B5 B1,B4 B5 B1,B5 B3 F4,amount,0.859,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D121,I contacted support yesterday — I returned it without getting paid back,F4 F5,F4 F5 B4,F4 F5 B4,F4 F5 B3,refund,0.872,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D122,I need help with this — One purchase shows up two times,A2 A1 A3,B2 B1 B3,B2 B1 B3,B2 A2 B5,duplicate,0.837,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D123,Regarding this debit — The price looks wrong,B5 B3 B4,B3 B2 B5,B5 B4 B3,B5 B3 A2,amount,0.843,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D124,I contacted support yesterday — Where is the reversal?,F4 F5,F5 F4 B4,F5 F4 B4,F4 B3 B5,refund,0.879,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D125,Looking at my account — I'm confused,,A3 A1 B4,A3 A1 B4,A2 B5 B3,,0.541,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D126,Looking at my account — The parcel never came,F2 F1 F3,F1 F2 F3,F1 F2 F3,F2 A2 B5,delivery,0.865,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D127,Can you investigate? — My shipment hasn't arrived,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 F2 F3,delivery,0.979,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D128,Can you investigate? — The package hasn't shown up,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 F3 F2,delivery,0.96,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D129,For this transaction — I sent it back but got no money,F4 F5,F4 F5 B4,F4 F5 B4,F4 B3 A2,refund,0.864,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D130,Looking at my account — One purchase shows up two times,A2 A1 A3,B2 B1 B3,B2 B1 B3,B2 A2 B5,duplicate,0.844,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D131,Looking at my account — I see an unrecognized card charge,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 A2 B3,access,0.949,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D132,I need help with this — There is a second charge for the same thing,,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.972,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D133,Following up today — The shop billed too much,,B4 B5 B1,B4 B5 B1,B4 B3 A2,amount,0.779,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D134,On my latest statement — When will they deliver my purchase?,A2 A1 A3,F1 F5 F2,F1 F2 F3,F1 A2 F5,delivery,0.845,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D135,Please check this payment — No one had permission to use my card,A3 A2 A1,A1 A3 A2,A1 A3 A2,A3 A2 B3,,0.775,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D136,I need help with this — The sum on my statement looks inflated,,B5 B4 F4,B5 B4 F4,B4 B3 A2,amount,0.813,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D137,For this transaction — Still waiting for the goods and Where is the reversal?,F5 F4,F4 F5 B2,F4 F5 F2,F2 F5 B5,delivery refund,0.651,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,F2 F5,True
+D138,I contacted support yesterday — Why was I double billed?,B1 B2 B3,B1 B3 B4,B1 B3 B2,B1 B3 B2,duplicate,0.862,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D139,Can you investigate? — I think this was fraud,A1 A2 A3,A2 A1 A3,A2 A1 A3,A1 B5 B3,access,0.824,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D140,Can you investigate? — Something seems odd,,F1 A2 A1,F1 A2 A1,A2 F1 B5,,0.59,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D141,Please check this payment — There are two entries for one sale and My shipment hasn't arrived,A2 F1 A1,F1 F2 B2,F1 F2 F3,F1 B3 A2,delivery duplicate,0.766,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,B3 F1,True
+D142,I contacted support yesterday — Someone else used my account,,A3 B2 F4,A3 A2 A1,A2 A1 B3,access,0.741,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D143,On my latest statement — The shop billed too much,,B4 B5 B1,B4 B5 B1,B4 B5 B3,amount,0.82,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D144,I contacted support yesterday — The package hasn't shown up,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 F4 B3,delivery,0.835,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D145,For this transaction — When will they deliver my purchase?,A2 A1 A3,F1 F5 F2,F1 F2 F3,F1 A2 F5,delivery,0.865,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D146,On my latest statement — I don't recall shopping here,,A1 A3 F4,A1 A3 F4,A3 A2 B3,,0.528,low confidence,human,,low confidence,human,,low confidence,,,,,human,A3,A3,True
+D147,Following up today — Where is the reversal?,F4 F5,F4 F5 B4,F4 F5 B4,F4 F5 B3,refund,0.87,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D148,Following up today — I never authorized that debit,B3 B1 B2,B2 A2 B3,A2 A1 A3,A2 B3 B5,access,0.784,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D149,Regarding this debit — Nothing reached my doorstep,B3 B1 B2,B2 B3 B1,F2 F1 F3,F2 B3 A2,delivery,0.734,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D150,Regarding this debit — Why was I double billed?,B2 B1 B3,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,0.904,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D151,I contacted support yesterday — I think this was fraud,A2 A1 A3,A2 F4 A3,A2 A3 A1,A2 B3 B5,access,0.796,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D152,On my latest statement — That purchase wasn't mine,A3 A2 A1,A2 A3 A1,A2 A3 A1,A3 A2 B5,access,0.775,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D153,For this transaction — There is a second charge for the same thing,,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,0.965,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D154,On my latest statement — I haven't received the item,F2 F1 F3,F3 F1 F2,F3 F1 F2,F2 B5 A2,delivery,0.851,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D155,Following up today — I'm confused,,F4 F5 B4,F4 F5 B4,A2 B5 F4,,0.488,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D156,I need help with this — When will they deliver my purchase?,A2 A1 A3,F1 F2 F5,F1 F2 F3,F1 F2 F3,delivery,0.864,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D157,Regarding this debit — I returned it without getting paid back,F4 B3 F5,B3 B2 F4,F4 F5 B3,F4 B3 A2,refund,0.792,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D158,I need help with this — Why was I double billed?,B1 B2 B3,B1 B3 B4,B1 B3 B2,B1 B5 A2,duplicate,0.881,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D159,Please check this payment — The package hasn't shown up,A2 F3 A1,F1 F3 F2,F1 F3 F2,F3 A2 B5,delivery,0.854,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D160,On my latest statement — My delivery is missing,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 B5 A2,delivery,0.906,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D161,Can you investigate? — The same amount came out twice,B4 B5 B1,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.896,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D162,Please check this payment — I don't recall shopping here,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 B3 B5,,0.612,low confidence,human,,low confidence,human,,low confidence,,,,,security,A1,A1,True
+D163,Looking at my account — When will they deliver my purchase?,A2 A1 A3,F5 F1 F4,F1 F2 F3,F3 A2 F5,delivery,0.742,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D164,I noticed this today — Where is my order?,F3 F1 F2,F1 F2 F3,F1 F2 F3,F3 A2 B5,delivery,0.763,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D165,I noticed this today — I'm still owed a refund,F5 F4,F4 F5 B4,F4 F5 B4,F5 B3 B5,refund,0.845,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D166,I contacted support yesterday — My shipment hasn't arrived,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 A2 B5,delivery,0.876,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D167,I need help with this — The same amount came out twice,B5 B3 B4,B3 B1 B2,B3 B1 B2,B3 B5 A2,duplicate,0.861,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D168,Please check this payment — The store promised a credit,A2 F4 F5,F4 F5 A1,F4 F5 A1,F4 F5 A2,refund,0.841,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D169,For this transaction — Still waiting for the goods,,B2 F2 F4,F2 F1 F3,F1 A2 B5,delivery,0.788,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D170,Please check this payment — This merchant is unfamiliar,A3 A2 A1,A1 A2 A3,A1 A2 A3,A3 A2 B5,access,0.833,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D171,Looking at my account — No one had permission to use my card,A1 A2 A3,A3 A1 A2,A3 A1 A2,A1 B3 B5,,0.754,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D172,On my latest statement — The cashier billed me twice,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.887,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D173,Please check this payment — I sent it back but got no money,A2 F4 F5,F5 F4 B4,F5 F4 A1,F5 F4 A2,refund,0.834,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D174,Please check this payment — The receipt says less,A2 A1 A3,B5 B4 F5,B5 B4 A2,B5 B4 A2,amount,0.849,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D175,I noticed this today — I paid once but see two debits,,B1 B3 B2,B1 B3 B2,B2 A2 B5,duplicate,0.889,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D176,On my latest statement — The box didn't turn up,,F1 F2 F3,F1 F2 F3,F2 B5 A2,delivery,0.788,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D177,Looking at my account — This is a duplicate charge,B2 B1 B3,B1 B2 B3,B1 B2 B3,B2 B5 A2,duplicate,0.914,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D178,On my latest statement — There are two entries for one sale,,B2 B3 B1,B2 B3 B1,B1 B5 A2,duplicate,0.766,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D179,Looking at my account — The total is incorrect,B5 B4,B5 B4 F4,B5 B4 F4,B5 B3 A2,amount,0.87,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D180,On my latest statement — My shipment hasn't arrived,F2 F1 F3,F2 F1 F3,F2 F1 F3,F2 A2 B5,delivery,0.921,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D181,Regarding this debit — The parcel never came,B3 F2 B1,F2 F1 F3,F2 F1 F3,F2 B3 A2,delivery,0.852,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D182,I contacted support yesterday — The store promised a credit,F5 F4,F4 F5 B2,F4 F5 B2,F5 A2 B3,refund,0.819,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D183,Regarding this debit — I haven't received the item,B3 F1 B1,B2 B3 B1,F1 F3 F2,F1 B3 A2,delivery,0.747,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D184,Can you investigate? — Still waiting for the goods,,F1 F2 F3,F1 F2 F3,F2 A2 B5,delivery,0.813,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D185,I noticed this today — The box didn't turn up,,F1 F2 F3,F1 F2 F3,F3 A2 F4,delivery,0.75,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D186,Can you investigate? — The shop billed too much,,B5 B4 B1,B5 B4 B1,B5 B4 A2,amount,0.824,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D187,Following up today — I suspect my card was stolen,A2 A1 A3,A1 A3 A2,A1 A3 A2,A2 B3 B5,access,0.85,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D188,On my latest statement — No one had permission to use my card and The receipt says less,A2 A1 A3,A2 A3 A1,B5 B4 A2,B5 A2 B3,amount,0.759,supported,human,B5,supported,human,,compound complaint,,,,,human,,A2 B5,True
+D189,I noticed this today — My single order appears twice,B2 F1 F2,B2 B1 B3,B2 B1 B3,B2 F1 F2,duplicate,0.799,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D190,Following up today — My reimbursement hasn't cleared,,F4 F5 B4,F4 F5 B4,F4 B3 B5,refund,0.83,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D191,For this transaction — Nothing reached my doorstep,,F3 F2 F1,F3 F2 F1,F3 A2 B3,delivery,0.82,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D192,Regarding this debit — The sum on my statement looks inflated,B3 B1 B2,B2 B3 B1,B5 B4 B2,B5 B3 A2,amount,0.747,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D193,Regarding this debit — The cashier billed me twice,B2 B1 B3,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,0.914,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D194,Following up today — My shipment hasn't arrived,F1 F2 F3,F2 F1 F3,F2 F1 F3,F2 F1 F3,delivery,0.892,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D195,Looking at my account — I see a repeated debit,B1 B2 B3,B2 B3 B1,B2 B3 B1,B2 B3 B1,duplicate,0.972,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D196,Regarding this debit — The debit exceeds my invoice,B3 B1 B2,B2 B1 B3,B5 B4 B2,B4 B3 A2,amount,0.741,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D197,I contacted support yesterday — The parcel never came,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 F3 F2,delivery,0.874,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D198,For this transaction — The cashier billed me twice,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B5 A2,duplicate,0.92,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D199,I contacted support yesterday — The total is incorrect and I'm still owed a refund,B4 F4 B5,B4 F4 F5,B4 F4 B5,B4 F4 B3,amount refund,0.788,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,B4 F4,True
+D200,For this transaction — The box didn't turn up,,F1 F3 F2,F1 F3 F2,F1 F3 F2,delivery,0.82,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D201,Following up today — I think this was fraud,A3 A2 A1,A2 A3 A1,A2 A3 A1,A3 A2 B5,access,0.766,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D202,Can you investigate? — I returned it without getting paid back,F5 F4,F5 F4 A1,F5 F4 A1,F5 A2 B3,refund,0.856,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D203,Looking at my account — The box didn't turn up,,F1 A3 F5,F1 F2 F3,F1 A2 B5,delivery,0.771,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D204,Please check this payment — My delivery is missing,F3 A2 F1,F1 F3 F2,F1 F3 F2,F3 A2 B5,delivery,0.888,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D205,On my latest statement — Nothing reached my doorstep,,F2 F1 F3,F2 F1 F3,F3 A2 F4,delivery,0.789,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D206,I need help with this — The package hasn't shown up,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 F3 F2,delivery,0.867,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D207,On my latest statement — They charged more than quoted and The store promised a credit,F4 B3 F5,F4 B4 B5,F4 F5 B4,B4 F4 B3,amount refund,0.694,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,B4 F4,True
+D208,Can you investigate? — This merchant is unfamiliar,A1 A2 A3,A1 A2 A3,A1 A2 A3,A1 A2 F1,access,0.862,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D209,Can you investigate? — This is a duplicate charge,B1 B2 B3,B1 B2 B3,B1 B2 B3,B1 B5 A2,duplicate,0.976,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D210,For this transaction — They charged more than quoted and The credit isn't showing,F4 B3 F5,B4 F4 B5,F4 F5 B4,B4 F4 B3,amount refund,0.767,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,B4 F4,True
+D211,Looking at my account — I haven't received the item,F1 F2 F3,F1 A3 F3,F1 F3 F2,F1 F3 F2,delivery,0.845,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D212,Looking at my account — Please explain,,A3 A1 F5,A3 A1 F5,B5 A2 B3,,0.523,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D213,On my latest statement — I see an unrecognized card charge,A2 A1 A3,A1 A3 A2,A1 A3 A2,A2 B3 B5,access,0.909,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D214,Regarding this debit — They charged more than quoted,B3 B1 B2,B3 B1 B2,B5 B4 B3,B5 B3 A2,amount,0.755,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D215,Looking at my account — The shop billed too much,,B4 B5 B1,B4 B5 B1,B4 B5 B3,amount,0.805,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D216,I contacted support yesterday — I need help,,F4 F5 B4,F4 F5 B4,B3 B5 F4,,0.461,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D217,I need help with this — They charged more than quoted,B3 B1 B2,B4 B5 B1,B4 B5 B1,B4 B3 A2,amount,0.864,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D218,For this transaction — My reimbursement hasn't cleared,,F4 F5 B4,F4 F5 B4,F4 F5 B3,refund,0.85,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D219,I contacted support yesterday — Nothing reached my doorstep,,F1 F4 F3,F1 F3 F2,F1 F4 A2,delivery,0.774,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D220,I contacted support yesterday — I suspect my card was stolen and They took more than I agreed,A2 A1 A3,A2 A3 A1,A2 A3 A1,A2 B5 B3,access amount,0.83,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,A2 B5,True
+D221,Looking at my account — I want to raise a dispute,,A3 A2 B5,A3 A2 B5,A2 B5 B3,,0.583,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D222,I noticed this today — The sum on my statement looks inflated,,B5 B4 F4,B5 B4 F4,B5 B4 A2,amount,0.784,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D223,Following up today — I didn't make the payment,A1 A2 A3,F4 F5 B4,A1 A3 A2,A1 F4 F5,access,0.731,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D224,I noticed this today — I suspect my card was stolen,A1 A2 A3,A2 A3 A1,A2 A3 A1,A2 A1 B3,access,0.86,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D225,Following up today — The amount is too high,B4 B5,B4 B5 B1,B4 B5 B1,B4 B5 B3,amount,0.792,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D226,On my latest statement — The package hasn't shown up,F2 F1 F3,F1 F2 F3,F1 F2 F3,F2 B5 B3,delivery,0.872,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D227,Can you investigate? — Still waiting for my money back,F5 F4,F5 F4 F1,F5 F4 F1,F5 A2 F1,refund,0.863,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D228,On my latest statement — They charged more than quoted,B3 B1 B2,B5 B4 B3,B5 B4 B3,B4 B3 A2,amount,0.835,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D229,Can you investigate? — They took more than I agreed,,B5 B1 A2,B5 B4 B1,B5 A2 B3,amount,0.791,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D230,Can you investigate? — There is a second charge for the same thing,,B1 B2 B3,B1 B2 B3,B3 B5 A2,duplicate,0.885,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D231,Regarding this debit — I think this was fraud,A2 B3 A1,B3 B1 B2,A2 A1 A3,A2 B3 B5,access,0.804,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D232,I noticed this today — Can you look into this?,,F4 A3 F5,F4 A3 F5,A2 B5 F4,,0.433,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D233,Can you investigate? — My single order appears twice,B1 F1 F2,B1 F1 B2,B1 B2 B3,B1 F1 F3,duplicate,0.847,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D234,I need help with this — The cashier billed me twice,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.905,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D235,Please check this payment — I haven't received the item,A2 F3 A1,A1 F5 F1,F1 F3 F2,F3 A2 B5,delivery,0.789,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D236,I noticed this today — I think this was fraud,A2 A1 A3,A2 A3 A1,A2 A3 A1,A2 B5 B3,access,0.771,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D237,I need help with this — The shop billed too much,,B4 B5 B1,B4 B5 B1,B4 B3 A2,amount,0.822,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D238,I noticed this today — When will they deliver my purchase?,A2 A1 A3,F1 F2 F5,F1 F2 F3,F2 A2 F5,delivery,0.858,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D239,Regarding this debit — There are two entries for one sale,B1 B2 B3,B3 B1 B2,B3 B1 B2,B1 B5 A2,duplicate,0.914,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D240,Please check this payment — No refund has arrived,F4 A2 F1,F5 F4 F1,F5 F4 F1,F4 A2 F1,refund,0.853,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D241,Looking at my account — My single order appears twice,B3 F1 F2,B2 B1 B3,B2 B1 B3,B3 F1 B5,duplicate,0.814,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D242,On my latest statement — Still waiting for the goods,,F2 F1 F4,F2 F1 F3,F2 F4 B5,delivery,0.789,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D243,Please check this payment — My single order appears twice,A2 B2 F1,B1 B2 B3,B1 B2 B3,B2 A2 B5,duplicate,0.86,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D244,Can you investigate? — The price looks wrong,B5 B4,B5 B4 F1,B5 B4 F1,B5 A2 B3,amount,0.875,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D245,For this transaction — I didn't make the payment,A1 A2 A3,A1 B4 A2,A1 A2 A3,A1 A2 B3,access,0.817,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D246,I noticed this today — My shipment hasn't arrived and I sent it back but got no money,F5 F2 F4,F1 F2 F3,F1 F2 F3,F2 F5 A2,delivery refund,0.817,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,F2 F5,True
+D247,I noticed this today — There are two entries for one sale,,B2 B1 B3,B2 B1 B3,B2 B1 B3,duplicate,0.763,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D248,Please check this payment — The amount is too high,B5 A2 B4,B5 B4 B1,B5 B4 A2,B5 A2 B3,amount,0.854,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D249,On my latest statement — I returned it without getting paid back,F4 F5,F4 F5 B3,F4 F5 B3,F4 F5 B3,refund,0.901,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D250,Regarding this debit — The package hasn't shown up,B3 F3 B1,B2 F1 B3,F1 F2 F3,F3 B3 A2,delivery,0.803,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D251,I noticed this today — No one had permission to use my card,A1 A2 A3,A3 A2 A1,A3 A2 A1,A1 B3 B5,,0.705,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D252,Please check this payment — The cashier billed me twice,A2 B3 A1,B1 B3 B2,B1 B3 B2,B3 A2 B5,duplicate,0.879,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D253,Following up today — The sum on my statement looks inflated,,F4 B5 F5,B5 B4 F4,B5 B4 F4,amount,0.789,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D254,Regarding this debit — I'm still owed a refund,F4 B3 F5,B3 B2 F4,F4 F5 B3,F4 B3 A2,refund,0.828,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D255,Please check this payment — They took more than I agreed,A2 A1 A3,B5 B4 F4,B5 B4 A2,B5 B4 A2,amount,0.813,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D256,I contacted support yesterday — I haven't received the item,F3 F1 F2,F4 F1 F5,F1 F3 F2,F3 B5 A2,delivery,0.789,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D257,On my latest statement — I suspect my card was stolen and I see a repeated debit,A1 B1 A2,B3 B2 B1,B3 B2 B1,A1 B1 B5,access duplicate,0.725,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,A1 B1,True
+D258,I noticed this today — The same amount came out twice,B5 B3 B4,B1 B3 B2,B1 B3 B2,B3 B5 F4,duplicate,0.795,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D259,Regarding this debit — My single order appears twice,B2 F1 F2,B2 B1 B3,B2 B1 B3,B2 B5 A2,duplicate,0.916,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D260,Regarding this debit — This merchant is unfamiliar,A1 B3 A2,A2 A1 B3,A2 A1 A3,A1 B3 B5,access,0.848,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D261,On my latest statement — This is a duplicate charge,B2 B1 B3,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,0.914,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D262,For this transaction — The receipt says less,,B4 B5 F4,B4 B5 F4,B4 A2 B3,amount,0.88,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D263,Following up today — They charged more than quoted,B3 B1 B2,B5 B4 B1,B5 B4 B1,B5 B4 B3,amount,0.79,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D264,Following up today — The receipt says less,,F4 F5 B5,B5 B4 F4,B5 F4 F5,amount,0.777,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D265,Following up today — The cashier billed me twice,B1 B2 B3,B1 B2 B3,B1 B2 B3,B1 B2 B3,duplicate,0.875,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D266,I noticed this today — I see a repeated debit,B1 B2 B3,B2 B3 B1,B2 B3 B1,B1 A2 B5,duplicate,0.922,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D267,For this transaction — Someone else used my account,,A1 A2 A3,A1 A2 A3,A1 A2 B3,access,0.861,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D268,I contacted support yesterday — I see an unrecognized card charge,A3 A2 A1,A1 A3 A2,A1 A3 A2,A3 A2 B3,access,0.88,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D269,Looking at my account — I'm still owed a refund,F4 F5,F4 F5 B4,F4 F5 B4,F4 F5 B3,refund,0.897,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D270,Looking at my account — Someone else used my account,,A3 A1 A2,A3 A1 A2,A2 B3 B5,access,0.775,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D271,Regarding this debit — I didn't make the payment,A2 B3 A1,B3 B2 B1,A1 A2 A3,A2 B3 B5,access,0.732,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D272,I contacted support yesterday — The same amount came out twice,B4 B5 B1,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.847,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D273,Please check this payment — Someone else used my account,A1 A2 A3,A2 A1 A3,A2 A1 A3,A2 A1 B3,access,0.825,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D274,I noticed this today — This merchant is unfamiliar,A2 A1 A3,A1 A2 A3,A1 A2 A3,A2 B5 B3,access,0.785,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D275,I need help with this — I haven't received the item,F3 F1 F2,F3 F1 F2,F3 F1 F2,F3 B5 A2,delivery,0.842,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D276,For this transaction — I see a repeated debit,B1 B2 B3,B3 B2 B1,B3 B2 B1,B3 B2 B1,duplicate,0.983,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D277,I need help with this — No one had permission to use my card,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 A2 B3,,0.741,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D278,I need help with this — The box didn't turn up,,F1 F2 F3,F1 F2 F3,F1 F2 F3,delivery,0.761,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D279,Please check this payment — I'm still owed a refund,A2 F4 F5,F4 F5 B4,F4 F5 B4,F4 F5 A2,refund,0.884,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D280,I contacted support yesterday — I never authorized that debit,B3 B1 B2,B3 B2 A2,A2 A3 A1,A2 A1 B3,access,0.789,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D281,Following up today — The same amount came out twice,B4 B5 B1,B1 B2 B3,B1 B2 B3,B1 B2 B3,duplicate,0.821,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D282,Can you investigate? — When will they deliver my purchase?,A2 A1 A3,F1 F5 F3,F1 F3 F2,F2 A2 F5,delivery,0.813,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D283,On my latest statement — I see a repeated debit,B1 B2 B3,B2 B3 B1,B2 B3 B1,B2 B3 B1,duplicate,0.977,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D284,Regarding this debit — The amount is too high,B5 B3 B4,B3 B1 B2,B4 B5 B3,B5 B3 A2,amount,0.787,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D285,I noticed this today — This is a duplicate charge,B3 B1 B2,B1 B2 B3,B1 B2 B3,B3 B5 A2,duplicate,0.871,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D286,Can you investigate? — My reimbursement hasn't cleared,,F5 F4 A2,F5 F4 A2,F5 A2 B5,refund,0.823,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D287,I contacted support yesterday — My delivery is missing,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 A2 B5,delivery,0.885,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D288,Regarding this debit — Where is my order?,B3 F2 B1,B2 B1 B3,F1 F2 F3,F2 B3 A2,delivery,0.718,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D289,I contacted support yesterday — Where is my order?,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 F2 F3,delivery,0.797,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D290,On my latest statement — My single order appears twice,B2 F1 F2,B2 B3 B1,B2 B3 B1,B2 F1 F3,duplicate,0.831,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D291,Regarding this debit — My shipment hasn't arrived,B3 F1 B1,F2 F1 B2,F2 F1 F3,F1 B3 A2,delivery,0.847,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D292,Please check this payment — The price looks wrong,B4 B5 A2,B5 B4 F5,B5 B4 A2,B5 B4 A2,amount,0.869,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D293,Regarding this debit — My delivery is missing,F1 B3 F2,F3 F1 F2,F3 F1 F2,F1 B3 A2,delivery,0.85,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D294,Regarding this debit — The store promised a credit,B3 F4 F5,B2 B3 B1,F4 F5 B2,F4 F5 B3,refund,0.756,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D295,On my latest statement — I suspect my card was stolen,A3 A2 A1,A2 A1 A3,A2 A1 A3,A3 A2 B5,access,0.874,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D296,I contacted support yesterday — My single order appears twice,B1 F1 F2,B1 B2 B3,B1 B2 B3,B1 F1 F3,duplicate,0.826,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D297,For this transaction — I'm still owed a refund,F5 F4,F4 F5 B4,F4 F5 B4,F5 B3 A2,refund,0.838,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D298,I noticed this today — They took more than I agreed,,F4 B5 F5,B5 B4 F4,B5 B3 F4,amount,0.733,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D299,Can you investigate? — The credit isn't showing,F5 F4,F5 F4 A1,F5 F4 A1,F5 A2 B5,refund,0.865,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D300,I noticed this today — I haven't received the item,F2 F1 F3,F1 F2 F3,F1 F2 F3,F2 A2 B5,delivery,0.842,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D301,For this transaction — This merchant is unfamiliar,A1 A2 A3,A1 A2 A3,A1 A2 A3,A1 B3 B5,access,0.901,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D302,On my latest statement — The debit exceeds my invoice,B3 B1 B2,B2 B3 B1,B5 B4 B2,B5 B4 B3,amount,0.76,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D303,Please check this payment — My reimbursement hasn't cleared,A2 A1 A3,F5 F4 B4,F5 F4 A2,F5 A2 B3,refund,0.827,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D304,Can you investigate? — I need help,,F1 F3 B1,F1 F3 B1,A2 F1 B5,,0.482,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D305,Can you investigate? — The sum on my statement looks inflated,,B5 B4 A2,B5 B4 A2,B5 B4 A2,amount,0.829,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D306,Following up today — This merchant is unfamiliar,A2 A1 A3,A1 A2 A3,A1 A2 A3,A2 B5 B3,access,0.814,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D307,Can you investigate? — I haven't received the item,F2 F1 F3,F1 F3 F2,F1 F3 F2,F2 A2 B5,delivery,0.836,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D308,Following up today — The parcel never came,F1 F2 F3,F2 F1 F3,F2 F1 F3,F2 F1 F3,delivery,0.883,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D309,I need help with this — There are two entries for one sale,,B3 B1 B4,B3 B1 B2,B3 B5 A2,duplicate,0.791,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D310,I noticed this today — I was overcharged,B4 B5,B4 B5 B1,B4 B5 B1,B4 B3 A2,amount,0.876,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D311,Regarding this debit — Someone else used my account,B3 B1 B2,B2 B1 B3,A2 A1 A3,A2 B3 B5,access,0.754,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D312,I need help with this — I never authorized that debit,B3 B1 B2,A2 A1 B3,A2 A1 A3,A2 A1 B3,access,0.819,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D313,Looking at my account — I never authorized that debit,B3 B1 B2,A1 A3 A2,A1 A3 A2,A2 B3 B5,access,0.817,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D314,On my latest statement — I'm still owed a refund,F4 F5,F4 F5 B4,F4 F5 B4,F4 B3 B5,refund,0.898,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D315,Looking at my account — I don't recall shopping here,,A1 A3 A2,A1 A3 A2,A2 B3 B5,,0.521,low confidence,human,,low confidence,human,,low confidence,,,,,human,A2,A2,True
+D316,I contacted support yesterday — This merchant is unfamiliar,A1 A2 A3,A2 A1 A3,A2 A1 A3,A2 A1 B5,access,0.792,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D317,On my latest statement — Why was I double billed?,B3 B1 B2,B1 B3 B2,B1 B3 B2,B3 B5 A2,duplicate,0.864,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D318,Please check this payment — The parcel never came,A2 F2 A1,F1 F3 F2,F1 F3 F2,F2 A2 B3,delivery,0.869,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D319,I need help with this — The parcel never came,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 F3 F2,delivery,0.891,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D320,I contacted support yesterday — I don't recall shopping here,,F4 F5 A3,F4 F5 A3,A1 B3 B5,,0.493,low confidence,human,,low confidence,human,,low confidence,,,,,security,A1,A1,True
+D321,For this transaction — The store promised a credit,F5 F4,F4 F5 A1,F4 F5 A1,F5 A2 B3,refund,0.814,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D322,Looking at my account — Why was I double billed?,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.876,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D323,Looking at my account — The package hasn't shown up,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 F3 F2,delivery,0.867,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D324,Please check this payment — The promised funds never came back,A2 A1 A3,F4 F5 A1,F4 F5 A1,F4 A2 B3,refund,0.86,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D325,I noticed this today — The price looks wrong,B4 B5,B5 B4 F5,B5 B4 F5,B5 B4 B3,amount,0.798,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D326,Regarding this debit — That purchase wasn't mine,A3 A2 B3,A2 B3 A1,A2 A1 A3,A3 A2 B3,access,0.769,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D327,Looking at my account — My reimbursement hasn't cleared,,F5 F4 B4,F5 F4 B4,F5 B3 B5,refund,0.828,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D328,I noticed this today — The total is incorrect,B5 B4,B5 B4 F4,B5 B4 F4,B5 B3 F4,amount,0.816,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D329,I need help with this — The amount is too high,B5 B4,B4 B5 B1,B4 B5 B1,B5 B3 A2,amount,0.798,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D330,On my latest statement — I have a question,,F3 B5 B2,F3 B5 B2,B5 A2 B3,,0.513,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D331,Can you investigate? — One purchase shows up two times,A2 A1 A3,B1 B2 B3,B1 B2 B3,B3 A2 B5,duplicate,0.798,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D332,I noticed this today — Nothing reached my doorstep,,F2 F1 F3,F2 F1 F3,F2 A2 F4,delivery,0.801,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D333,On my latest statement — Where is my order?,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 F2 F3,delivery,0.841,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D334,Looking at my account — Still waiting for the goods and My reimbursement hasn't cleared,,F5 F4 B2,F5 F4 F1,F2 F5 B5,delivery refund,0.609,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,F2 F5,True
+D335,Regarding this debit — This is a duplicate charge,B2 B1 B3,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,1,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D336,I noticed this today — No refund has arrived,F4 F1 F2,F4 F5 F2,F4 F5 F2,F4 F2 F1,refund,0.875,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D337,I noticed this today — There is a second charge for the same thing,,B1 B2 B3,B1 B2 B3,B3 B5 A2,duplicate,0.876,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D338,Please check this payment — That purchase wasn't mine,A3 A2 A1,A1 A2 A3,A1 A2 A3,A3 A2 B5,access,0.826,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D339,Please check this payment — There are two entries for one sale,A1 A2 A3,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.841,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D340,I need help with this — Someone else used my account,,A3 A1 A2,A3 A1 A2,A3 A2 B3,access,0.802,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D341,Regarding this debit — They took more than I agreed,B3 B1 B2,B3 B2 B1,B5 B4 B3,B5 B4 B3,amount,0.734,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D342,Looking at my account — There is a second charge for the same thing,,B1 B2 B3,B1 B2 B3,B1 B5 A2,duplicate,0.948,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D343,Regarding this debit — The same amount came out twice,B2 B5 B1,B3 B1 B2,B3 B1 B2,B2 B5 A2,duplicate,0.953,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D344,I noticed this today — The credit isn't showing,F4 F5,F4 F5 B2,F4 F5 B2,F4 F5 A2,refund,0.843,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D345,I contacted support yesterday — That purchase wasn't mine,A1 A2 A3,A2 A3 B4,A2 A3 A1,A2 A1 B5,access,0.781,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D346,I noticed this today — That purchase wasn't mine,A3 A2 A1,A3 A2 A1,A3 A2 A1,A3 A2 B5,access,0.764,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D347,Following up today — Why was I double billed?,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.849,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D348,Regarding this debit — No one had permission to use my card,A3 A2 B3,A1 A2 A3,A1 A2 A3,A3 A2 B3,,0.637,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D349,Please check this payment — Why was I double billed?,A2 B3 A1,B1 B3 B2,B1 B3 B2,B3 B5 A2,duplicate,0.854,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D350,Looking at my account — My shipment hasn't arrived,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 A2 B5,delivery,0.907,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D351,For this transaction — The credit isn't showing,F5 F4,F4 F5 A1,F4 F5 A1,F5 A2 B3,refund,0.862,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D352,I noticed this today — The debit exceeds my invoice,B3 B1 B2,B2 B1 B3,B5 B4 B2,B4 B3 A2,amount,0.703,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D353,Regarding this debit — I sent it back but got no money,B3 F4 F5,B3 B2 B1,F4 F5 B3,F4 F5 B3,refund,0.787,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D354,Can you investigate? — The box didn't turn up,,F1 F3 F2,F1 F3 F2,F1 A2 B5,delivery,0.856,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D355,I contacted support yesterday — Still waiting for my money back,F5 F4,F4 F5 B2,F4 F5 B2,F5 B5 B3,refund,0.869,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D356,Please check this payment — I have a question,A2 A1 A3,A2 F5 B4,A2 A1 A3,A2 B5 B3,,0.595,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D357,I need help with this — Why was I double billed? and The parcel never came,B3 F1 B1,F1 B1 F3,F1 B1 F3,F1 B3 B5,delivery duplicate,0.75,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,B3 F1,True
+D358,I noticed this today — The cashier billed me twice,B2 B1 B3,B1 B3 B2,B1 B3 B2,B2 B5 A2,duplicate,0.826,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D359,For this transaction — I see an unrecognized card charge,A3 A2 A1,A1 A3 A2,A1 A3 A2,A3 A2 B3,access,0.945,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D360,I noticed this today — My shipment hasn't arrived,F1 F2 F3,F2 F1 F3,F2 F1 F3,F1 A2 B5,delivery,0.91,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D361,Looking at my account — The store promised a credit,F5 F4,F4 F5 B2,F4 F5 B2,F5 A2 B3,refund,0.792,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D362,Following up today — I returned it without getting paid back,F4 F5,F4 F5 B3,F4 F5 B3,F4 F5 B3,refund,0.879,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D363,I need help with this — I sent it back but got no money,F4 F5,F4 B4 F5,F4 F5 B4,F4 F5 B3,refund,0.808,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D364,Please check this payment — I see an unrecognized card charge,A3 A2 A1,A1 A3 A2,A1 A3 A2,A3 A2 B3,access,0.919,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D365,Can you investigate? — Someone else used my account,,A2 A1 A3,A2 A1 A3,A1 B3 B5,access,0.817,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D366,Following up today — This is a duplicate charge,B2 B1 B3,B1 B2 B3,B1 B2 B3,B2 B5 A2,duplicate,0.883,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D367,Can you investigate? — The total is incorrect,B5 B4,B5 B4 F1,B5 B4 F1,B5 A2 B3,amount,0.909,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D368,Following up today — My single order appears twice,B3 F1 F2,B2 B1 B3,B2 B1 B3,B3 F1 F2,duplicate,0.759,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D369,I need help with this — I see a repeated debit,B2 B1 B3,B2 B3 B1,B2 B3 B1,B2 A2 B5,duplicate,0.987,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D370,I need help with this — Can you look into this?,,B4 A1 F1,B4 A1 F1,B5 A2 B3,,0.471,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D371,Please check this payment — I returned it without getting paid back,F5 A2 F4,F5 F4 A1,F5 F4 A1,F5 A2 B3,refund,0.858,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D372,For this transaction — Still waiting for my money back,F4 F5,F4 F5 B2,F4 F5 B2,F4 F5 A2,refund,0.899,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D373,Following up today — One purchase shows up two times and Nothing reached my doorstep,A2 A1 A3,F1 F4 F2,F1 F2 B2,F1 B3 A2,delivery duplicate,0.713,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,B3 F1,True
+D374,On my latest statement — The price looks wrong,B4 B5,B5 B4 F5,B5 B4 F5,B4 B3 A2,amount,0.828,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D375,For this transaction — I don't recall shopping here,,A1 A3 A2,A1 A3 A2,A1 B3 B5,,0.615,low confidence,human,,low confidence,human,,low confidence,,,,,human,,A1 A2,True
+D376,Following up today — Where is my order?,F2 F1 F3,F1 F2 F3,F1 F2 F3,F2 B5 A2,delivery,0.794,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D377,For this transaction — There are two entries for one sale,,B3 B1 B2,B3 B1 B2,B3 B1 B2,duplicate,0.857,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D378,On my latest statement — The receipt says less,,B5 F4 B4,B5 B4 F4,B4 F4 B3,amount,0.806,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D379,Looking at my account — There are two entries for one sale,,B2 B1 B3,B2 B1 B3,B3 B5 A2,duplicate,0.804,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D380,Can you investigate? — There are two entries for one sale,,B1 B5 A1,B1 B3 B2,B1 B3 B2,duplicate,0.835,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D381,I need help with this — I didn't make the payment,A1 A2 A3,B4 A1 F4,A1 A2 A3,A1 A2 B5,access,0.771,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D382,Looking at my account — My delivery is missing,F3 F1 F2,F1 F3 F2,F1 F3 F2,F3 A2 B5,delivery,0.874,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D383,Can you investigate? — I see an unrecognized card charge and The sum on my statement looks inflated,A2 A1 A3,A1 A2 A3,A1 A2 A3,A2 B5 B3,access amount,0.871,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,A2 B5,True
+D384,I noticed this today — The store promised a credit,F5 F4,F4 F5 B2,F4 F5 B2,F5 A2 B3,refund,0.779,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D385,Can you investigate? — The receipt says less,,B5 B4 F1,B5 B4 F1,B4 A2 B3,amount,0.815,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D386,I need help with this — Nothing reached my doorstep,,F1 F3 F2,F1 F3 F2,F1 A2 B5,delivery,0.784,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D387,For this transaction — One purchase shows up two times,A2 A1 A3,B2 B3 B1,B2 B3 B1,B1 A2 B5,duplicate,0.859,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D388,Following up today — I don't recall shopping here,,A1 A3 F4,A1 A3 F4,B3 A1 B5,,0.429,low confidence,human,,low confidence,human,,low confidence,,,,,human,,A1 A2,True
+D389,Can you investigate? — The parcel never came,F3 F1 F2,F1 F3 F2,F1 F3 F2,F3 A2 B5,delivery,0.912,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D390,Following up today — There is a second charge for the same thing,,B1 B2 B3,B1 B2 B3,B3 B5 F4,duplicate,0.893,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D391,Regarding this debit — No refund has arrived,F4 B3 F1,B3 B2 F4,F4 F5 B3,F4 B3 A2,refund,0.797,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D392,Regarding this debit — I don't recall shopping here,B3 B1 B2,B3 B2 B1,B3 B2 B1,A3 B3 A2,,0.454,low confidence,human,,low confidence,human,,low confidence,,,,,human,A3,A3,True
+D393,On my latest statement — Someone else used my account,,A3 A2 B2,A3 A2 A1,A2 A1 B3,access,0.782,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D394,I contacted support yesterday — I see a repeated debit,B1 B2 B3,B2 B1 B3,B2 B1 B3,B1 A2 B5,duplicate,0.954,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D395,I need help with this — Where is the reversal?,F4 F5,F5 F4 B4,F5 F4 B4,F5 F4 B3,refund,0.858,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D396,Please check this payment — I think this was fraud,A2 A1 A3,A2 A1 A3,A2 A1 A3,A2 B5 B3,access,0.832,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D397,I contacted support yesterday — I'm still owed a refund,F4 F5,F4 F5 B4,F4 F5 B4,F4 B3 B5,refund,0.879,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D398,For this transaction — Something seems odd,,A2 A1 A3,A2 A1 A3,A2 B5 B3,,0.657,supported,human,A2,supported,human,,no lexical support,,,,,human,,,True
+D399,I contacted support yesterday — This is a duplicate charge,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B3 B2,duplicate,0.906,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D400,Please check this payment — They charged more than quoted,A2 B3 A1,B5 B4 B1,B5 B4 B1,B5 B3 A2,amount,0.865,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D401,Following up today — I paid once but see two debits,,B1 B2 B3,B1 B2 B3,B1 A2 B5,duplicate,0.924,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D402,On my latest statement — I sent it back but got no money,F4 F5,F4 F5 B4,F4 F5 B4,F4 B3 B5,refund,0.871,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D403,I contacted support yesterday — The credit isn't showing,F4 F5,F4 F5 B2,F4 F5 B2,F4 B3 A2,refund,0.86,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D404,Please check this payment — Where is my order?,A2 F3 A1,F1 A1 F2,F1 F2 F3,F3 A2 B5,delivery,0.74,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D405,For this transaction — I have a concern,,A1 A2 A3,A1 A2 A3,A2 B5 B3,,0.58,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D406,I noticed this today — The amount is too high,B4 B5,B5 B4 B1,B5 B4 B1,B4 B3 A2,amount,0.76,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D407,Looking at my account — No refund has arrived,F4 F5 F1,F5 F4 F1,F5 F4 F1,F5 F4 F1,refund,0.874,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D408,Regarding this debit — The box didn't turn up,B3 B1 B2,B3 B2 B1,F1 F2 F3,F2 B3 A2,delivery,0.694,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D409,For this transaction — My delivery is missing,F3 F1 F2,F3 F1 F2,F3 F1 F2,F3 A2 B5,delivery,0.931,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D410,I noticed this today — Why was I double billed?,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B5 A2,duplicate,0.854,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D411,On my latest statement — I paid once but see two debits,,B3 B1 B2,B3 B1 B2,B2 A2 B5,duplicate,0.918,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D412,Looking at my account — Where is my order?,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 F2 F3,delivery,0.791,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D413,For this transaction — My shipment hasn't arrived,F3 F1 F2,F2 F1 F3,F2 F1 F3,F3 A2 B5,delivery,0.896,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D414,I contacted support yesterday — I see a repeated debit and Where is my order?,B3 F1 B1,B1 B2 B3,B1 B2 B3,F1 B3 B5,delivery duplicate,0.525,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,B3 F1,True
+D415,Regarding this debit — I see a repeated debit,B1 B2 B3,B3 B2 B1,B3 B2 B1,B1 A2 B5,duplicate,0.955,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D416,Can you investigate? — That purchase wasn't mine,A1 A2 A3,A1 A2 A3,A1 A2 A3,A1 A2 B5,access,0.832,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D417,On my latest statement — The sum on my statement looks inflated,,B5 B4 F4,B5 B4 F4,B4 B3 A2,amount,0.801,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D418,Please check this payment — I paid once but see two debits,A2 A1 A3,B1 B3 B2,B1 B3 B2,B3 A2 B5,duplicate,0.922,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D419,Can you investigate? — No one had permission to use my card,A3 A2 A1,A1 A3 A2,A1 A3 A2,A3 A2 B3,,0.766,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D420,For this transaction — I haven't received the item,F3 F1 F2,A1 F3 A3,F3 F1 F2,F3 A2 B5,delivery,0.846,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D421,I noticed this today — Someone else used my account,,A3 A2 A1,A3 A2 A1,A1 B3 B5,access,0.732,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D422,On my latest statement — I think this was fraud and I paid once but see two debits,A1 A2 A3,B3 B1 B2,B3 B1 B2,A1 B1 B5,access duplicate,0.645,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,A1 B1,True
+D423,For this transaction — That purchase wasn't mine,A1 A2 A3,A1 A2 A3,A1 A2 A3,A1 A2 B5,access,0.845,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D424,Can you investigate? — I see a repeated debit,B3 B1 B2,B1 B2 B3,B1 B2 B3,B3 A2 B5,duplicate,0.945,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D425,Following up today — I see a repeated debit,B1 B2 B3,B2 B1 B3,B2 B1 B3,B2 B1 B3,duplicate,0.942,missing transaction,human,,missing transaction,human,,missing transaction,,,,,human,,B1 B2 B3,True
+D426,Following up today — That purchase wasn't mine,A1 A2 A3,A3 F4 A1,A3 A1 A2,A1 A2 B5,access,0.773,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D427,I noticed this today — I don't recall shopping here,,A3 A1 F4,A3 A1 F4,A1 B3 B5,,0.516,low confidence,human,,low confidence,human,,low confidence,,,,,security,A1,A1,True
+D428,I contacted support yesterday — When will they deliver my purchase?,A2 A1 A3,F5 F4 F1,F1 F2 F3,F1 F2 F3,delivery,0.768,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D429,Looking at my account — I returned it without getting paid back,F4 F5,F5 F4 A1,F5 F4 A1,F5 F4 B3,refund,0.871,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D430,Please check this payment — The credit isn't showing,F4 A2 F5,F5 F4 A1,F5 F4 A1,F4 A2 B3,refund,0.841,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D431,I contacted support yesterday — I think this was fraud and My single order appears twice,A1 B1 F1,B1 B3 B2,B1 B3 B2,A1 B1 B5,access duplicate,0.627,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,A1 B1,True
+D432,Looking at my account — Where is the reversal?,F4 F5,F5 F4 B4,F5 F4 B4,F4 B3 B5,refund,0.886,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D433,Following up today — The store promised a credit,F4 F5,F4 F5 B2,F4 F5 B2,F4 F5 B3,refund,0.839,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D434,I need help with this — My reimbursement hasn't cleared,,F4 F5 B4,F4 F5 B4,F5 B3 B5,refund,0.809,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D435,For this transaction — The package hasn't shown up,F1 F2 F3,F3 F1 F2,F3 F1 F2,F3 F1 F2,delivery,0.89,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D436,I contacted support yesterday — I was overcharged,B5 B4,B4 B5 B1,B4 B5 B1,B5 B3 A2,amount,0.854,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D437,Looking at my account — The cashier billed me twice,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 B5 A2,duplicate,0.889,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D438,Can you investigate? — The cashier billed me twice,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 A2 B5,duplicate,0.917,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D439,I contacted support yesterday — I suspect my card was stolen,A2 A1 A3,A2 A3 A1,A2 A3 A1,A2 B3 B5,access,0.852,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D440,On my latest statement — This merchant is unfamiliar and The amount is too high,B5 A2 B4,B4 B5 A2,B4 B5 A2,A2 B5 B3,access amount,0.725,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,A2 B5,True
+D441,On my latest statement — No one had permission to use my card,A2 A1 A3,A3 A1 A2,A3 A1 A2,A2 B3 B5,,0.726,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D442,Regarding this debit — Still waiting for my money back,F4 B3 F5,B2 B3 F4,F4 F5 B2,F4 B3 A2,refund,0.814,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D443,I noticed this today — The package hasn't shown up,F1 F2 F3,F1 F2 F3,F1 F2 F3,F1 F2 F3,delivery,0.864,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D444,I noticed this today — One purchase shows up two times,A2 A1 A3,B2 B1 B3,B2 B1 B3,B1 A2 B5,duplicate,0.773,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D445,I contacted support yesterday — One purchase shows up two times,A2 A1 A3,B2 B1 F5,B2 B1 B3,B3 A2 B5,duplicate,0.782,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D446,For this transaction — Why was I double billed?,B3 B1 B2,B1 B3 B2,B1 B3 B2,B3 B5 A2,duplicate,0.89,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D447,Can you investigate? — I never authorized that debit,B3 B1 B2,A2 A1 B1,A2 A1 A3,A2 B3 B5,access,0.834,supported,human,A2,supported,human,A2,supported,,,,,human,A2,A2,True
+D448,For this transaction — The amount is too high,B5 B4,B4 B5 B3,B4 B5 B3,B5 B3 A2,amount,0.907,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D449,Following up today — When will they deliver my purchase?,A2 A1 A3,F5 F1 F4,F1 F2 F3,F2 F5 F4,delivery,0.798,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D450,Looking at my account — They charged more than quoted,B3 B1 B2,B5 B4 B1,B5 B4 B1,B4 B3 A2,amount,0.809,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D451,I need help with this — Still waiting for my money back,F5 F4,F4 F5 B2,F4 F5 B2,F5 B5 B3,refund,0.833,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D452,I noticed this today — No one had permission to use my card and I paid once but see two debits,A1 A2 A3,B3 B1 B2,B3 B1 B2,B1 A1 B5,duplicate,0.846,supported,billing,B1,supported,human,,compound complaint,,,,,human,,A1 B1,True
+D453,I need help with this — I think this was fraud,A3 A2 A1,A1 A2 A3,A1 A2 A3,A3 A2 B5,access,0.786,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D454,Please check this payment — This is a duplicate charge,A2 B3 A1,B1 B3 B2,B1 B3 B2,B3 A2 B5,duplicate,0.921,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D455,Regarding this debit — The promised funds never came back,B3 B1 B2,B3 B2 F4,F4 F5 B3,F4 F5 B3,refund,0.771,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D456,For this transaction — Where is my order?,F1 F2 F3,F1 F3 F2,F1 F3 F2,F1 B5 A2,delivery,0.817,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D457,I need help with this — Still waiting for the goods,,F1 F2 F3,F1 F2 F3,F1 F2 F3,delivery,0.785,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F1 F2 F3,True
+D458,I noticed this today — The receipt says less,,F4 B5 F5,B5 B4 F4,B5 B4 F4,amount,0.772,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D459,For this transaction — I never authorized that debit,B3 B1 B2,A2 A1 A3,A2 A1 A3,A3 A2 B3,access,0.813,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D460,On my latest statement — I think this was fraud,A1 A2 A3,A2 A1 A3,A2 A1 A3,A1 B5 B3,access,0.794,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D461,Can you investigate? — The promised funds never came back,,F4 F1 F5,F4 F5 F1,F4 A2 F1,refund,0.841,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D462,Can you investigate? — I'm still owed a refund,F4 F5,F4 F5 F1,F4 F5 F1,F4 F5 A2,refund,0.896,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,F4 F5,True
+D463,Following up today — The box didn't turn up,,F1 F2 F4,F1 F2 F3,F1 F4 F5,delivery,0.776,supported,orders,F1,supported,orders,F1,supported,,,,,orders,F1,F1,True
+D464,Looking at my account — The same amount came out twice,B5 B1 B4,B1 B2 B3,B1 B2 B3,B1 B5 F4,duplicate,0.855,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D465,I contacted support yesterday — The price looks wrong and No refund has arrived,B4 F4 F1,B4 F5 F4,B4 B5 F5,B4 F4 B3,amount refund,0.778,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,B4 F4,True
+D466,Regarding this debit — My reimbursement hasn't cleared,B3 B1 B2,B3 B2 B1,F4 F5 B3,F5 B3 A2,refund,0.725,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D467,Please check this payment — I didn't make the payment,A1 A2 A3,F5 A1 F4,A1 A2 A3,A1 B5 B3,access,0.778,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D468,I noticed this today — I see an unrecognized card charge,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 B3 B5,access,0.907,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D469,Following up today — The total is incorrect,B4 B5,B5 B4 F4,B5 B4 F4,B4 F4 B3,amount,0.839,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D470,I noticed this today — Still waiting for the goods and The credit isn't showing,F5 F4,F4 F5 F2,F4 F5 F2,F2 F5 A2,delivery refund,0.663,multiple issues,human,,multiple issues,human,,multiple issues,,,,,human,,F2 F5,True
+D471,Can you investigate? — Nothing reached my doorstep,,F1 F3 F2,F1 F3 F2,F3 A2 B5,delivery,0.813,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D472,Regarding this debit — One purchase shows up two times,A2 B1 A1,B2 B1 B3,B2 B1 B3,B1 A2 B5,duplicate,0.914,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D473,I noticed this today — I have a concern,,A3 A2 F4,A3 A2 F4,A2 B5 B3,,0.473,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D474,I need help with this — What happened here?,,B4 A1 A3,B4 A1 A3,A2 B5 B3,,0.473,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D475,Following up today — There are two entries for one sale,,B2 B1 B3,B2 B1 B3,B2 B5 A2,duplicate,0.818,supported,monitor,B2,supported,monitor,B2,supported,,,,,monitor,B2,B2,True
+D476,For this transaction — I have a question,,A1 A2 A3,A1 A2 A3,A2 B5 B3,,0.567,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D477,I contacted support yesterday — I sent it back but got no money,F4 F5,F4 F5 B4,F4 F5 B4,F4 B3 B5,refund,0.839,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D478,I noticed this today — The parcel never came,F3 F1 F2,F1 F2 F3,F1 F2 F3,F3 A2 F4,delivery,0.889,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D479,I need help with this — My shipment hasn't arrived,F2 F1 F3,F2 F1 F3,F2 F1 F3,F2 A2 B5,delivery,0.902,supported,monitor,F2,supported,monitor,F2,supported,,,,,monitor,F2,F2,True
+D480,Following up today — The credit isn't showing,F5 F4,F4 F5 B2,F4 F5 B2,F5 B3 A2,refund,0.859,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D481,I need help with this — I don't recall shopping here,,A1 A3 A2,A1 A3 A2,A2 B3 B5,,0.472,low confidence,human,,low confidence,human,,low confidence,,,,,human,A2,A2,True
+D482,I need help with this — I see an unrecognized card charge,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 A2 B3,access,0.946,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,A1 A2,True
+D483,Regarding this debit — I paid once but see two debits,B1 B2 B3,B1 B3 B2,B1 B3 B2,B1 A2 B5,duplicate,0.941,supported,billing,B1,supported,billing,B1,supported,,,,,billing,B1,B1,True
+D484,On my latest statement — The promised funds never came back,,F4 F5 B2,F4 F5 B2,F5 B3 A2,refund,0.796,supported,monitor,F5,supported,monitor,F5,supported,,,,,monitor,F5,F5,True
+D485,I need help with this — The total is incorrect,B4 B5,B4 B5 B3,B4 B5 B3,B4 B5 B3,amount,0.892,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D486,For this transaction — The debit exceeds my invoice,B3 B1 B2,B2 B3 B1,B5 B4 B2,B5 B3 A2,amount,0.782,supported,human,B5,supported,human,B5,supported,,,,,human,B5,B5,True
+D487,For this transaction — They charged more than quoted,B3 B1 B2,B4 B5 B3,B4 B5 B3,B4 B5 B3,amount,0.878,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D488,Regarding this debit — What happened here?,B3 B1 B2,B3 B2 B1,B3 B2 B1,B3 A2 B5,,0.702,supported,human,B3,supported,human,B3,supported,,,,,human,,,True
+D489,Please check this payment — The same amount came out twice,B5 A2 B3,B1 B3 B2,B1 B3 B2,B3 B5 A2,duplicate,0.889,supported,human,B3,supported,human,B3,supported,,,,,human,B3,B3,True
+D490,I need help with this — That purchase wasn't mine,A1 A2 A3,A1 A3 A2,A1 A3 A2,A1 B5 B3,access,0.782,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D491,I contacted support yesterday — The total is incorrect,B4 B5,B4 B5 F4,B4 B5 F4,B4 B5 B3,amount,0.833,missing or conflicting evidence,human,,missing or conflicting evidence,human,,missing or conflicting evidence,,,,,human,,B4 B5,True
+D492,For this transaction — No one had permission to use my card,A3 A2 A1,A1 A3 A2,A1 A3 A2,A3 A2 B3,,0.755,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D493,Regarding this debit — I see an unrecognized card charge,A3 A2 B3,A1 B3 A2,A1 A2 A3,A3 A2 B3,access,0.871,supported,human,A3,supported,human,A3,supported,,,,,human,A3,A3,True
+D494,Can you investigate? — I don't recall shopping here,,A1 F1 A3,A1 F1 A3,A1 B5 F1,,0.575,low confidence,human,,low confidence,human,,low confidence,,,,,security,A1,A1,True
+D495,I contacted support yesterday — Still waiting for the goods,,F5 F1 F4,F1 F2 F3,F3 F5 F4,delivery,0.714,supported,human,F3,supported,human,F3,supported,,,,,human,F3,F3,True
+D496,Looking at my account — I sent it back but got no money,F4 F5,F4 F5 B4,F4 F5 B4,F4 B3 B5,refund,0.856,supported,credits,F4,supported,credits,F4,supported,,,,,credits,F4,F4,True
+D497,Can you investigate? — They charged more than quoted,B3 B1 B2,B5 B1 B4,B5 B4 B1,B4 B3 A2,amount,0.795,supported,billing,B4,supported,billing,B4,supported,,,,,billing,B4,B4,True
+D498,Following up today — I have a concern,,B2 F4 A3,B2 F4 A3,A2 B5 B3,,0.466,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True
+D499,I need help with this — This merchant is unfamiliar,A1 A2 A3,A1 A2 A3,A1 A2 A3,A1 B5 B3,access,0.817,supported,security,A1,supported,security,A1,supported,,,,,security,A1,A1,True
+D500,Can you investigate? — I have a question,,F1 A2 B1,F1 A2 B1,A2 F1 B5,,0.486,low confidence,human,,low confidence,human,,low confidence,,,,,human,,,True

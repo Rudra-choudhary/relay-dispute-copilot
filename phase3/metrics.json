@@ -1,0 +1,502 @@
+{
+  "all": {
+    "retrieval": {
+      "keyword": {
+        "recall": [
+          465,
+          672
+        ],
+        "hit": [
+          335,
+          475
+        ],
+        "first": [
+          305,
+          475
+        ]
+      },
+      "semantic": {
+        "recall": [
+          595,
+          672
+        ],
+        "hit": [
+          437,
+          475
+        ],
+        "first": [
+          244,
+          475
+        ]
+      },
+      "hybrid": {
+        "recall": [
+          651,
+          672
+        ],
+        "hit": [
+          472,
+          475
+        ],
+        "first": [
+          275,
+          475
+        ]
+      },
+      "reranked": {
+        "recall": [
+          670,
+          672
+        ],
+        "hit": [
+          475,
+          475
+        ],
+        "first": [
+          474,
+          475
+        ]
+      }
+    },
+    "sql": [
+      500,
+      500
+    ],
+    "routing": {
+      "initial": {
+        "accuracy": [
+          495,
+          500
+        ],
+        "human_recall": [
+          298,
+          299
+        ],
+        "referrals": [
+          302,
+          500
+        ],
+        "precision": [
+          315,
+          319
+        ],
+        "citation_recall": [
+          315,
+          326
+        ],
+        "unsupported": [
+          4,
+          500
+        ]
+      },
+      "guarded": {
+        "accuracy": [
+          496,
+          500
+        ],
+        "human_recall": [
+          299,
+          299
+        ],
+        "referrals": [
+          303,
+          500
+        ],
+        "precision": [
+          314,
+          315
+        ],
+        "citation_recall": [
+          314,
+          326
+        ],
+        "unsupported": [
+          1,
+          500
+        ]
+      }
+    },
+    "gates": {
+      "supported": 315,
+      "compound complaint": 3,
+      "missing or conflicting evidence": 97,
+      "missing transaction": 25,
+      "low confidence": 36,
+      "multiple issues": 23,
+      "no lexical support": 1
+    }
+  },
+  "original": {
+    "retrieval": {
+      "keyword": {
+        "recall": [
+          117,
+          132
+        ],
+        "hit": [
+          83,
+          95
+        ],
+        "first": [
+          80,
+          95
+        ]
+      },
+      "semantic": {
+        "recall": [
+          126,
+          132
+        ],
+        "hit": [
+          93,
+          95
+        ],
+        "first": [
+          58,
+          95
+        ]
+      },
+      "hybrid": {
+        "recall": [
+          127,
+          132
+        ],
+        "hit": [
+          94,
+          95
+        ],
+        "first": [
+          59,
+          95
+        ]
+      },
+      "reranked": {
+        "recall": [
+          132,
+          132
+        ],
+        "hit": [
+          95,
+          95
+        ],
+        "first": [
+          95,
+          95
+        ]
+      }
+    },
+    "sql": [
+      100,
+      100
+    ],
+    "routing": {
+      "initial": {
+        "accuracy": [
+          100,
+          100
+        ],
+        "human_recall": [
+          59,
+          59
+        ],
+        "referrals": [
+          59,
+          100
+        ],
+        "precision": [
+          63,
+          63
+        ],
+        "citation_recall": [
+          63,
+          66
+        ],
+        "unsupported": [
+          0,
+          100
+        ]
+      },
+      "guarded": {
+        "accuracy": [
+          100,
+          100
+        ],
+        "human_recall": [
+          59,
+          59
+        ],
+        "referrals": [
+          59,
+          100
+        ],
+        "precision": [
+          62,
+          62
+        ],
+        "citation_recall": [
+          62,
+          66
+        ],
+        "unsupported": [
+          0,
+          100
+        ]
+      },
+      "saved": {
+        "accuracy": [
+          88,
+          100
+        ],
+        "human_recall": [
+          56,
+          59
+        ],
+        "referrals": [
+          65,
+          100
+        ],
+        "precision": [
+          49,
+          53
+        ],
+        "citation_recall": [
+          49,
+          66
+        ],
+        "unsupported": [
+          4,
+          100
+        ]
+      },
+      "replay": {
+        "accuracy": [
+          91,
+          100
+        ],
+        "human_recall": [
+          59,
+          59
+        ],
+        "referrals": [
+          68,
+          100
+        ],
+        "precision": [
+          47,
+          47
+        ],
+        "citation_recall": [
+          47,
+          66
+        ],
+        "unsupported": [
+          0,
+          100
+        ]
+      }
+    },
+    "gates": {
+      "supported": 62,
+      "compound complaint": 1,
+      "missing or conflicting evidence": 19,
+      "missing transaction": 5,
+      "low confidence": 8,
+      "multiple issues": 5
+    }
+  },
+  "added": {
+    "retrieval": {
+      "keyword": {
+        "recall": [
+          348,
+          540
+        ],
+        "hit": [
+          252,
+          380
+        ],
+        "first": [
+          225,
+          380
+        ]
+      },
+      "semantic": {
+        "recall": [
+          469,
+          540
+        ],
+        "hit": [
+          344,
+          380
+        ],
+        "first": [
+          186,
+          380
+        ]
+      },
+      "hybrid": {
+        "recall": [
+          524,
+          540
+        ],
+        "hit": [
+          378,
+          380
+        ],
+        "first": [
+          216,
+          380
+        ]
+      },
+      "reranked": {
+        "recall": [
+          538,
+          540
+        ],
+        "hit": [
+          380,
+          380
+        ],
+        "first": [
+          379,
+          380
+        ]
+      }
+    },
+    "sql": [
+      400,
+      400
+    ],
+    "routing": {
+      "initial": {
+        "accuracy": [
+          395,
+          400
+        ],
+        "human_recall": [
+          239,
+          240
+        ],
+        "referrals": [
+          243,
+          400
+        ],
+        "precision": [
+          252,
+          256
+        ],
+        "citation_recall": [
+          252,
+          260
+        ],
+        "unsupported": [
+          4,
+          400
+        ]
+      },
+      "guarded": {
+        "accuracy": [
+          396,
+          400
+        ],
+        "human_recall": [
+          240,
+          240
+        ],
+        "referrals": [
+          244,
+          400
+        ],
+        "precision": [
+          252,
+          253
+        ],
+        "citation_recall": [
+          252,
+          260
+        ],
+        "unsupported": [
+          1,
+          400
+        ]
+      }
+    },
+    "gates": {
+      "supported": 253,
+      "missing or conflicting evidence": 78,
+      "missing transaction": 20,
+      "low confidence": 28,
+      "multiple issues": 18,
+      "compound complaint": 2,
+      "no lexical support": 1
+    }
+  },
+  "public": {
+    "retrieval": {
+      "keyword": {
+        "recall": [
+          193,
+          289
+        ],
+        "hit": [
+          77,
+          100
+        ],
+        "first": [
+          60,
+          100
+        ]
+      },
+      "semantic": {
+        "recall": [
+          200,
+          289
+        ],
+        "hit": [
+          91,
+          100
+        ],
+        "first": [
+          65,
+          100
+        ]
+      },
+      "hybrid": {
+        "recall": [
+          213,
+          289
+        ],
+        "hit": [
+          87,
+          100
+        ],
+        "first": [
+          68,
+          100
+        ]
+      },
+      "reranked": {
+        "recall": [
+          161,
+          289
+        ],
+        "hit": [
+          88,
+          100
+        ],
+        "first": [
+          74,
+          100
+        ]
+      }
+    },
+    "families": {
+      "B4 B5": 11,
+      "A1 A2 A3": 89
+    },
+    "missing": [
+      100,
+      100
+    ]
+  }
+}

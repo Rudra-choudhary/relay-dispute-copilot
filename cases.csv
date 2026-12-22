@@ -1,0 +1,21 @@
+id,transaction,claim
+D01,T21,I did not make this unauthorized card purchase.
+D02,T22,This payment is unfamiliar to me.
+D03,T23,My card was stolen and I see an unrecognized payment.
+D04,T24,My card was charged twice for one item.
+D05,T25,Why do I see a duplicate debit?
+D06,T26,I see a double charge.
+D07,T27,The total is wrong on this purchase.
+D08,T28,I was overcharged for my bag.
+D09,T29,My package never arrived.
+D10,T30,Still waiting for delivery.
+D11,T31,The parcel is missing.
+D12,T32,Where is my refund?
+D13,T33,I haven't seen my credit yet.
+D14,T34,The promised refund hasn't come through.
+D15,T35,My payment was unauthorized.
+D16,T36,The price is incorrect.
+D17,T37,My refund is missing.
+D18,T99,There is a duplicate debit.
+D19,T39,Please help me with this.
+D20,T40,An unauthorized purchase and a duplicate debit.

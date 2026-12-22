@@ -1,0 +1,501 @@
+id,transaction,claim
+D01,T21,I did not make this unauthorized card purchase.
+D02,T22,This payment is unfamiliar to me.
+D03,T23,My card was stolen and I see an unrecognized payment.
+D04,T24,My card was charged twice for one item.
+D05,T25,Why do I see a duplicate debit?
+D06,T26,I see a double charge.
+D07,T27,The total is wrong on this purchase.
+D08,T28,I was overcharged for my bag.
+D09,T29,My package never arrived.
+D10,T30,Still waiting for delivery.
+D11,T31,The parcel is missing.
+D12,T32,Where is my refund?
+D13,T33,I haven't seen my credit yet.
+D14,T34,The promised refund hasn't come through.
+D15,T35,My payment was unauthorized.
+D16,T36,The price is incorrect.
+D17,T37,My refund is missing.
+D18,T99,There is a duplicate debit.
+D19,T39,Please help me with this.
+D20,T40,An unauthorized purchase and a duplicate debit.
+D21,X21,Waiting to get my money back
+D22,X22,My statement seems odd
+D23,X23,This debit was unauthorized
+D24,X24,Delivery overdue
+D25,X25,The receipt shows less than the debit
+D26,X26,I don't recognize this merchant
+D27,X27,The credit has not appeared
+D28,X28,Unauthorized debit on my statement
+D29,X29,Where is the reversal
+D30,X30,Package not at the door
+D31,X31,Still no refund after returning it
+D32,X32,Still waiting for the goods
+D33,X33,They say delivered but I received nothing
+D34,X34,Store promised a credit
+D35,X35,Price higher than advertised
+D36,X36,My order never arrived
+D37,X37,Incorrect amount billed
+D38,X38,The parcel isn't here
+D39,X39,Delivery scan but no box
+D40,X40,Unrecognized payment today
+D41,X41,I didn't authorize this payment
+D42,X42,My stolen card was used online
+D43,X43,They took my money twice
+D44,X44,When is delivery
+D45,X45,I have a repeated debit
+D46,X46,Charged twice at lunch
+D47,X47,Refund never came
+D48,X48,Reversal has not appeared
+D49,X49,Waiting on my shipment
+D50,X50,There are two entries for one booking
+D51,X51,My order never showed up
+D52,X52,I didn't approve this hold
+D53,X53,Where is my parcel
+D54,X54,Overcharged and no refund
+D55,X55,No refund yet
+D56,X56,Refund promised but absent
+D57,X57,One sale shows up twice
+D58,X58,Two identical charges for a single meal
+D59,X59,They billed more than we agreed
+D60,X60,Order still hasn't arrived
+D61,X61,An unfamiliar authorization is showing
+D62,X62,I was double billed
+D63,X63,Incorrect price on statement
+D64,X64,I agreed to pay less
+D65,X65,This purchase looks like fraud
+D66,X66,Same debit twice
+D67,X67,Need an explanation
+D68,X68,How long until my package arrives
+D69,X69,Unfamiliar transaction
+D70,X70,Unrecognized charge yesterday
+D71,X71,My card was stolen last night and used
+D72,X72,I'm not sure what happened
+D73,X73,Someone stole my card and used it
+D74,X74,The seller overcharged me
+D75,X75,The total doesn't match the invoice
+D76,X76,Stolen card and incorrect price
+D77,X77,Duplicate purchase on the statement
+D78,X78,Unauthorized charge and duplicate debit
+D79,X79,Someone used my card without permission
+D80,X80,Fraudulent purchase on my card
+D81,X81,When will I get my refund
+D82,X82,They overcharged my card
+D83,X83,Duplicate payment still showing
+D84,X84,I never made that purchase
+D85,X85,The cashier ran it twice
+D86,X86,The amount is too high
+D87,X87,Wrong amount taken at checkout
+D88,X88,Double billed and my parcel is missing
+D89,X89,Where is the shipment
+D90,X90,Waiting on reimbursement
+D91,X91,They promised my money back
+D92,X92,There is fraud on my card
+D93,X93,I have not received my order
+D94,X94,Overcharged by the shop
+D95,X95,One item but two charges
+D96,X96,Could you help please
+D97,X97,Where is my credit
+D98,X98,My package is missing
+D99,X99,Duplicate charge for one ticket
+D100,X100,Delivery was due last week
+D101,S101,I contacted support yesterday — The debit exceeds my invoice
+D102,S102,On my latest statement — They took more than I agreed
+D103,S103,Please check this payment — I never authorized that debit
+D104,S104,For this transaction — No refund has arrived
+D105,S105,Looking at my account — I think this was fraud
+D106,S106,For this transaction — I paid once but see two debits
+D107,S107,I need help with this — My delivery is missing
+D108,S108,Following up today — No one had permission to use my card
+D109,S109,Can you investigate? — I was overcharged
+D110,S110,On my latest statement — The parcel never came
+D111,S111,I need help with this — Where is my order?
+D112,S112,Following up today — What happened here?
+D113,S113,Please check this payment — The shop billed too much
+D114,S114,Can you investigate? — I suspect my card was stolen
+D115,S115,Please check this payment — I suspect my card was stolen
+D116,S116,I contacted support yesterday — The sum on my statement looks inflated
+D117,S117,I contacted support yesterday — The cashier billed me twice
+D118,S118,Please check this payment — The debit exceeds my invoice
+D119,S119,I contacted support yesterday — They charged more than quoted
+D120,S120,Following up today — I was overcharged
+D121,S121,I contacted support yesterday — I returned it without getting paid back
+D122,S122,I need help with this — One purchase shows up two times
+D123,S123,Regarding this debit — The price looks wrong
+D124,S124,I contacted support yesterday — Where is the reversal?
+D125,S125,Looking at my account — I'm confused
+D126,S126,Looking at my account — The parcel never came
+D127,S127,Can you investigate? — My shipment hasn't arrived
+D128,S128,Can you investigate? — The package hasn't shown up
+D129,S129,For this transaction — I sent it back but got no money
+D130,S130,Looking at my account — One purchase shows up two times
+D131,S131,Looking at my account — I see an unrecognized card charge
+D132,S132,I need help with this — There is a second charge for the same thing
+D133,S133,Following up today — The shop billed too much
+D134,S134,On my latest statement — When will they deliver my purchase?
+D135,S135,Please check this payment — No one had permission to use my card
+D136,S136,I need help with this — The sum on my statement looks inflated
+D137,S137,For this transaction — Still waiting for the goods and Where is the reversal?
+D138,S138,I contacted support yesterday — Why was I double billed?
+D139,S139,Can you investigate? — I think this was fraud
+D140,S140,Can you investigate? — Something seems odd
+D141,S141,Please check this payment — There are two entries for one sale and My shipment hasn't arrived
+D142,S142,I contacted support yesterday — Someone else used my account
+D143,S143,On my latest statement — The shop billed too much
+D144,S144,I contacted support yesterday — The package hasn't shown up
+D145,S145,For this transaction — When will they deliver my purchase?
+D146,S146,On my latest statement — I don't recall shopping here
+D147,S147,Following up today — Where is the reversal?
+D148,S148,Following up today — I never authorized that debit
+D149,S149,Regarding this debit — Nothing reached my doorstep
+D150,S150,Regarding this debit — Why was I double billed?
+D151,S151,I contacted support yesterday — I think this was fraud
+D152,S152,On my latest statement — That purchase wasn't mine
+D153,S153,For this transaction — There is a second charge for the same thing
+D154,S154,On my latest statement — I haven't received the item
+D155,S155,Following up today — I'm confused
+D156,S156,I need help with this — When will they deliver my purchase?
+D157,S157,Regarding this debit — I returned it without getting paid back
+D158,S158,I need help with this — Why was I double billed?
+D159,S159,Please check this payment — The package hasn't shown up
+D160,S160,On my latest statement — My delivery is missing
+D161,S161,Can you investigate? — The same amount came out twice
+D162,S162,Please check this payment — I don't recall shopping here
+D163,S163,Looking at my account — When will they deliver my purchase?
+D164,S164,I noticed this today — Where is my order?
+D165,S165,I noticed this today — I'm still owed a refund
+D166,S166,I contacted support yesterday — My shipment hasn't arrived
+D167,S167,I need help with this — The same amount came out twice
+D168,S168,Please check this payment — The store promised a credit
+D169,S169,For this transaction — Still waiting for the goods
+D170,S170,Please check this payment — This merchant is unfamiliar
+D171,S171,Looking at my account — No one had permission to use my card
+D172,S172,On my latest statement — The cashier billed me twice
+D173,S173,Please check this payment — I sent it back but got no money
+D174,S174,Please check this payment — The receipt says less
+D175,S175,I noticed this today — I paid once but see two debits
+D176,S176,On my latest statement — The box didn't turn up
+D177,S177,Looking at my account — This is a duplicate charge
+D178,S178,On my latest statement — There are two entries for one sale
+D179,S179,Looking at my account — The total is incorrect
+D180,S180,On my latest statement — My shipment hasn't arrived
+D181,S181,Regarding this debit — The parcel never came
+D182,S182,I contacted support yesterday — The store promised a credit
+D183,S183,Regarding this debit — I haven't received the item
+D184,S184,Can you investigate? — Still waiting for the goods
+D185,S185,I noticed this today — The box didn't turn up
+D186,S186,Can you investigate? — The shop billed too much
+D187,S187,Following up today — I suspect my card was stolen
+D188,S188,On my latest statement — No one had permission to use my card and The receipt says less
+D189,S189,I noticed this today — My single order appears twice
+D190,S190,Following up today — My reimbursement hasn't cleared
+D191,S191,For this transaction — Nothing reached my doorstep
+D192,S192,Regarding this debit — The sum on my statement looks inflated
+D193,S193,Regarding this debit — The cashier billed me twice
+D194,S194,Following up today — My shipment hasn't arrived
+D195,S195,Looking at my account — I see a repeated debit
+D196,S196,Regarding this debit — The debit exceeds my invoice
+D197,S197,I contacted support yesterday — The parcel never came
+D198,S198,For this transaction — The cashier billed me twice
+D199,S199,I contacted support yesterday — The total is incorrect and I'm still owed a refund
+D200,S200,For this transaction — The box didn't turn up
+D201,S201,Following up today — I think this was fraud
+D202,S202,Can you investigate? — I returned it without getting paid back
+D203,S203,Looking at my account — The box didn't turn up
+D204,S204,Please check this payment — My delivery is missing
+D205,S205,On my latest statement — Nothing reached my doorstep
+D206,S206,I need help with this — The package hasn't shown up
+D207,S207,On my latest statement — They charged more than quoted and The store promised a credit
+D208,S208,Can you investigate? — This merchant is unfamiliar
+D209,S209,Can you investigate? — This is a duplicate charge
+D210,S210,For this transaction — They charged more than quoted and The credit isn't showing
+D211,S211,Looking at my account — I haven't received the item
+D212,S212,Looking at my account — Please explain
+D213,S213,On my latest statement — I see an unrecognized card charge
+D214,S214,Regarding this debit — They charged more than quoted
+D215,S215,Looking at my account — The shop billed too much
+D216,S216,I contacted support yesterday — I need help
+D217,S217,I need help with this — They charged more than quoted
+D218,S218,For this transaction — My reimbursement hasn't cleared
+D219,S219,I contacted support yesterday — Nothing reached my doorstep
+D220,S220,I contacted support yesterday — I suspect my card was stolen and They took more than I agreed
+D221,S221,Looking at my account — I want to raise a dispute
+D222,S222,I noticed this today — The sum on my statement looks inflated
+D223,S223,Following up today — I didn't make the payment
+D224,S224,I noticed this today — I suspect my card was stolen
+D225,S225,Following up today — The amount is too high
+D226,S226,On my latest statement — The package hasn't shown up
+D227,S227,Can you investigate? — Still waiting for my money back
+D228,S228,On my latest statement — They charged more than quoted
+D229,S229,Can you investigate? — They took more than I agreed
+D230,S230,Can you investigate? — There is a second charge for the same thing
+D231,S231,Regarding this debit — I think this was fraud
+D232,S232,I noticed this today — Can you look into this?
+D233,S233,Can you investigate? — My single order appears twice
+D234,S234,I need help with this — The cashier billed me twice
+D235,S235,Please check this payment — I haven't received the item
+D236,S236,I noticed this today — I think this was fraud
+D237,S237,I need help with this — The shop billed too much
+D238,S238,I noticed this today — When will they deliver my purchase?
+D239,S239,Regarding this debit — There are two entries for one sale
+D240,S240,Please check this payment — No refund has arrived
+D241,S241,Looking at my account — My single order appears twice
+D242,S242,On my latest statement — Still waiting for the goods
+D243,S243,Please check this payment — My single order appears twice
+D244,S244,Can you investigate? — The price looks wrong
+D245,S245,For this transaction — I didn't make the payment
+D246,S246,I noticed this today — My shipment hasn't arrived and I sent it back but got no money
+D247,S247,I noticed this today — There are two entries for one sale
+D248,S248,Please check this payment — The amount is too high
+D249,S249,On my latest statement — I returned it without getting paid back
+D250,S250,Regarding this debit — The package hasn't shown up
+D251,S251,I noticed this today — No one had permission to use my card
+D252,S252,Please check this payment — The cashier billed me twice
+D253,S253,Following up today — The sum on my statement looks inflated
+D254,S254,Regarding this debit — I'm still owed a refund
+D255,S255,Please check this payment — They took more than I agreed
+D256,S256,I contacted support yesterday — I haven't received the item
+D257,S257,On my latest statement — I suspect my card was stolen and I see a repeated debit
+D258,S258,I noticed this today — The same amount came out twice
+D259,S259,Regarding this debit — My single order appears twice
+D260,S260,Regarding this debit — This merchant is unfamiliar
+D261,S261,On my latest statement — This is a duplicate charge
+D262,S262,For this transaction — The receipt says less
+D263,S263,Following up today — They charged more than quoted
+D264,S264,Following up today — The receipt says less
+D265,S265,Following up today — The cashier billed me twice
+D266,S266,I noticed this today — I see a repeated debit
+D267,S267,For this transaction — Someone else used my account
+D268,S268,I contacted support yesterday — I see an unrecognized card charge
+D269,S269,Looking at my account — I'm still owed a refund
+D270,S270,Looking at my account — Someone else used my account
+D271,S271,Regarding this debit — I didn't make the payment
+D272,S272,I contacted support yesterday — The same amount came out twice
+D273,S273,Please check this payment — Someone else used my account
+D274,S274,I noticed this today — This merchant is unfamiliar
+D275,S275,I need help with this — I haven't received the item
+D276,S276,For this transaction — I see a repeated debit
+D277,S277,I need help with this — No one had permission to use my card
+D278,S278,I need help with this — The box didn't turn up
+D279,S279,Please check this payment — I'm still owed a refund
+D280,S280,I contacted support yesterday — I never authorized that debit
+D281,S281,Following up today — The same amount came out twice
+D282,S282,Can you investigate? — When will they deliver my purchase?
+D283,S283,On my latest statement — I see a repeated debit
+D284,S284,Regarding this debit — The amount is too high
+D285,S285,I noticed this today — This is a duplicate charge
+D286,S286,Can you investigate? — My reimbursement hasn't cleared
+D287,S287,I contacted support yesterday — My delivery is missing
+D288,S288,Regarding this debit — Where is my order?
+D289,S289,I contacted support yesterday — Where is my order?
+D290,S290,On my latest statement — My single order appears twice
+D291,S291,Regarding this debit — My shipment hasn't arrived
+D292,S292,Please check this payment — The price looks wrong
+D293,S293,Regarding this debit — My delivery is missing
+D294,S294,Regarding this debit — The store promised a credit
+D295,S295,On my latest statement — I suspect my card was stolen
+D296,S296,I contacted support yesterday — My single order appears twice
+D297,S297,For this transaction — I'm still owed a refund
+D298,S298,I noticed this today — They took more than I agreed
+D299,S299,Can you investigate? — The credit isn't showing
+D300,S300,I noticed this today — I haven't received the item
+D301,S301,For this transaction — This merchant is unfamiliar
+D302,S302,On my latest statement — The debit exceeds my invoice
+D303,S303,Please check this payment — My reimbursement hasn't cleared
+D304,S304,Can you investigate? — I need help
+D305,S305,Can you investigate? — The sum on my statement looks inflated
+D306,S306,Following up today — This merchant is unfamiliar
+D307,S307,Can you investigate? — I haven't received the item
+D308,S308,Following up today — The parcel never came
+D309,S309,I need help with this — There are two entries for one sale
+D310,S310,I noticed this today — I was overcharged
+D311,S311,Regarding this debit — Someone else used my account
+D312,S312,I need help with this — I never authorized that debit
+D313,S313,Looking at my account — I never authorized that debit
+D314,S314,On my latest statement — I'm still owed a refund
+D315,S315,Looking at my account — I don't recall shopping here
+D316,S316,I contacted support yesterday — This merchant is unfamiliar
+D317,S317,On my latest statement — Why was I double billed?
+D318,S318,Please check this payment — The parcel never came
+D319,S319,I need help with this — The parcel never came
+D320,S320,I contacted support yesterday — I don't recall shopping here
+D321,S321,For this transaction — The store promised a credit
+D322,S322,Looking at my account — Why was I double billed?
+D323,S323,Looking at my account — The package hasn't shown up
+D324,S324,Please check this payment — The promised funds never came back
+D325,S325,I noticed this today — The price looks wrong
+D326,S326,Regarding this debit — That purchase wasn't mine
+D327,S327,Looking at my account — My reimbursement hasn't cleared
+D328,S328,I noticed this today — The total is incorrect
+D329,S329,I need help with this — The amount is too high
+D330,S330,On my latest statement — I have a question
+D331,S331,Can you investigate? — One purchase shows up two times
+D332,S332,I noticed this today — Nothing reached my doorstep
+D333,S333,On my latest statement — Where is my order?
+D334,S334,Looking at my account — Still waiting for the goods and My reimbursement hasn't cleared
+D335,S335,Regarding this debit — This is a duplicate charge
+D336,S336,I noticed this today — No refund has arrived
+D337,S337,I noticed this today — There is a second charge for the same thing
+D338,S338,Please check this payment — That purchase wasn't mine
+D339,S339,Please check this payment — There are two entries for one sale
+D340,S340,I need help with this — Someone else used my account
+D341,S341,Regarding this debit — They took more than I agreed
+D342,S342,Looking at my account — There is a second charge for the same thing
+D343,S343,Regarding this debit — The same amount came out twice
+D344,S344,I noticed this today — The credit isn't showing
+D345,S345,I contacted support yesterday — That purchase wasn't mine
+D346,S346,I noticed this today — That purchase wasn't mine
+D347,S347,Following up today — Why was I double billed?
+D348,S348,Regarding this debit — No one had permission to use my card
+D349,S349,Please check this payment — Why was I double billed?
+D350,S350,Looking at my account — My shipment hasn't arrived
+D351,S351,For this transaction — The credit isn't showing
+D352,S352,I noticed this today — The debit exceeds my invoice
+D353,S353,Regarding this debit — I sent it back but got no money
+D354,S354,Can you investigate? — The box didn't turn up
+D355,S355,I contacted support yesterday — Still waiting for my money back
+D356,S356,Please check this payment — I have a question
+D357,S357,I need help with this — Why was I double billed? and The parcel never came
+D358,S358,I noticed this today — The cashier billed me twice
+D359,S359,For this transaction — I see an unrecognized card charge
+D360,S360,I noticed this today — My shipment hasn't arrived
+D361,S361,Looking at my account — The store promised a credit
+D362,S362,Following up today — I returned it without getting paid back
+D363,S363,I need help with this — I sent it back but got no money
+D364,S364,Please check this payment — I see an unrecognized card charge
+D365,S365,Can you investigate? — Someone else used my account
+D366,S366,Following up today — This is a duplicate charge
+D367,S367,Can you investigate? — The total is incorrect
+D368,S368,Following up today — My single order appears twice
+D369,S369,I need help with this — I see a repeated debit
+D370,S370,I need help with this — Can you look into this?
+D371,S371,Please check this payment — I returned it without getting paid back
+D372,S372,For this transaction — Still waiting for my money back
+D373,S373,Following up today — One purchase shows up two times and Nothing reached my doorstep
+D374,S374,On my latest statement — The price looks wrong
+D375,S375,For this transaction — I don't recall shopping here
+D376,S376,Following up today — Where is my order?
+D377,S377,For this transaction — There are two entries for one sale
+D378,S378,On my latest statement — The receipt says less
+D379,S379,Looking at my account — There are two entries for one sale
+D380,S380,Can you investigate? — There are two entries for one sale
+D381,S381,I need help with this — I didn't make the payment
+D382,S382,Looking at my account — My delivery is missing
+D383,S383,Can you investigate? — I see an unrecognized card charge and The sum on my statement looks inflated
+D384,S384,I noticed this today — The store promised a credit
+D385,S385,Can you investigate? — The receipt says less
+D386,S386,I need help with this — Nothing reached my doorstep
+D387,S387,For this transaction — One purchase shows up two times
+D388,S388,Following up today — I don't recall shopping here
+D389,S389,Can you investigate? — The parcel never came
+D390,S390,Following up today — There is a second charge for the same thing
+D391,S391,Regarding this debit — No refund has arrived
+D392,S392,Regarding this debit — I don't recall shopping here
+D393,S393,On my latest statement — Someone else used my account
+D394,S394,I contacted support yesterday — I see a repeated debit
+D395,S395,I need help with this — Where is the reversal?
+D396,S396,Please check this payment — I think this was fraud
+D397,S397,I contacted support yesterday — I'm still owed a refund
+D398,S398,For this transaction — Something seems odd
+D399,S399,I contacted support yesterday — This is a duplicate charge
+D400,S400,Please check this payment — They charged more than quoted
+D401,S401,Following up today — I paid once but see two debits
+D402,S402,On my latest statement — I sent it back but got no money
+D403,S403,I contacted support yesterday — The credit isn't showing
+D404,S404,Please check this payment — Where is my order?
+D405,S405,For this transaction — I have a concern
+D406,S406,I noticed this today — The amount is too high
+D407,S407,Looking at my account — No refund has arrived
+D408,S408,Regarding this debit — The box didn't turn up
+D409,S409,For this transaction — My delivery is missing
+D410,S410,I noticed this today — Why was I double billed?
+D411,S411,On my latest statement — I paid once but see two debits
+D412,S412,Looking at my account — Where is my order?
+D413,S413,For this transaction — My shipment hasn't arrived
+D414,S414,I contacted support yesterday — I see a repeated debit and Where is my order?
+D415,S415,Regarding this debit — I see a repeated debit
+D416,S416,Can you investigate? — That purchase wasn't mine
+D417,S417,On my latest statement — The sum on my statement looks inflated
+D418,S418,Please check this payment — I paid once but see two debits
+D419,S419,Can you investigate? — No one had permission to use my card
+D420,S420,For this transaction — I haven't received the item
+D421,S421,I noticed this today — Someone else used my account
+D422,S422,On my latest statement — I think this was fraud and I paid once but see two debits
+D423,S423,For this transaction — That purchase wasn't mine
+D424,S424,Can you investigate? — I see a repeated debit
+D425,S425,Following up today — I see a repeated debit
+D426,S426,Following up today — That purchase wasn't mine
+D427,S427,I noticed this today — I don't recall shopping here
+D428,S428,I contacted support yesterday — When will they deliver my purchase?
+D429,S429,Looking at my account — I returned it without getting paid back
+D430,S430,Please check this payment — The credit isn't showing
+D431,S431,I contacted support yesterday — I think this was fraud and My single order appears twice
+D432,S432,Looking at my account — Where is the reversal?
+D433,S433,Following up today — The store promised a credit
+D434,S434,I need help with this — My reimbursement hasn't cleared
+D435,S435,For this transaction — The package hasn't shown up
+D436,S436,I contacted support yesterday — I was overcharged
+D437,S437,Looking at my account — The cashier billed me twice
+D438,S438,Can you investigate? — The cashier billed me twice
+D439,S439,I contacted support yesterday — I suspect my card was stolen
+D440,S440,On my latest statement — This merchant is unfamiliar and The amount is too high
+D441,S441,On my latest statement — No one had permission to use my card
+D442,S442,Regarding this debit — Still waiting for my money back
+D443,S443,I noticed this today — The package hasn't shown up
+D444,S444,I noticed this today — One purchase shows up two times
+D445,S445,I contacted support yesterday — One purchase shows up two times
+D446,S446,For this transaction — Why was I double billed?
+D447,S447,Can you investigate? — I never authorized that debit
+D448,S448,For this transaction — The amount is too high
+D449,S449,Following up today — When will they deliver my purchase?
+D450,S450,Looking at my account — They charged more than quoted
+D451,S451,I need help with this — Still waiting for my money back
+D452,S452,I noticed this today — No one had permission to use my card and I paid once but see two debits
+D453,S453,I need help with this — I think this was fraud
+D454,S454,Please check this payment — This is a duplicate charge
+D455,S455,Regarding this debit — The promised funds never came back
+D456,S456,For this transaction — Where is my order?
+D457,S457,I need help with this — Still waiting for the goods
+D458,S458,I noticed this today — The receipt says less
+D459,S459,For this transaction — I never authorized that debit
+D460,S460,On my latest statement — I think this was fraud
+D461,S461,Can you investigate? — The promised funds never came back
+D462,S462,Can you investigate? — I'm still owed a refund
+D463,S463,Following up today — The box didn't turn up
+D464,S464,Looking at my account — The same amount came out twice
+D465,S465,I contacted support yesterday — The price looks wrong and No refund has arrived
+D466,S466,Regarding this debit — My reimbursement hasn't cleared
+D467,S467,Please check this payment — I didn't make the payment
+D468,S468,I noticed this today — I see an unrecognized card charge
+D469,S469,Following up today — The total is incorrect
+D470,S470,I noticed this today — Still waiting for the goods and The credit isn't showing
+D471,S471,Can you investigate? — Nothing reached my doorstep
+D472,S472,Regarding this debit — One purchase shows up two times
+D473,S473,I noticed this today — I have a concern
+D474,S474,I need help with this — What happened here?
+D475,S475,Following up today — There are two entries for one sale
+D476,S476,For this transaction — I have a question
+D477,S477,I contacted support yesterday — I sent it back but got no money
+D478,S478,I noticed this today — The parcel never came
+D479,S479,I need help with this — My shipment hasn't arrived
+D480,S480,Following up today — The credit isn't showing
+D481,S481,I need help with this — I don't recall shopping here
+D482,S482,I need help with this — I see an unrecognized card charge
+D483,S483,Regarding this debit — I paid once but see two debits
+D484,S484,On my latest statement — The promised funds never came back
+D485,S485,I need help with this — The total is incorrect
+D486,S486,For this transaction — The debit exceeds my invoice
+D487,S487,For this transaction — They charged more than quoted
+D488,S488,Regarding this debit — What happened here?
+D489,S489,Please check this payment — The same amount came out twice
+D490,S490,I need help with this — That purchase wasn't mine
+D491,S491,I contacted support yesterday — The total is incorrect
+D492,S492,For this transaction — No one had permission to use my card
+D493,S493,Regarding this debit — I see an unrecognized card charge
+D494,S494,Can you investigate? — I don't recall shopping here
+D495,S495,I contacted support yesterday — Still waiting for the goods
+D496,S496,Looking at my account — I sent it back but got no money
+D497,S497,Can you investigate? — They charged more than quoted
+D498,S498,Following up today — I have a concern
+D499,S499,I need help with this — This merchant is unfamiliar
+D500,S500,Can you investigate? — I have a question

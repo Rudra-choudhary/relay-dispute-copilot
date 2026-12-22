@@ -1,0 +1,6258 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "local": false,
+  "batch": 10,
+  "results": [
+    {
+      "case": {
+        "id": "D01",
+        "transaction": "T21",
+        "claim": "I did not make this unauthorized card purchase."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T21"
+        },
+        "result": {
+          "id": "T21",
+          "merchant": "Peak Goods",
+          "cents": 4220,
+          "status": "posted",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 6.195897003635764e-05,
+      "retrieval_s": 0.00022791599621996284,
+      "plain": {
+        "raw": "D01|security|merchant=Peak Goods|-",
+        "queue": "security",
+        "citation": "merchant=Peak Goods",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T21 \u00b7 Peak Goods \u00b7 $42.20 \u00b7 posted. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D01|security|A1|auth=none",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T21 \u00b7 Peak Goods \u00b7 $42.20 \u00b7 posted. Authentication: none. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D01|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "security"
+    },
+    {
+      "case": {
+        "id": "D02",
+        "transaction": "T22",
+        "claim": "This payment is unfamiliar to me."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T22"
+        },
+        "result": {
+          "id": "T22",
+          "merchant": "Clay Studio",
+          "cents": 5900,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A2",
+        "A1",
+        "A3"
+      ],
+      "sql_s": 1.1625001206994057e-05,
+      "retrieval_s": 6.483402103185654e-05,
+      "plain": {
+        "raw": "D02|security|merchant=Clay Studio|-",
+        "queue": "security",
+        "citation": "merchant=Clay Studio",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T22 \u00b7 Clay Studio \u00b7 $59.00 \u00b7 posted. Authentication: verified. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D02|human|A2|auth=verified",
+        "queue": "human",
+        "citation": "A2",
+        "fact": "auth=verified",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T22 \u00b7 Clay Studio \u00b7 $59.00 \u00b7 posted. Authentication: verified. Proposed queue: human. When a verified payment is disputed as unauthorized, have a specialist reconcile the conflicting signals. [A2]"
+      },
+      "review": {
+        "raw": "D02|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D03",
+        "transaction": "T23",
+        "claim": "My card was stolen and I see an unrecognized payment."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T23"
+        },
+        "result": {
+          "id": "T23",
+          "merchant": "Finch Press",
+          "cents": 1650,
+          "status": "pending",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A3",
+        "A1",
+        "A2"
+      ],
+      "sql_s": 7.583992555737495e-06,
+      "retrieval_s": 6.624998059123755e-05,
+      "plain": {
+        "raw": "D03|security|merchant=Finch Press|-",
+        "queue": "security",
+        "citation": "merchant=Finch Press",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T23 \u00b7 Finch Press \u00b7 $16.50 \u00b7 pending. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D03|human|A3|status=pending",
+        "queue": "human",
+        "citation": "A3",
+        "fact": "status=pending",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T23 \u00b7 Finch Press \u00b7 $16.50 \u00b7 pending. Authentication: none. Proposed queue: human. Flag an unrecognized pending authorization for immediate manual review of account access. [A3]"
+      },
+      "review": {
+        "raw": "D03|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D04",
+        "transaction": "T24",
+        "claim": "My card was charged twice for one item."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T24"
+        },
+        "result": {
+          "id": "T24",
+          "merchant": "Oak Market",
+          "cents": 2150,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "T41",
+          "receipt_cents": 2150,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "posted",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B1",
+        "A2",
+        "B2"
+      ],
+      "sql_s": 8.20803688839078e-06,
+      "retrieval_s": 6.733398186042905e-05,
+      "plain": {
+        "raw": "D04|billing|receipt=matches|-",
+        "queue": "billing",
+        "citation": "receipt=matches",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T24 \u00b7 Oak Market \u00b7 $21.50 \u00b7 posted. Authentication: verified. Related debit T41: posted. Receipt: $21.50. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D04|billing|B1|peer=posted",
+        "queue": "billing",
+        "citation": "B1",
+        "fact": "peer=posted",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T24 \u00b7 Oak Market \u00b7 $21.50 \u00b7 posted. Authentication: verified. Related debit T41: posted. Receipt: $21.50. Proposed queue: billing. Send two matching posted debits to billing for duplicate investigation. [B1]"
+      },
+      "review": {
+        "raw": "D04|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D05",
+        "transaction": "T25",
+        "claim": "Why do I see a duplicate debit?"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T25"
+        },
+        "result": {
+          "id": "T25",
+          "merchant": "Lake Coffee",
+          "cents": 650,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "T42",
+          "receipt_cents": 650,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "pending",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B2",
+        "B1",
+        "B3"
+      ],
+      "sql_s": 7.499998901039362e-06,
+      "retrieval_s": 5.6958990171551704e-05,
+      "plain": {
+        "raw": "D05|billing|receipt=matches|-",
+        "queue": "billing",
+        "citation": "receipt=matches",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T25 \u00b7 Lake Coffee \u00b7 $6.50 \u00b7 posted. Authentication: verified. Related debit T42: pending. Receipt: $6.50. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D05|monitor|B2|peer=pending",
+        "queue": "monitor",
+        "citation": "B2",
+        "fact": "peer=pending",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T25 \u00b7 Lake Coffee \u00b7 $6.50 \u00b7 posted. Authentication: verified. Related debit T42: pending. Receipt: $6.50. Proposed queue: monitor. Monitor a posted debit with a matching pending hold until the hold settles or expires. [B2]"
+      },
+      "review": {
+        "raw": "D05|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D06",
+        "transaction": "T26",
+        "claim": "I see a double charge."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T26"
+        },
+        "result": {
+          "id": "T26",
+          "merchant": "Oak Market",
+          "cents": 3220,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 3220,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B3",
+        "B1",
+        "B2"
+      ],
+      "sql_s": 6.125017534941435e-06,
+      "retrieval_s": 5.1749986596405506e-05,
+      "plain": {
+        "raw": "D06|billing|receipt=matches|-",
+        "queue": "billing",
+        "citation": "receipt=matches",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T26 \u00b7 Oak Market \u00b7 $32.20 \u00b7 posted. Authentication: verified. Receipt: $32.20. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D06|human|B3|peer=none",
+        "queue": "human",
+        "citation": "B3",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T26 \u00b7 Oak Market \u00b7 $32.20 \u00b7 posted. Authentication: verified. Receipt: $32.20. Proposed queue: human. A duplicate report without a matching debit needs manual reconciliation. [B3]"
+      },
+      "review": {
+        "raw": "D06|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D07",
+        "transaction": "T27",
+        "claim": "The total is wrong on this purchase."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T27"
+        },
+        "result": {
+          "id": "T27",
+          "merchant": "Field Supply",
+          "cents": 4500,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 3500,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "differs"
+        }
+      },
+      "hits": [
+        "B4",
+        "A2",
+        "B5"
+      ],
+      "sql_s": 5.62501372769475e-06,
+      "retrieval_s": 0.0002952920040115714,
+      "plain": {
+        "raw": "D07|billing|receipt=differs|-",
+        "queue": "billing",
+        "citation": "receipt=differs",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T27 \u00b7 Field Supply \u00b7 $45.00 \u00b7 posted. Authentication: verified. Receipt: $35.00. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D07|billing|B4|receipt=differs",
+        "queue": "billing",
+        "citation": "B4",
+        "fact": "receipt=differs",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T27 \u00b7 Field Supply \u00b7 $45.00 \u00b7 posted. Authentication: verified. Receipt: $35.00. Proposed queue: billing. Send a posted amount that differs from the recorded receipt to billing for reconciliation. [B4]"
+      },
+      "review": {
+        "raw": "D07|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D08",
+        "transaction": "T28",
+        "claim": "I was overcharged for my bag."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T28"
+        },
+        "result": {
+          "id": "T28",
+          "merchant": "Bay Bags",
+          "cents": 9000,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 9000,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B5",
+        "B4"
+      ],
+      "sql_s": 6.375019438564777e-06,
+      "retrieval_s": 5.316699389368296e-05,
+      "plain": {
+        "raw": "D08|billing|receipt=matches|-",
+        "queue": "billing",
+        "citation": "receipt=matches",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T28 \u00b7 Bay Bags \u00b7 $90.00 \u00b7 posted. Authentication: verified. Receipt: $90.00. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D08|human|B5|receipt=matches",
+        "queue": "human",
+        "citation": "B5",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T28 \u00b7 Bay Bags \u00b7 $90.00 \u00b7 posted. Authentication: verified. Receipt: $90.00. Proposed queue: human. If the receipt agrees with the disputed posted amount, request manual review of the expected price. [B5]"
+      },
+      "review": {
+        "raw": "D08|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D09",
+        "transaction": "T29",
+        "claim": "My package never arrived."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T29"
+        },
+        "result": {
+          "id": "T29",
+          "merchant": "Moss Home",
+          "cents": 8500,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 8500,
+          "shipping": "overdue",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sql_s": 5.62501372769475e-06,
+      "retrieval_s": 4.979199729859829e-05,
+      "plain": {
+        "raw": "D09|orders|shipping=overdue|-",
+        "queue": "orders",
+        "citation": "shipping=overdue",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T29 \u00b7 Moss Home \u00b7 $85.00 \u00b7 posted. Authentication: verified. Receipt: $85.00. Shipment: overdue. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D09|orders|F1|shipping=overdue",
+        "queue": "orders",
+        "citation": "F1",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T29 \u00b7 Moss Home \u00b7 $85.00 \u00b7 posted. Authentication: verified. Receipt: $85.00. Shipment: overdue. Proposed queue: orders. Investigate a missing shipment once its promised delivery date has passed. [F1]"
+      },
+      "review": {
+        "raw": "D09|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "orders"
+    },
+    {
+      "case": {
+        "id": "D10",
+        "transaction": "T30",
+        "claim": "Still waiting for delivery."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T30"
+        },
+        "result": {
+          "id": "T30",
+          "merchant": "North Paper",
+          "cents": 1400,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 1400,
+          "shipping": "in_transit",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F2",
+        "F1",
+        "F3"
+      ],
+      "sql_s": 5.542009603232145e-06,
+      "retrieval_s": 4.904199158772826e-05,
+      "plain": {
+        "raw": "D10|orders|shipping=in_transit|-",
+        "queue": "orders",
+        "citation": "shipping=in_transit",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.9280272079631686,
+        "input_tokens": 60.5,
+        "output_tokens": 34.7,
+        "note": "T30 \u00b7 North Paper \u00b7 $14.00 \u00b7 posted. Authentication: verified. Receipt: $14.00. Shipment: in transit. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D10|monitor|F2|shipping=in_transit",
+        "queue": "monitor",
+        "citation": "F2",
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 1.106793041981291,
+        "input_tokens": 97.5,
+        "output_tokens": 61.2,
+        "note": "T30 \u00b7 North Paper \u00b7 $14.00 \u00b7 posted. Authentication: verified. Receipt: $14.00. Shipment: in transit. Proposed queue: monitor. Track a shipment still within its promised delivery window. [F2]"
+      },
+      "review": {
+        "raw": "D10|ok",
+        "decision": "ok",
+        "seconds": 1.2156323340022936,
+        "input_tokens": 105.6,
+        "output_tokens": 55.4
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D11",
+        "transaction": "T31",
+        "claim": "The parcel is missing."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T31"
+        },
+        "result": {
+          "id": "T31",
+          "merchant": "Clay Studio",
+          "cents": 3950,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 3950,
+          "shipping": "delivered",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F3",
+        "F1",
+        "F2"
+      ],
+      "sql_s": 8.30839853733778e-05,
+      "retrieval_s": 0.00035183399450033903,
+      "plain": {
+        "raw": "D11|orders|shipping=delivered|-",
+        "queue": "orders",
+        "citation": "shipping=delivered",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T31 \u00b7 Clay Studio \u00b7 $39.50 \u00b7 posted. Authentication: verified. Receipt: $39.50. Shipment: delivered. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D11|human|F3|shipping=delivered",
+        "queue": "human",
+        "citation": "F3",
+        "fact": "shipping=delivered",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T31 \u00b7 Clay Studio \u00b7 $39.50 \u00b7 posted. Authentication: verified. Receipt: $39.50. Shipment: delivered. Proposed queue: human. Escalate a missing parcel with a delivered scan for manual proof-of-delivery review. [F3]"
+      },
+      "review": {
+        "raw": "D11|ok",
+        "decision": "ok",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D12",
+        "transaction": "T32",
+        "claim": "Where is my refund?"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T32"
+        },
+        "result": {
+          "id": "T32",
+          "merchant": "Peak Goods",
+          "cents": 6900,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 6900,
+          "shipping": null,
+          "refund_days": 7,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 2.195802517235279e-05,
+      "retrieval_s": 0.0001532500027678907,
+      "plain": {
+        "raw": "D12|credits|refund_days=7|-",
+        "queue": "credits",
+        "citation": "refund_days=7",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T32 \u00b7 Peak Goods \u00b7 $69.00 \u00b7 posted. Authentication: verified. Receipt: $69.00. Refund outstanding for 7 days. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D12|credits|F4|refund_days=7",
+        "queue": "credits",
+        "citation": "F4",
+        "fact": "refund_days=7",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T32 \u00b7 Peak Goods \u00b7 $69.00 \u00b7 posted. Authentication: verified. Receipt: $69.00. Refund outstanding for 7 days. Proposed queue: credits. Trace a promised refund that remains outstanding for seven or more calendar days. [F4]"
+      },
+      "review": {
+        "raw": "D12|ok",
+        "decision": "ok",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": true,
+      "final": "credits"
+    },
+    {
+      "case": {
+        "id": "D13",
+        "transaction": "T33",
+        "claim": "I haven't seen my credit yet."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T33"
+        },
+        "result": {
+          "id": "T33",
+          "merchant": "East Ceramics",
+          "cents": 3200,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 3200,
+          "shipping": null,
+          "refund_days": 6,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F5",
+        "F4"
+      ],
+      "sql_s": 1.850002445280552e-05,
+      "retrieval_s": 0.00015620799968019128,
+      "plain": {
+        "raw": "D13|credits|refund_days=6|-",
+        "queue": "credits",
+        "citation": "refund_days=6",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T33 \u00b7 East Ceramics \u00b7 $32.00 \u00b7 posted. Authentication: verified. Receipt: $32.00. Refund outstanding for 6 days. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D13|monitor|F5|refund_days=6",
+        "queue": "monitor",
+        "citation": "F5",
+        "fact": "refund_days=6",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T33 \u00b7 East Ceramics \u00b7 $32.00 \u00b7 posted. Authentication: verified. Receipt: $32.00. Refund outstanding for 6 days. Proposed queue: monitor. Monitor an outstanding refund for the first seven calendar days after confirmation. [F5]"
+      },
+      "review": {
+        "raw": "D13|ok",
+        "decision": "ok",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D14",
+        "transaction": "T34",
+        "claim": "The promised refund hasn't come through."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T34"
+        },
+        "result": {
+          "id": "T34",
+          "merchant": "City Cycle",
+          "cents": 11799,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 11799,
+          "shipping": null,
+          "refund_days": 12,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 1.750001683831215e-05,
+      "retrieval_s": 0.00015295797493308783,
+      "plain": {
+        "raw": "D14|credits|refund_days=12|-",
+        "queue": "credits",
+        "citation": "refund_days=12",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T34 \u00b7 City Cycle \u00b7 $117.99 \u00b7 posted. Authentication: verified. Receipt: $117.99. Refund outstanding for 12 days. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D14|credits|F4|refund_days=12",
+        "queue": "credits",
+        "citation": "F4",
+        "fact": "refund_days=12",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T34 \u00b7 City Cycle \u00b7 $117.99 \u00b7 posted. Authentication: verified. Receipt: $117.99. Refund outstanding for 12 days. Proposed queue: credits. Trace a promised refund that remains outstanding for seven or more calendar days. [F4]"
+      },
+      "review": {
+        "raw": "D14|ok",
+        "decision": "ok",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": true,
+      "final": "credits"
+    },
+    {
+      "case": {
+        "id": "D15",
+        "transaction": "T35",
+        "claim": "My payment was unauthorized."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T35"
+        },
+        "result": {
+          "id": "T35",
+          "merchant": "West Supply",
+          "cents": 2750,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 1.7250014934688807e-05,
+      "retrieval_s": 0.00015266600530594587,
+      "plain": {
+        "raw": "D15|security|status=posted|-",
+        "queue": "security",
+        "citation": "status=posted",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T35 \u00b7 West Supply \u00b7 $27.50 \u00b7 posted. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D15|security|A1|auth=none",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T35 \u00b7 West Supply \u00b7 $27.50 \u00b7 posted. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D15|ok",
+        "decision": "ok",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D16",
+        "transaction": "T36",
+        "claim": "The price is incorrect."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T36"
+        },
+        "result": {
+          "id": "T36",
+          "merchant": "Bay Bags",
+          "cents": 7100,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "B4",
+        "B5"
+      ],
+      "sql_s": 1.7333950381726027e-05,
+      "retrieval_s": 0.00013550004223361611,
+      "plain": {
+        "raw": "D16|billing|cents=7100|-",
+        "queue": "billing",
+        "citation": "cents=7100",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T36 \u00b7 Bay Bags \u00b7 $71.00 \u00b7 posted. Authentication: verified. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D16|human|B5|receipt_cents=7100",
+        "queue": "human",
+        "citation": "B5",
+        "fact": "receipt_cents=7100",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T36 \u00b7 Bay Bags \u00b7 $71.00 \u00b7 posted. Authentication: verified. Proposed queue: human. If the receipt agrees with the disputed posted amount, request manual review of the expected price. [B5]"
+      },
+      "review": {
+        "raw": "D16|ok",
+        "decision": "ok",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D17",
+        "transaction": "T37",
+        "claim": "My refund is missing."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T37"
+        },
+        "result": {
+          "id": "T37",
+          "merchant": "City Cycle",
+          "cents": 8450,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 8450,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5",
+        "F1"
+      ],
+      "sql_s": 1.612497726455331e-05,
+      "retrieval_s": 0.00016412499826401472,
+      "plain": {
+        "raw": "D17|credits|receipt=matches|-",
+        "queue": "credits",
+        "citation": "receipt=matches",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T37 \u00b7 City Cycle \u00b7 $84.50 \u00b7 posted. Authentication: verified. Receipt: $84.50. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D17|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T37 \u00b7 City Cycle \u00b7 $84.50 \u00b7 posted. Authentication: verified. Receipt: $84.50. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D17|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D18",
+        "transaction": "T99",
+        "claim": "There is a duplicate debit."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T99"
+        },
+        "result": null
+      },
+      "hits": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "sql_s": 9.207986295223236e-06,
+      "retrieval_s": 0.0001598750241100788,
+      "plain": {
+        "raw": "D18|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D18|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D18|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D19",
+        "transaction": "T39",
+        "claim": "Please help me with this."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T39"
+        },
+        "result": {
+          "id": "T39",
+          "merchant": "Peak Goods",
+          "cents": 1500,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 1500,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 1.7457990907132626e-05,
+      "retrieval_s": 0.00012450001668184996,
+      "plain": {
+        "raw": "D19|human|receipt=matches|-",
+        "queue": "human",
+        "citation": "receipt=matches",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T39 \u00b7 Peak Goods \u00b7 $15.00 \u00b7 posted. Authentication: verified. Receipt: $15.00. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D19|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T39 \u00b7 Peak Goods \u00b7 $15.00 \u00b7 posted. Authentication: verified. Receipt: $15.00. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D19|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D20",
+        "transaction": "T40",
+        "claim": "An unauthorized purchase and a duplicate debit."
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "T40"
+        },
+        "result": {
+          "id": "T40",
+          "merchant": "Moss Home",
+          "cents": 3700,
+          "status": "posted",
+          "auth": "none",
+          "match_id": "T43",
+          "receipt_cents": 3700,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "posted",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "A1",
+        "B1",
+        "A2"
+      ],
+      "sql_s": 1.912500010803342e-05,
+      "retrieval_s": 0.00018779101083055139,
+      "plain": {
+        "raw": "D20|human|auth=none|-",
+        "queue": "human",
+        "citation": "auth=none",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0480730420094915,
+        "input_tokens": 57.1,
+        "output_tokens": 50.1,
+        "note": "T40 \u00b7 Moss Home \u00b7 $37.00 \u00b7 posted. Authentication: none. Related debit T43: posted. Receipt: $37.00. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D20|security|A1|auth=none",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.380685625015758,
+        "input_tokens": 98.0,
+        "output_tokens": 77.7,
+        "note": "T40 \u00b7 Moss Home \u00b7 $37.00 \u00b7 posted. Authentication: none. Related debit T43: posted. Receipt: $37.00. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D20|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1697064579930156,
+        "input_tokens": 105.1,
+        "output_tokens": 50.9
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D21",
+        "transaction": "X21",
+        "claim": "Waiting to get my money back"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X21"
+        },
+        "result": {
+          "id": "X21",
+          "merchant": "Lake Coffee",
+          "cents": 2928,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 2928,
+          "shipping": null,
+          "refund_days": 15,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 5.162501474842429e-05,
+      "retrieval_s": 0.00021358300000429153,
+      "plain": {
+        "raw": "D21|credits|refund_days=15",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X21 \u00b7 Lake Coffee \u00b7 $29.28 \u00b7 posted. Authentication: verified. Receipt: $29.28. Refund outstanding for 15 days. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D21|credits|F4|refund_days=15",
+        "queue": "credits",
+        "citation": "F4",
+        "fact": "refund_days=15",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X21 \u00b7 Lake Coffee \u00b7 $29.28 \u00b7 posted. Authentication: verified. Receipt: $29.28. Refund outstanding for 15 days. Proposed queue: credits. Trace a promised refund that remains outstanding for seven or more calendar days. [F4]"
+      },
+      "review": {
+        "raw": "D21|ok",
+        "decision": "ok",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": true,
+      "final": "credits"
+    },
+    {
+      "case": {
+        "id": "D22",
+        "transaction": "X22",
+        "claim": "My statement seems odd"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X22"
+        },
+        "result": {
+          "id": "X22",
+          "merchant": "Oak Market",
+          "cents": 3065,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 3065,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 2.1082989405840635e-05,
+      "retrieval_s": 0.00012033298844471574,
+      "plain": {
+        "raw": "D22|billing|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X22 \u00b7 Oak Market \u00b7 $30.65 \u00b7 posted. Authentication: verified. Receipt: $30.65. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D22|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X22 \u00b7 Oak Market \u00b7 $30.65 \u00b7 posted. Authentication: verified. Receipt: $30.65. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D22|uncertain",
+        "decision": "uncertain",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D23",
+        "transaction": "X23",
+        "claim": "This debit was unauthorized"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X23"
+        },
+        "result": {
+          "id": "X23",
+          "merchant": "Field Supply",
+          "cents": 3202,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "B3",
+        "A1",
+        "A2"
+      ],
+      "sql_s": 1.7332960851490498e-05,
+      "retrieval_s": 0.0001674999948590994,
+      "plain": {
+        "raw": "D23|security|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X23 \u00b7 Field Supply \u00b7 $32.02 \u00b7 posted. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D23|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X23 \u00b7 Field Supply \u00b7 $32.02 \u00b7 posted. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D23|ok",
+        "decision": "ok",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D24",
+        "transaction": "X24",
+        "claim": "Delivery overdue"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X24"
+        },
+        "result": null
+      },
+      "hits": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sql_s": 9.124982170760632e-06,
+      "retrieval_s": 0.00013154203770682216,
+      "plain": {
+        "raw": "D24|human|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D24|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D24|topic",
+        "decision": "topic",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D25",
+        "transaction": "X25",
+        "claim": "The receipt shows less than the debit"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X25"
+        },
+        "result": {
+          "id": "X25",
+          "merchant": "Moss Home",
+          "cents": 3476,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 3176,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "differs"
+        }
+      },
+      "hits": [
+        "B3",
+        "B1",
+        "B2"
+      ],
+      "sql_s": 1.754198456183076e-05,
+      "retrieval_s": 0.00015787500888109207,
+      "plain": {
+        "raw": "D25|billing|receipt=differs",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X25 \u00b7 Moss Home \u00b7 $34.76 \u00b7 posted. Authentication: verified. Receipt: $31.76. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D25|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X25 \u00b7 Moss Home \u00b7 $34.76 \u00b7 posted. Authentication: verified. Receipt: $31.76. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D25|ok",
+        "decision": "ok",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D26",
+        "transaction": "X26",
+        "claim": "I don't recognize this merchant"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X26"
+        },
+        "result": {
+          "id": "X26",
+          "merchant": "North Paper",
+          "cents": 3613,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [],
+      "sql_s": 1.6249949112534523e-05,
+      "retrieval_s": 0.0001266250037588179,
+      "plain": {
+        "raw": "D26|security|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X26 \u00b7 North Paper \u00b7 $36.13 \u00b7 posted. Authentication: verified. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D26|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X26 \u00b7 North Paper \u00b7 $36.13 \u00b7 posted. Authentication: verified. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D26|uncertain",
+        "decision": "uncertain",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D27",
+        "transaction": "X27",
+        "claim": "The credit has not appeared"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X27"
+        },
+        "result": {
+          "id": "X27",
+          "merchant": "Clay Studio",
+          "cents": 3750,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 3750,
+          "shipping": null,
+          "refund_days": 9,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 1.60830095410347e-05,
+      "retrieval_s": 0.00014325004303827882,
+      "plain": {
+        "raw": "D27|credits|refund_days=9",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X27 \u00b7 Clay Studio \u00b7 $37.50 \u00b7 posted. Authentication: verified. Receipt: $37.50. Refund outstanding for 9 days. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D27|credits|F4|refund_days=9",
+        "queue": "credits",
+        "citation": "F4",
+        "fact": "refund_days=9",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X27 \u00b7 Clay Studio \u00b7 $37.50 \u00b7 posted. Authentication: verified. Receipt: $37.50. Refund outstanding for 9 days. Proposed queue: credits. Trace a promised refund that remains outstanding for seven or more calendar days. [F4]"
+      },
+      "review": {
+        "raw": "D27|ok",
+        "decision": "ok",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": true,
+      "final": "credits"
+    },
+    {
+      "case": {
+        "id": "D28",
+        "transaction": "X28",
+        "claim": "Unauthorized debit on my statement"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X28"
+        },
+        "result": {
+          "id": "X28",
+          "merchant": "Peak Goods",
+          "cents": 3887,
+          "status": "posted",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "B3",
+        "A2"
+      ],
+      "sql_s": 1.5833007637411356e-05,
+      "retrieval_s": 0.00016799999866634607,
+      "plain": {
+        "raw": "D28|security|auth=none",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X28 \u00b7 Peak Goods \u00b7 $38.87 \u00b7 posted. Authentication: none. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D28|security|A1|auth=none",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X28 \u00b7 Peak Goods \u00b7 $38.87 \u00b7 posted. Authentication: none. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D28|ok",
+        "decision": "ok",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": true,
+      "final": "security"
+    },
+    {
+      "case": {
+        "id": "D29",
+        "transaction": "X29",
+        "claim": "Where is the reversal"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X29"
+        },
+        "result": {
+          "id": "X29",
+          "merchant": "East Ceramics",
+          "cents": 4024,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 4024,
+          "shipping": null,
+          "refund_days": 0,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F5",
+        "F4"
+      ],
+      "sql_s": 1.6041973140090704e-05,
+      "retrieval_s": 0.00013183301780372858,
+      "plain": {
+        "raw": "D29|credits|refund_days=0",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X29 \u00b7 East Ceramics \u00b7 $40.24 \u00b7 posted. Authentication: verified. Receipt: $40.24. Refund outstanding for 0 days. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D29|monitor|F5|refund_days=0",
+        "queue": "monitor",
+        "citation": "F5",
+        "fact": "refund_days=0",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X29 \u00b7 East Ceramics \u00b7 $40.24 \u00b7 posted. Authentication: verified. Receipt: $40.24. Refund outstanding for 0 days. Proposed queue: monitor. Monitor an outstanding refund for the first seven calendar days after confirmation. [F5]"
+      },
+      "review": {
+        "raw": "D29|ok",
+        "decision": "ok",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D30",
+        "transaction": "X30",
+        "claim": "Package not at the door"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X30"
+        },
+        "result": {
+          "id": "X30",
+          "merchant": "City Cycle",
+          "cents": 4161,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 4161,
+          "shipping": "delivered",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F3",
+        "F1",
+        "F2"
+      ],
+      "sql_s": 1.675001112744212e-05,
+      "retrieval_s": 0.00016412499826401472,
+      "plain": {
+        "raw": "D30|orders|shipping=delivered",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": true,
+        "seconds": 65.9909096249612,
+        "input_tokens": 55.7,
+        "output_tokens": 37.9,
+        "note": "X30 \u00b7 City Cycle \u00b7 $41.61 \u00b7 posted. Authentication: verified. Receipt: $41.61. Shipment: delivered. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D30|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.091600792016834,
+        "input_tokens": 88.4,
+        "output_tokens": 45.4,
+        "note": "X30 \u00b7 City Cycle \u00b7 $41.61 \u00b7 posted. Authentication: verified. Receipt: $41.61. Shipment: delivered. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D30|ok",
+        "decision": "ok",
+        "seconds": 0.956165499985218,
+        "input_tokens": 93.7,
+        "output_tokens": 49.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D31",
+        "transaction": "X31",
+        "claim": "Still no refund after returning it"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X31"
+        },
+        "result": {
+          "id": "X31",
+          "merchant": "West Supply",
+          "cents": 4298,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 4298,
+          "shipping": null,
+          "refund_days": 7,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 0.00015829200856387615,
+      "retrieval_s": 0.0012283340329304338,
+      "plain": {
+        "raw": "D31|credits|refund_days=7|refund_days=7",
+        "queue": "credits",
+        "citation": "refund_days=7",
+        "fact": "refund_days=7",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X31 \u00b7 West Supply \u00b7 $42.98 \u00b7 posted. Authentication: verified. Receipt: $42.98. Refund outstanding for 7 days. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D31|credits|F4|refund_days=7",
+        "queue": "credits",
+        "citation": "F4",
+        "fact": "refund_days=7",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X31 \u00b7 West Supply \u00b7 $42.98 \u00b7 posted. Authentication: verified. Receipt: $42.98. Refund outstanding for 7 days. Proposed queue: credits. Trace a promised refund that remains outstanding for seven or more calendar days. [F4]"
+      },
+      "review": {
+        "raw": "D31|ok",
+        "decision": "ok",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": true,
+      "final": "credits"
+    },
+    {
+      "case": {
+        "id": "D32",
+        "transaction": "X32",
+        "claim": "Still waiting for the goods"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X32"
+        },
+        "result": {
+          "id": "X32",
+          "merchant": "Bay Bags",
+          "cents": 4435,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 4435,
+          "shipping": "overdue",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 2.0709005184471607e-05,
+      "retrieval_s": 9.425001917406917e-05,
+      "plain": {
+        "raw": "D32|orders|shipping=overdue|shipping=overdue",
+        "queue": "orders",
+        "citation": "shipping=overdue",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X32 \u00b7 Bay Bags \u00b7 $44.35 \u00b7 posted. Authentication: verified. Receipt: $44.35. Shipment: overdue. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D32|human|human|shipping=overdue",
+        "queue": "human",
+        "citation": "human",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X32 \u00b7 Bay Bags \u00b7 $44.35 \u00b7 posted. Authentication: verified. Receipt: $44.35. Shipment: overdue. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D32|topic",
+        "decision": "topic",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D33",
+        "transaction": "X33",
+        "claim": "They say delivered but I received nothing"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X33"
+        },
+        "result": {
+          "id": "X33",
+          "merchant": "City Cycle",
+          "cents": 4572,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 4572,
+          "shipping": "delivered",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F3",
+        "F1",
+        "F2"
+      ],
+      "sql_s": 1.3415992725640535e-05,
+      "retrieval_s": 0.000120542012155056,
+      "plain": {
+        "raw": "D33|orders|shipping=delivered|shipping=delivered",
+        "queue": "orders",
+        "citation": "shipping=delivered",
+        "fact": "shipping=delivered",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X33 \u00b7 City Cycle \u00b7 $45.72 \u00b7 posted. Authentication: verified. Receipt: $45.72. Shipment: delivered. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D33|human|F3|shipping=delivered",
+        "queue": "human",
+        "citation": "F3",
+        "fact": "shipping=delivered",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X33 \u00b7 City Cycle \u00b7 $45.72 \u00b7 posted. Authentication: verified. Receipt: $45.72. Shipment: delivered. Proposed queue: human. Escalate a missing parcel with a delivered scan for manual proof-of-delivery review. [F3]"
+      },
+      "review": {
+        "raw": "D33|topic",
+        "decision": "topic",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D34",
+        "transaction": "X34",
+        "claim": "Store promised a credit"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X34"
+        },
+        "result": {
+          "id": "X34",
+          "merchant": "Peak Goods",
+          "cents": 4709,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 4709,
+          "shipping": null,
+          "refund_days": 5,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F5",
+        "F4"
+      ],
+      "sql_s": 1.2542004697024822e-05,
+      "retrieval_s": 9.966595098376274e-05,
+      "plain": {
+        "raw": "D34|credits|refund_days=5|refund_days=5",
+        "queue": "credits",
+        "citation": "refund_days=5",
+        "fact": "refund_days=5",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X34 \u00b7 Peak Goods \u00b7 $47.09 \u00b7 posted. Authentication: verified. Receipt: $47.09. Refund outstanding for 5 days. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D34|monitor|F5|refund_days=5",
+        "queue": "monitor",
+        "citation": "F5",
+        "fact": "refund_days=5",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X34 \u00b7 Peak Goods \u00b7 $47.09 \u00b7 posted. Authentication: verified. Receipt: $47.09. Refund outstanding for 5 days. Proposed queue: monitor. Monitor an outstanding refund for the first seven calendar days after confirmation. [F5]"
+      },
+      "review": {
+        "raw": "D34|ok",
+        "decision": "ok",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D35",
+        "transaction": "X35",
+        "claim": "Price higher than advertised"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X35"
+        },
+        "result": {
+          "id": "X35",
+          "merchant": "Clay Studio",
+          "cents": 4846,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 4846,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B5",
+        "B4"
+      ],
+      "sql_s": 1.2000033166259527e-05,
+      "retrieval_s": 0.00010608398588374257,
+      "plain": {
+        "raw": "D35|billing|cents=4846|cents=4846",
+        "queue": "billing",
+        "citation": "cents=4846",
+        "fact": "cents=4846",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X35 \u00b7 Clay Studio \u00b7 $48.46 \u00b7 posted. Authentication: verified. Receipt: $48.46. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D35|human|B5|receipt=matches",
+        "queue": "human",
+        "citation": "B5",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X35 \u00b7 Clay Studio \u00b7 $48.46 \u00b7 posted. Authentication: verified. Receipt: $48.46. Proposed queue: human. If the receipt agrees with the disputed posted amount, request manual review of the expected price. [B5]"
+      },
+      "review": {
+        "raw": "D35|ok",
+        "decision": "ok",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D36",
+        "transaction": "X36",
+        "claim": "My order never arrived"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X36"
+        },
+        "result": {
+          "id": "X36",
+          "merchant": "Finch Press",
+          "cents": 4983,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 4983,
+          "shipping": "overdue",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sql_s": 1.2375006917864084e-05,
+      "retrieval_s": 0.00011716701555997133,
+      "plain": {
+        "raw": "D36|orders|shipping=overdue|shipping=overdue",
+        "queue": "orders",
+        "citation": "shipping=overdue",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X36 \u00b7 Finch Press \u00b7 $49.83 \u00b7 posted. Authentication: verified. Receipt: $49.83. Shipment: overdue. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D36|orders|F1|shipping=overdue",
+        "queue": "orders",
+        "citation": "F1",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X36 \u00b7 Finch Press \u00b7 $49.83 \u00b7 posted. Authentication: verified. Receipt: $49.83. Shipment: overdue. Proposed queue: orders. Investigate a missing shipment once its promised delivery date has passed. [F1]"
+      },
+      "review": {
+        "raw": "D36|ok",
+        "decision": "ok",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": true,
+      "final": "orders"
+    },
+    {
+      "case": {
+        "id": "D37",
+        "transaction": "X37",
+        "claim": "Incorrect amount billed"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X37"
+        },
+        "result": {
+          "id": "X37",
+          "merchant": "Oak Market",
+          "cents": 5120,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 5120,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B5",
+        "B4"
+      ],
+      "sql_s": 1.1791009455919266e-05,
+      "retrieval_s": 9.483296889811754e-05,
+      "plain": {
+        "raw": "D37|billing|cents=5120|cents=5120",
+        "queue": "billing",
+        "citation": "cents=5120",
+        "fact": "cents=5120",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X37 \u00b7 Oak Market \u00b7 $51.20 \u00b7 posted. Authentication: verified. Receipt: $51.20. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D37|human|B5|receipt=matches",
+        "queue": "human",
+        "citation": "B5",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X37 \u00b7 Oak Market \u00b7 $51.20 \u00b7 posted. Authentication: verified. Receipt: $51.20. Proposed queue: human. If the receipt agrees with the disputed posted amount, request manual review of the expected price. [B5]"
+      },
+      "review": {
+        "raw": "D37|ok",
+        "decision": "ok",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D38",
+        "transaction": "X38",
+        "claim": "The parcel isn't here"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X38"
+        },
+        "result": {
+          "id": "X38",
+          "merchant": "Lake Coffee",
+          "cents": 5257,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 5257,
+          "shipping": "in_transit",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F2",
+        "F1",
+        "F3"
+      ],
+      "sql_s": 2.31250305660069e-05,
+      "retrieval_s": 0.00010820897296071053,
+      "plain": {
+        "raw": "D38|orders|shipping=in_transit|shipping=in_transit",
+        "queue": "orders",
+        "citation": "shipping=in_transit",
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X38 \u00b7 Lake Coffee \u00b7 $52.57 \u00b7 posted. Authentication: verified. Receipt: $52.57. Shipment: in transit. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D38|monitor|F2|shipping=in_transit",
+        "queue": "monitor",
+        "citation": "F2",
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X38 \u00b7 Lake Coffee \u00b7 $52.57 \u00b7 posted. Authentication: verified. Receipt: $52.57. Shipment: in transit. Proposed queue: monitor. Track a shipment still within its promised delivery window. [F2]"
+      },
+      "review": {
+        "raw": "D38|ok",
+        "decision": "ok",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D39",
+        "transaction": "X39",
+        "claim": "Delivery scan but no box"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X39"
+        },
+        "result": {
+          "id": "X39",
+          "merchant": "Oak Market",
+          "cents": 5394,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 5394,
+          "shipping": "delivered",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F3",
+        "F1",
+        "F2"
+      ],
+      "sql_s": 1.183303538709879e-05,
+      "retrieval_s": 0.00010608299635350704,
+      "plain": {
+        "raw": "D39|orders|shipping=delivered|shipping=delivered",
+        "queue": "orders",
+        "citation": "shipping=delivered",
+        "fact": "shipping=delivered",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X39 \u00b7 Oak Market \u00b7 $53.94 \u00b7 posted. Authentication: verified. Receipt: $53.94. Shipment: delivered. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D39|human|F3|shipping=delivered",
+        "queue": "human",
+        "citation": "F3",
+        "fact": "shipping=delivered",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X39 \u00b7 Oak Market \u00b7 $53.94 \u00b7 posted. Authentication: verified. Receipt: $53.94. Shipment: delivered. Proposed queue: human. Escalate a missing parcel with a delivered scan for manual proof-of-delivery review. [F3]"
+      },
+      "review": {
+        "raw": "D39|ok",
+        "decision": "ok",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D40",
+        "transaction": "X40",
+        "claim": "Unrecognized payment today"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X40"
+        },
+        "result": {
+          "id": "X40",
+          "merchant": "Field Supply",
+          "cents": 5531,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 1.1541007552295923e-05,
+      "retrieval_s": 0.00010679196566343307,
+      "plain": {
+        "raw": "D40|security|merchant=Field Supply|merchant=Field Supply",
+        "queue": "security",
+        "citation": "merchant=Field Supply",
+        "fact": "merchant=Field Supply",
+        "invalid": false,
+        "seconds": 1.0113713329774328,
+        "input_tokens": 61.2,
+        "output_tokens": 44.2,
+        "note": "X40 \u00b7 Field Supply \u00b7 $55.31 \u00b7 posted. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D40|security|A1|status=posted",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "status=posted",
+        "invalid": false,
+        "seconds": 1.0518211249727756,
+        "input_tokens": 94.9,
+        "output_tokens": 66.2,
+        "note": "X40 \u00b7 Field Supply \u00b7 $55.31 \u00b7 posted. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D40|ok",
+        "decision": "ok",
+        "seconds": 1.0891534999827854,
+        "input_tokens": 103.4,
+        "output_tokens": 64.8
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D41",
+        "transaction": "X41",
+        "claim": "I didn't authorize this payment"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X41"
+        },
+        "result": {
+          "id": "X41",
+          "merchant": "Bay Bags",
+          "cents": 5668,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A2",
+        "A1",
+        "A3"
+      ],
+      "sql_s": 0.00015320803504437208,
+      "retrieval_s": 0.0002988750347867608,
+      "plain": {
+        "raw": "D41|security|X41|peer=none",
+        "queue": "security",
+        "citation": "X41",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "X41 \u00b7 Bay Bags \u00b7 $56.68 \u00b7 posted. Authentication: verified. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D41|human|A2|auth=verified",
+        "queue": "human",
+        "citation": "A2",
+        "fact": "auth=verified",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "X41 \u00b7 Bay Bags \u00b7 $56.68 \u00b7 posted. Authentication: verified. Proposed queue: human. When a verified payment is disputed as unauthorized, have a specialist reconcile the conflicting signals. [A2]"
+      },
+      "review": {
+        "raw": "D41|ok",
+        "decision": "ok",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D42",
+        "transaction": "X42",
+        "claim": "My stolen card was used online"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X42"
+        },
+        "result": {
+          "id": "X42",
+          "merchant": "Moss Home",
+          "cents": 5805,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A2",
+        "A1",
+        "A3"
+      ],
+      "sql_s": 2.1209008991718292e-05,
+      "retrieval_s": 0.00016741699073463678,
+      "plain": {
+        "raw": "D42|security|X42|peer=none",
+        "queue": "security",
+        "citation": "X42",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "X42 \u00b7 Moss Home \u00b7 $58.05 \u00b7 posted. Authentication: verified. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D42|human|A2|auth=verified",
+        "queue": "human",
+        "citation": "A2",
+        "fact": "auth=verified",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "X42 \u00b7 Moss Home \u00b7 $58.05 \u00b7 posted. Authentication: verified. Proposed queue: human. When a verified payment is disputed as unauthorized, have a specialist reconcile the conflicting signals. [A2]"
+      },
+      "review": {
+        "raw": "D42|ok",
+        "decision": "ok",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D43",
+        "transaction": "X43",
+        "claim": "They took my money twice"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X43"
+        },
+        "result": {
+          "id": "X43",
+          "merchant": "North Paper",
+          "cents": 5942,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 5942,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B3",
+        "F4",
+        "F5"
+      ],
+      "sql_s": 1.833401620388031e-05,
+      "retrieval_s": 0.0001728750066831708,
+      "plain": {
+        "raw": "D43|billing|X43|receipt=matches",
+        "queue": "billing",
+        "citation": "X43",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "X43 \u00b7 North Paper \u00b7 $59.42 \u00b7 posted. Authentication: verified. Receipt: $59.42. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D43|human|B3|peer=none",
+        "queue": "human",
+        "citation": "B3",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "X43 \u00b7 North Paper \u00b7 $59.42 \u00b7 posted. Authentication: verified. Receipt: $59.42. Proposed queue: human. A duplicate report without a matching debit needs manual reconciliation. [B3]"
+      },
+      "review": {
+        "raw": "D43|ok",
+        "decision": "ok",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D44",
+        "transaction": "X44",
+        "claim": "When is delivery"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X44"
+        },
+        "result": {
+          "id": "X44",
+          "merchant": "Clay Studio",
+          "cents": 6079,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sql_s": 1.7417012713849545e-05,
+      "retrieval_s": 0.0001360419555567205,
+      "plain": {
+        "raw": "D44|orders|X44|peer=none",
+        "queue": "orders",
+        "citation": "X44",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "X44 \u00b7 Clay Studio \u00b7 $60.79 \u00b7 posted. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D44|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "X44 \u00b7 Clay Studio \u00b7 $60.79 \u00b7 posted. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D44|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D45",
+        "transaction": "X45",
+        "claim": "I have a repeated debit"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X45"
+        },
+        "result": {
+          "id": "X45",
+          "merchant": "Peak Goods",
+          "cents": 6216,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 6216,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B3",
+        "B1",
+        "B2"
+      ],
+      "sql_s": 1.6624981071799994e-05,
+      "retrieval_s": 0.00014754204312339425,
+      "plain": {
+        "raw": "D45|billing|X45|receipt=matches",
+        "queue": "billing",
+        "citation": "X45",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "X45 \u00b7 Peak Goods \u00b7 $62.16 \u00b7 posted. Authentication: verified. Receipt: $62.16. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D45|human|B3|peer=none",
+        "queue": "human",
+        "citation": "B3",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "X45 \u00b7 Peak Goods \u00b7 $62.16 \u00b7 posted. Authentication: verified. Receipt: $62.16. Proposed queue: human. A duplicate report without a matching debit needs manual reconciliation. [B3]"
+      },
+      "review": {
+        "raw": "D45|ok",
+        "decision": "ok",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D46",
+        "transaction": "X46",
+        "claim": "Charged twice at lunch"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X46"
+        },
+        "result": null
+      },
+      "hits": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "sql_s": 8.500006515532732e-06,
+      "retrieval_s": 0.00014120899140834808,
+      "plain": {
+        "raw": "D46|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D46|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D46|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D47",
+        "transaction": "X47",
+        "claim": "Refund never came"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X47"
+        },
+        "result": null
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 7.750000804662704e-06,
+      "retrieval_s": 0.00012508296640589833,
+      "plain": {
+        "raw": "D47|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D47|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D47|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D48",
+        "transaction": "X48",
+        "claim": "Reversal has not appeared"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X48"
+        },
+        "result": {
+          "id": "X48",
+          "merchant": "West Supply",
+          "cents": 6627,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 6627,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 1.6290985513478518e-05,
+      "retrieval_s": 0.0001307909842580557,
+      "plain": {
+        "raw": "D48|monitor|X48|peer=none",
+        "queue": "monitor",
+        "citation": "X48",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "X48 \u00b7 West Supply \u00b7 $66.27 \u00b7 posted. Authentication: verified. Receipt: $66.27. Proposed queue: monitor. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D48|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "X48 \u00b7 West Supply \u00b7 $66.27 \u00b7 posted. Authentication: verified. Receipt: $66.27. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D48|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D49",
+        "transaction": "X49",
+        "claim": "Waiting on my shipment"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X49"
+        },
+        "result": {
+          "id": "X49",
+          "merchant": "Bay Bags",
+          "cents": 6764,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 6764,
+          "shipping": "in_transit",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 1.6000005416572094e-05,
+      "retrieval_s": 0.00011362502118572593,
+      "plain": {
+        "raw": "D49|orders|X49|shipping=in_transit",
+        "queue": "orders",
+        "citation": "X49",
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "X49 \u00b7 Bay Bags \u00b7 $67.64 \u00b7 posted. Authentication: verified. Receipt: $67.64. Shipment: in transit. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D49|monitor|F2|shipping=in_transit",
+        "queue": "monitor",
+        "citation": "F2",
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "X49 \u00b7 Bay Bags \u00b7 $67.64 \u00b7 posted. Authentication: verified. Receipt: $67.64. Shipment: in transit. Proposed queue: monitor. No verified policy citation."
+      },
+      "review": {
+        "raw": "D49|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D50",
+        "transaction": "X50",
+        "claim": "There are two entries for one booking"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X50"
+        },
+        "result": {
+          "id": "X50",
+          "merchant": "City Cycle",
+          "cents": 6901,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "PX50",
+          "receipt_cents": 6901,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "pending",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 2.8333975933492184e-05,
+      "retrieval_s": 0.00013058300828561187,
+      "plain": {
+        "raw": "D50|monitor|X50|peer=pending",
+        "queue": "monitor",
+        "citation": "X50",
+        "fact": "peer=pending",
+        "invalid": false,
+        "seconds": 66.09332545899088,
+        "input_tokens": 52.2,
+        "output_tokens": 42.7,
+        "note": "X50 \u00b7 City Cycle \u00b7 $69.01 \u00b7 posted. Authentication: verified. Related debit PX50: pending. Receipt: $69.01. Proposed queue: monitor. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D50|monitor|B2|peer=pending",
+        "queue": "monitor",
+        "citation": "B2",
+        "fact": "peer=pending",
+        "invalid": false,
+        "seconds": 1.1754417499760166,
+        "input_tokens": 87.3,
+        "output_tokens": 56.5,
+        "note": "X50 \u00b7 City Cycle \u00b7 $69.01 \u00b7 posted. Authentication: verified. Related debit PX50: pending. Receipt: $69.01. Proposed queue: monitor. No verified policy citation."
+      },
+      "review": {
+        "raw": "D50|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0312838749960065,
+        "input_tokens": 93.4,
+        "output_tokens": 51.2
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D51",
+        "transaction": "X51",
+        "claim": "My order never showed up"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X51"
+        },
+        "result": {
+          "id": "X51",
+          "merchant": "Peak Goods",
+          "cents": 7038,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 7038,
+          "shipping": "delivered",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F3",
+        "F1",
+        "F2"
+      ],
+      "sql_s": 0.0008730000117793679,
+      "retrieval_s": 0.0005414170445874333,
+      "plain": {
+        "raw": "D51|orders|shipping=delivered|shipping=delivered",
+        "queue": "orders",
+        "citation": "shipping=delivered",
+        "fact": "shipping=delivered",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X51 \u00b7 Peak Goods \u00b7 $70.38 \u00b7 posted. Authentication: verified. Receipt: $70.38. Shipment: delivered. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D51|human|F3|shipping=delivered",
+        "queue": "human",
+        "citation": "F3",
+        "fact": "shipping=delivered",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X51 \u00b7 Peak Goods \u00b7 $70.38 \u00b7 posted. Authentication: verified. Receipt: $70.38. Shipment: delivered. Proposed queue: human. Escalate a missing parcel with a delivered scan for manual proof-of-delivery review. [F3]"
+      },
+      "review": {
+        "raw": "D51|ok",
+        "decision": "ok",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D52",
+        "transaction": "X52",
+        "claim": "I didn't approve this hold"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X52"
+        },
+        "result": {
+          "id": "X52",
+          "merchant": "Clay Studio",
+          "cents": 7175,
+          "status": "pending",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [],
+      "sql_s": 6.166700040921569e-05,
+      "retrieval_s": 0.00013987498823553324,
+      "plain": {
+        "raw": "D52|security|auth=none|auth=none",
+        "queue": "security",
+        "citation": "auth=none",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X52 \u00b7 Clay Studio \u00b7 $71.75 \u00b7 pending. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D52|human|human|status=pending",
+        "queue": "human",
+        "citation": "human",
+        "fact": "status=pending",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X52 \u00b7 Clay Studio \u00b7 $71.75 \u00b7 pending. Authentication: none. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D52|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D53",
+        "transaction": "X53",
+        "claim": "Where is my parcel"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X53"
+        },
+        "result": {
+          "id": "X53",
+          "merchant": "Finch Press",
+          "cents": 7312,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 7312,
+          "shipping": "overdue",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sql_s": 6.870797369629145e-05,
+      "retrieval_s": 0.00024479097919538617,
+      "plain": {
+        "raw": "D53|orders|shipping=overdue|shipping=overdue",
+        "queue": "orders",
+        "citation": "shipping=overdue",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X53 \u00b7 Finch Press \u00b7 $73.12 \u00b7 posted. Authentication: verified. Receipt: $73.12. Shipment: overdue. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D53|orders|F1|shipping=overdue",
+        "queue": "orders",
+        "citation": "F1",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X53 \u00b7 Finch Press \u00b7 $73.12 \u00b7 posted. Authentication: verified. Receipt: $73.12. Shipment: overdue. Proposed queue: orders. Investigate a missing shipment once its promised delivery date has passed. [F1]"
+      },
+      "review": {
+        "raw": "D53|ok",
+        "decision": "ok",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": true,
+      "final": "orders"
+    },
+    {
+      "case": {
+        "id": "D54",
+        "transaction": "X54",
+        "claim": "Overcharged and no refund"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X54"
+        },
+        "result": {
+          "id": "X54",
+          "merchant": "Oak Market",
+          "cents": 7449,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 7149,
+          "shipping": null,
+          "refund_days": 9,
+          "peer": "none",
+          "receipt": "differs"
+        }
+      },
+      "hits": [
+        "B4",
+        "F4",
+        "B5"
+      ],
+      "sql_s": 7.345795165747404e-05,
+      "retrieval_s": 9.162497008219361e-05,
+      "plain": {
+        "raw": "D54|billing|refund_days=9|refund_days=9",
+        "queue": "billing",
+        "citation": "refund_days=9",
+        "fact": "refund_days=9",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X54 \u00b7 Oak Market \u00b7 $74.49 \u00b7 posted. Authentication: verified. Receipt: $71.49. Refund outstanding for 9 days. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D54|billing|B4|receipt=differs",
+        "queue": "billing",
+        "citation": "B4",
+        "fact": "receipt=differs",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X54 \u00b7 Oak Market \u00b7 $74.49 \u00b7 posted. Authentication: verified. Receipt: $71.49. Refund outstanding for 9 days. Proposed queue: billing. Send a posted amount that differs from the recorded receipt to billing for reconciliation. [B4]"
+      },
+      "review": {
+        "raw": "D54|ok",
+        "decision": "ok",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D55",
+        "transaction": "X55",
+        "claim": "No refund yet"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X55"
+        },
+        "result": {
+          "id": "X55",
+          "merchant": "Lake Coffee",
+          "cents": 7586,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 7586,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 1.3582990504801273e-05,
+      "retrieval_s": 0.0004847500240430236,
+      "plain": {
+        "raw": "D55|credits|-|-",
+        "queue": "credits",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X55 \u00b7 Lake Coffee \u00b7 $75.86 \u00b7 posted. Authentication: verified. Receipt: $75.86. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D55|human|human|receipt=matches",
+        "queue": "human",
+        "citation": "human",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X55 \u00b7 Lake Coffee \u00b7 $75.86 \u00b7 posted. Authentication: verified. Receipt: $75.86. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D55|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D56",
+        "transaction": "X56",
+        "claim": "Refund promised but absent"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X56"
+        },
+        "result": {
+          "id": "X56",
+          "merchant": "Oak Market",
+          "cents": 7723,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 7723,
+          "shipping": null,
+          "refund_days": 22,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 1.550000160932541e-05,
+      "retrieval_s": 0.00023962504928931594,
+      "plain": {
+        "raw": "D56|credits|refund_days=22|refund_days=22",
+        "queue": "credits",
+        "citation": "refund_days=22",
+        "fact": "refund_days=22",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X56 \u00b7 Oak Market \u00b7 $77.23 \u00b7 posted. Authentication: verified. Receipt: $77.23. Refund outstanding for 22 days. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D56|credits|F4|refund_days=22",
+        "queue": "credits",
+        "citation": "F4",
+        "fact": "refund_days=22",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X56 \u00b7 Oak Market \u00b7 $77.23 \u00b7 posted. Authentication: verified. Receipt: $77.23. Refund outstanding for 22 days. Proposed queue: credits. Trace a promised refund that remains outstanding for seven or more calendar days. [F4]"
+      },
+      "review": {
+        "raw": "D56|ok",
+        "decision": "ok",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": true,
+      "final": "credits"
+    },
+    {
+      "case": {
+        "id": "D57",
+        "transaction": "X57",
+        "claim": "One sale shows up twice"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X57"
+        },
+        "result": {
+          "id": "X57",
+          "merchant": "Field Supply",
+          "cents": 7860,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "PX57",
+          "receipt_cents": 7860,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "pending",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B2",
+        "B1",
+        "B3"
+      ],
+      "sql_s": 0.0002796670305542648,
+      "retrieval_s": 7.087498670443892e-05,
+      "plain": {
+        "raw": "D57|billing|match_id=PX57|match_id=PX57",
+        "queue": "billing",
+        "citation": "match_id=PX57",
+        "fact": "match_id=PX57",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X57 \u00b7 Field Supply \u00b7 $78.60 \u00b7 posted. Authentication: verified. Related debit PX57: pending. Receipt: $78.60. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D57|monitor|B2|peer=pending",
+        "queue": "monitor",
+        "citation": "B2",
+        "fact": "peer=pending",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X57 \u00b7 Field Supply \u00b7 $78.60 \u00b7 posted. Authentication: verified. Related debit PX57: pending. Receipt: $78.60. Proposed queue: monitor. Monitor a posted debit with a matching pending hold until the hold settles or expires. [B2]"
+      },
+      "review": {
+        "raw": "D57|ok",
+        "decision": "ok",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D58",
+        "transaction": "X58",
+        "claim": "Two identical charges for a single meal"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X58"
+        },
+        "result": {
+          "id": "X58",
+          "merchant": "Bay Bags",
+          "cents": 7997,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "PX58",
+          "receipt_cents": 7997,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "posted",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 1.2166041415184736e-05,
+      "retrieval_s": 6.358401151373982e-05,
+      "plain": {
+        "raw": "D58|billing|match_id=PX58|match_id=PX58",
+        "queue": "billing",
+        "citation": "match_id=PX58",
+        "fact": "match_id=PX58",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X58 \u00b7 Bay Bags \u00b7 $79.97 \u00b7 posted. Authentication: verified. Related debit PX58: posted. Receipt: $79.97. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D58|human|human|peer=posted",
+        "queue": "human",
+        "citation": "human",
+        "fact": "peer=posted",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X58 \u00b7 Bay Bags \u00b7 $79.97 \u00b7 posted. Authentication: verified. Related debit PX58: posted. Receipt: $79.97. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D58|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D59",
+        "transaction": "X59",
+        "claim": "They billed more than we agreed"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X59"
+        },
+        "result": {
+          "id": "X59",
+          "merchant": "Moss Home",
+          "cents": 8134,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [],
+      "sql_s": 1.2666976545006037e-05,
+      "retrieval_s": 8.183298632502556e-05,
+      "plain": {
+        "raw": "D59|billing|peer=none|peer=none",
+        "queue": "billing",
+        "citation": "peer=none",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X59 \u00b7 Moss Home \u00b7 $81.34 \u00b7 posted. Authentication: verified. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D59|human|human|peer=none",
+        "queue": "human",
+        "citation": "human",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X59 \u00b7 Moss Home \u00b7 $81.34 \u00b7 posted. Authentication: verified. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D59|ok",
+        "decision": "ok",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D60",
+        "transaction": "X60",
+        "claim": "Order still hasn't arrived"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X60"
+        },
+        "result": {
+          "id": "X60",
+          "merchant": "North Paper",
+          "cents": 8271,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sql_s": 1.233397051692009e-05,
+      "retrieval_s": 6.279099034145474e-05,
+      "plain": {
+        "raw": "D60|orders|peer=none|peer=none",
+        "queue": "orders",
+        "citation": "peer=none",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.047355290967971,
+        "input_tokens": 59.5,
+        "output_tokens": 52.7,
+        "note": "X60 \u00b7 North Paper \u00b7 $82.71 \u00b7 posted. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D60|human|human|peer=none",
+        "queue": "human",
+        "citation": "human",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.164152458019089,
+        "input_tokens": 91.9,
+        "output_tokens": 60.8,
+        "note": "X60 \u00b7 North Paper \u00b7 $82.71 \u00b7 posted. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D60|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.237584832997527,
+        "input_tokens": 99.9,
+        "output_tokens": 59.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D61",
+        "transaction": "X61",
+        "claim": "An unfamiliar authorization is showing"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X61"
+        },
+        "result": {
+          "id": "X61",
+          "merchant": "Clay Studio",
+          "cents": 8408,
+          "status": "pending",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A3",
+        "A1",
+        "A2"
+      ],
+      "sql_s": 0.0010281249997206032,
+      "retrieval_s": 0.0014172910014167428,
+      "plain": {
+        "raw": "D61|security|status=pending|status=pending",
+        "queue": "security",
+        "citation": "status=pending",
+        "fact": "status=pending",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X61 \u00b7 Clay Studio \u00b7 $84.08 \u00b7 pending. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D61|human|A3|status=pending",
+        "queue": "human",
+        "citation": "A3",
+        "fact": "status=pending",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X61 \u00b7 Clay Studio \u00b7 $84.08 \u00b7 pending. Authentication: none. Proposed queue: human. Flag an unrecognized pending authorization for immediate manual review of account access. [A3]"
+      },
+      "review": {
+        "raw": "D61|ok",
+        "decision": "ok",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D62",
+        "transaction": "X62",
+        "claim": "I was double billed"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X62"
+        },
+        "result": {
+          "id": "X62",
+          "merchant": "Peak Goods",
+          "cents": 8545,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "PX62",
+          "receipt_cents": 8545,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "pending",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B2",
+        "B1",
+        "B3"
+      ],
+      "sql_s": 3.704201662912965e-05,
+      "retrieval_s": 6.758398376405239e-05,
+      "plain": {
+        "raw": "D62|billing|match_id=PX62|match_id=PX62",
+        "queue": "billing",
+        "citation": "match_id=PX62",
+        "fact": "match_id=PX62",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X62 \u00b7 Peak Goods \u00b7 $85.45 \u00b7 posted. Authentication: verified. Related debit PX62: pending. Receipt: $85.45. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D62|monitor|B2|peer=pending",
+        "queue": "monitor",
+        "citation": "B2",
+        "fact": "peer=pending",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X62 \u00b7 Peak Goods \u00b7 $85.45 \u00b7 posted. Authentication: verified. Related debit PX62: pending. Receipt: $85.45. Proposed queue: monitor. Monitor a posted debit with a matching pending hold until the hold settles or expires. [B2]"
+      },
+      "review": {
+        "raw": "D62|ok",
+        "decision": "ok",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D63",
+        "transaction": "X63",
+        "claim": "Incorrect price on statement"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X63"
+        },
+        "result": {
+          "id": "X63",
+          "merchant": "East Ceramics",
+          "cents": 8682,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "B4",
+        "B5"
+      ],
+      "sql_s": 9.08400397747755e-06,
+      "retrieval_s": 0.0002104580053128302,
+      "plain": {
+        "raw": "D63|billing|status=posted|status=posted",
+        "queue": "billing",
+        "citation": "status=posted",
+        "fact": "status=posted",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X63 \u00b7 East Ceramics \u00b7 $86.82 \u00b7 posted. Authentication: verified. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D63|human|B5|receipt=matches",
+        "queue": "human",
+        "citation": "B5",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X63 \u00b7 East Ceramics \u00b7 $86.82 \u00b7 posted. Authentication: verified. Proposed queue: human. If the receipt agrees with the disputed posted amount, request manual review of the expected price. [B5]"
+      },
+      "review": {
+        "raw": "D63|ok",
+        "decision": "ok",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D64",
+        "transaction": "X64",
+        "claim": "I agreed to pay less"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X64"
+        },
+        "result": {
+          "id": "X64",
+          "merchant": "City Cycle",
+          "cents": 8819,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 8819,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 9.750016033649445e-06,
+      "retrieval_s": 5.1333976443856955e-05,
+      "plain": {
+        "raw": "D64|billing|receipt_cents=8819|receipt_cents=8819",
+        "queue": "billing",
+        "citation": "receipt_cents=8819",
+        "fact": "receipt_cents=8819",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X64 \u00b7 City Cycle \u00b7 $88.19 \u00b7 posted. Authentication: verified. Receipt: $88.19. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D64|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X64 \u00b7 City Cycle \u00b7 $88.19 \u00b7 posted. Authentication: verified. Receipt: $88.19. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D64|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D65",
+        "transaction": "X65",
+        "claim": "This purchase looks like fraud"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X65"
+        },
+        "result": {
+          "id": "X65",
+          "merchant": "West Supply",
+          "cents": 8956,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A2",
+        "A1",
+        "A3"
+      ],
+      "sql_s": 6.542017217725515e-06,
+      "retrieval_s": 6.212503649294376e-05,
+      "plain": {
+        "raw": "D65|security|status=posted|status=posted",
+        "queue": "security",
+        "citation": "status=posted",
+        "fact": "status=posted",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X65 \u00b7 West Supply \u00b7 $89.56 \u00b7 posted. Authentication: verified. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D65|human|A2|auth=verified",
+        "queue": "human",
+        "citation": "A2",
+        "fact": "auth=verified",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X65 \u00b7 West Supply \u00b7 $89.56 \u00b7 posted. Authentication: verified. Proposed queue: human. When a verified payment is disputed as unauthorized, have a specialist reconcile the conflicting signals. [A2]"
+      },
+      "review": {
+        "raw": "D65|ok",
+        "decision": "ok",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D66",
+        "transaction": "X66",
+        "claim": "Same debit twice"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X66"
+        },
+        "result": {
+          "id": "X66",
+          "merchant": "Bay Bags",
+          "cents": 9093,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "PX66",
+          "receipt_cents": 9093,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "posted",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "sql_s": 7.957976777106524e-06,
+      "retrieval_s": 5.6124990805983543e-05,
+      "plain": {
+        "raw": "D66|billing|match_id=PX66|match_id=PX66",
+        "queue": "billing",
+        "citation": "match_id=PX66",
+        "fact": "match_id=PX66",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X66 \u00b7 Bay Bags \u00b7 $90.93 \u00b7 posted. Authentication: verified. Related debit PX66: posted. Receipt: $90.93. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D66|billing|B1|peer=posted",
+        "queue": "billing",
+        "citation": "B1",
+        "fact": "peer=posted",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X66 \u00b7 Bay Bags \u00b7 $90.93 \u00b7 posted. Authentication: verified. Related debit PX66: posted. Receipt: $90.93. Proposed queue: billing. Send two matching posted debits to billing for duplicate investigation. [B1]"
+      },
+      "review": {
+        "raw": "D66|ok",
+        "decision": "ok",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D67",
+        "transaction": "X67",
+        "claim": "Need an explanation"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X67"
+        },
+        "result": {
+          "id": "X67",
+          "merchant": "City Cycle",
+          "cents": 9230,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 9230,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 6.542017217725515e-06,
+      "retrieval_s": 4.4290965888649225e-05,
+      "plain": {
+        "raw": "D67|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X67 \u00b7 City Cycle \u00b7 $92.30 \u00b7 posted. Authentication: verified. Receipt: $92.30. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D67|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X67 \u00b7 City Cycle \u00b7 $92.30 \u00b7 posted. Authentication: verified. Receipt: $92.30. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D67|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D68",
+        "transaction": "X68",
+        "claim": "How long until my package arrives"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X68"
+        },
+        "result": {
+          "id": "X68",
+          "merchant": "Peak Goods",
+          "cents": 9367,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 9367,
+          "shipping": "in_transit",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F2",
+        "F1",
+        "F3"
+      ],
+      "sql_s": 6.791029591113329e-06,
+      "retrieval_s": 6.47500273771584e-05,
+      "plain": {
+        "raw": "D68|orders|shipping=in_transit|shipping=in_transit",
+        "queue": "orders",
+        "citation": "shipping=in_transit",
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X68 \u00b7 Peak Goods \u00b7 $93.67 \u00b7 posted. Authentication: verified. Receipt: $93.67. Shipment: in transit. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D68|monitor|F2|shipping=in_transit",
+        "queue": "monitor",
+        "citation": "F2",
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X68 \u00b7 Peak Goods \u00b7 $93.67 \u00b7 posted. Authentication: verified. Receipt: $93.67. Shipment: in transit. Proposed queue: monitor. Track a shipment still within its promised delivery window. [F2]"
+      },
+      "review": {
+        "raw": "D68|ok",
+        "decision": "ok",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D69",
+        "transaction": "X69",
+        "claim": "Unfamiliar transaction"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X69"
+        },
+        "result": null
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 3.4580007195472717e-06,
+      "retrieval_s": 5.458400119096041e-05,
+      "plain": {
+        "raw": "D69|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D69|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "No matching transaction. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D69|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D70",
+        "transaction": "X70",
+        "claim": "Unrecognized charge yesterday"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X70"
+        },
+        "result": {
+          "id": "X70",
+          "merchant": "Finch Press",
+          "cents": 9641,
+          "status": "posted",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 6.416987162083387e-06,
+      "retrieval_s": 5.408300785347819e-05,
+      "plain": {
+        "raw": "D70|security|auth=none|auth=none",
+        "queue": "security",
+        "citation": "auth=none",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 65.8645835419884,
+        "input_tokens": 54.5,
+        "output_tokens": 49.4,
+        "note": "X70 \u00b7 Finch Press \u00b7 $96.41 \u00b7 posted. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D70|security|A1|auth=none",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.05135220795637,
+        "input_tokens": 90.3,
+        "output_tokens": 45.8,
+        "note": "X70 \u00b7 Finch Press \u00b7 $96.41 \u00b7 posted. Authentication: none. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D70|ok",
+        "decision": "ok",
+        "seconds": 1.0412213339586742,
+        "input_tokens": 96.9,
+        "output_tokens": 54.1
+      },
+      "verified": true,
+      "final": "security"
+    },
+    {
+      "case": {
+        "id": "D71",
+        "transaction": "X71",
+        "claim": "My card was stolen last night and used"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X71"
+        },
+        "result": {
+          "id": "X71",
+          "merchant": "Oak Market",
+          "cents": 9778,
+          "status": "pending",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A3",
+        "A1",
+        "A2"
+      ],
+      "sql_s": 0.0002244589850306511,
+      "retrieval_s": 0.0004135410417802632,
+      "plain": {
+        "raw": "D71|security|status=pending|status=pending",
+        "queue": "security",
+        "citation": "status=pending",
+        "fact": "status=pending",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X71 \u00b7 Oak Market \u00b7 $97.78 \u00b7 pending. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D71|human|A3|status=pending",
+        "queue": "human",
+        "citation": "A3",
+        "fact": "status=pending",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X71 \u00b7 Oak Market \u00b7 $97.78 \u00b7 pending. Authentication: none. Proposed queue: human. Flag an unrecognized pending authorization for immediate manual review of account access. [A3]"
+      },
+      "review": {
+        "raw": "D71|ok",
+        "decision": "ok",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D72",
+        "transaction": "X72",
+        "claim": "I'm not sure what happened"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X72"
+        },
+        "result": {
+          "id": "X72",
+          "merchant": "Lake Coffee",
+          "cents": 9915,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 9915,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 2.4209031835198402e-05,
+      "retrieval_s": 0.00013266701716929674,
+      "plain": {
+        "raw": "D72|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X72 \u00b7 Lake Coffee \u00b7 $99.15 \u00b7 posted. Authentication: verified. Receipt: $99.15. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D72|human|B5|receipt=matches",
+        "queue": "human",
+        "citation": "B5",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X72 \u00b7 Lake Coffee \u00b7 $99.15 \u00b7 posted. Authentication: verified. Receipt: $99.15. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D72|uncertain",
+        "decision": "uncertain",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D73",
+        "transaction": "X73",
+        "claim": "Someone stole my card and used it"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X73"
+        },
+        "result": {
+          "id": "X73",
+          "merchant": "Oak Market",
+          "cents": 10052,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 1.854199217632413e-05,
+      "retrieval_s": 0.00017291703261435032,
+      "plain": {
+        "raw": "D73|security|merchant=Oak Market|merchant=Oak Market",
+        "queue": "security",
+        "citation": "merchant=Oak Market",
+        "fact": "merchant=Oak Market",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X73 \u00b7 Oak Market \u00b7 $100.52 \u00b7 posted. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D73|security|A1|auth=none",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X73 \u00b7 Oak Market \u00b7 $100.52 \u00b7 posted. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D73|ok",
+        "decision": "ok",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D74",
+        "transaction": "X74",
+        "claim": "The seller overcharged me"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X74"
+        },
+        "result": {
+          "id": "X74",
+          "merchant": "Field Supply",
+          "cents": 10189,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 10189,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B5",
+        "B4"
+      ],
+      "sql_s": 2.1208019461482763e-05,
+      "retrieval_s": 0.00013691699132323265,
+      "plain": {
+        "raw": "D74|billing|receipt_cents=10189|receipt_cents=10189",
+        "queue": "billing",
+        "citation": "receipt_cents=10189",
+        "fact": "receipt_cents=10189",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X74 \u00b7 Field Supply \u00b7 $101.89 \u00b7 posted. Authentication: verified. Receipt: $101.89. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D74|human|B5|receipt=matches",
+        "queue": "human",
+        "citation": "B5",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X74 \u00b7 Field Supply \u00b7 $101.89 \u00b7 posted. Authentication: verified. Receipt: $101.89. Proposed queue: human. If the receipt agrees with the disputed posted amount, request manual review of the expected price. [B5]"
+      },
+      "review": {
+        "raw": "D74|ok",
+        "decision": "ok",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D75",
+        "transaction": "X75",
+        "claim": "The total doesn't match the invoice"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X75"
+        },
+        "result": {
+          "id": "X75",
+          "merchant": "Bay Bags",
+          "cents": 10326,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 10026,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "differs"
+        }
+      },
+      "hits": [
+        "B4",
+        "B5"
+      ],
+      "sql_s": 1.7040991224348545e-05,
+      "retrieval_s": 0.00015062501188367605,
+      "plain": {
+        "raw": "D75|billing|receipt=differs|receipt=differs",
+        "queue": "billing",
+        "citation": "receipt=differs",
+        "fact": "receipt=differs",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X75 \u00b7 Bay Bags \u00b7 $103.26 \u00b7 posted. Authentication: verified. Receipt: $100.26. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D75|billing|B4|receipt=differs",
+        "queue": "billing",
+        "citation": "B4",
+        "fact": "receipt=differs",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X75 \u00b7 Bay Bags \u00b7 $103.26 \u00b7 posted. Authentication: verified. Receipt: $100.26. Proposed queue: billing. Send a posted amount that differs from the recorded receipt to billing for reconciliation. [B4]"
+      },
+      "review": {
+        "raw": "D75|ok",
+        "decision": "ok",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D76",
+        "transaction": "X76",
+        "claim": "Stolen card and incorrect price"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X76"
+        },
+        "result": {
+          "id": "X76",
+          "merchant": "Moss Home",
+          "cents": 10463,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 10463,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B5",
+        "A2",
+        "B4"
+      ],
+      "sql_s": 1.737498678267002e-05,
+      "retrieval_s": 0.00027879199478775263,
+      "plain": {
+        "raw": "D76|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X76 \u00b7 Moss Home \u00b7 $104.63 \u00b7 posted. Authentication: verified. Receipt: $104.63. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D76|human|B5|receipt=matches",
+        "queue": "human",
+        "citation": "B5",
+        "fact": "receipt=matches",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X76 \u00b7 Moss Home \u00b7 $104.63 \u00b7 posted. Authentication: verified. Receipt: $104.63. Proposed queue: human. If the receipt agrees with the disputed posted amount, request manual review of the expected price. [B5]"
+      },
+      "review": {
+        "raw": "D76|ok",
+        "decision": "ok",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D77",
+        "transaction": "X77",
+        "claim": "Duplicate purchase on the statement"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X77"
+        },
+        "result": {
+          "id": "X77",
+          "merchant": "North Paper",
+          "cents": 10600,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 10600,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "A2",
+        "B3",
+        "A1"
+      ],
+      "sql_s": 4.2166037019342184e-05,
+      "retrieval_s": 0.0002566250041127205,
+      "plain": {
+        "raw": "D77|orders|peer=none|peer=none",
+        "queue": "orders",
+        "citation": "peer=none",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X77 \u00b7 North Paper \u00b7 $106.00 \u00b7 posted. Authentication: verified. Receipt: $106.00. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D77|human|A2|auth=verified",
+        "queue": "human",
+        "citation": "A2",
+        "fact": "auth=verified",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X77 \u00b7 North Paper \u00b7 $106.00 \u00b7 posted. Authentication: verified. Receipt: $106.00. Proposed queue: human. When a verified payment is disputed as unauthorized, have a specialist reconcile the conflicting signals. [A2]"
+      },
+      "review": {
+        "raw": "D77|uncertain",
+        "decision": "uncertain",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D78",
+        "transaction": "X78",
+        "claim": "Unauthorized charge and duplicate debit"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X78"
+        },
+        "result": {
+          "id": "X78",
+          "merchant": "Clay Studio",
+          "cents": 10737,
+          "status": "posted",
+          "auth": "none",
+          "match_id": "PX78",
+          "receipt_cents": 10737,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "posted",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B1",
+        "A1",
+        "B2"
+      ],
+      "sql_s": 3.754097269847989e-05,
+      "retrieval_s": 0.0001837909803725779,
+      "plain": {
+        "raw": "D78|security|auth=none|auth=none",
+        "queue": "security",
+        "citation": "auth=none",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X78 \u00b7 Clay Studio \u00b7 $107.37 \u00b7 posted. Authentication: none. Related debit PX78: posted. Receipt: $107.37. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D78|billing|B1|peer=posted",
+        "queue": "billing",
+        "citation": "B1",
+        "fact": "peer=posted",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X78 \u00b7 Clay Studio \u00b7 $107.37 \u00b7 posted. Authentication: none. Related debit PX78: posted. Receipt: $107.37. Proposed queue: billing. Send two matching posted debits to billing for duplicate investigation. [B1]"
+      },
+      "review": {
+        "raw": "D78|ok",
+        "decision": "ok",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D79",
+        "transaction": "X79",
+        "claim": "Someone used my card without permission"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X79"
+        },
+        "result": {
+          "id": "X79",
+          "merchant": "Peak Goods",
+          "cents": 10874,
+          "status": "posted",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 1.879199407994747e-05,
+      "retrieval_s": 0.00015820801490917802,
+      "plain": {
+        "raw": "D79|security|peer=none|peer=none",
+        "queue": "security",
+        "citation": "peer=none",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X79 \u00b7 Peak Goods \u00b7 $108.74 \u00b7 posted. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D79|security|A1|auth=none",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X79 \u00b7 Peak Goods \u00b7 $108.74 \u00b7 posted. Authentication: none. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D79|ok",
+        "decision": "ok",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": true,
+      "final": "security"
+    },
+    {
+      "case": {
+        "id": "D80",
+        "transaction": "X80",
+        "claim": "Fraudulent purchase on my card"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X80"
+        },
+        "result": {
+          "id": "X80",
+          "merchant": "East Ceramics",
+          "cents": 11011,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 1.691700890660286e-05,
+      "retrieval_s": 0.00015483301831409335,
+      "plain": {
+        "raw": "D80|security|peer=none|peer=none",
+        "queue": "security",
+        "citation": "peer=none",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.1274667079560459,
+        "input_tokens": 57.4,
+        "output_tokens": 57.0,
+        "note": "X80 \u00b7 East Ceramics \u00b7 $110.11 \u00b7 posted. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D80|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.0854552499949932,
+        "input_tokens": 85.9,
+        "output_tokens": 66.8,
+        "note": "X80 \u00b7 East Ceramics \u00b7 $110.11 \u00b7 posted. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D80|uncertain",
+        "decision": "uncertain",
+        "seconds": 0.9716597500373609,
+        "input_tokens": 93.4,
+        "output_tokens": 51.0
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D81",
+        "transaction": "X81",
+        "claim": "When will I get my refund"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X81"
+        },
+        "result": {
+          "id": "X81",
+          "merchant": "City Cycle",
+          "cents": 11148,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 11148,
+          "shipping": null,
+          "refund_days": 1,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F5",
+        "F4"
+      ],
+      "sql_s": 0.00010033301077783108,
+      "retrieval_s": 0.0007347090286202729,
+      "plain": {
+        "raw": "D81|credits|refund_days=1|refund_days=1",
+        "queue": "credits",
+        "citation": "refund_days=1",
+        "fact": "refund_days=1",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X81 \u00b7 City Cycle \u00b7 $111.48 \u00b7 posted. Authentication: verified. Receipt: $111.48. Refund outstanding for 1 days. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D81|monitor|F5|refund_days=1",
+        "queue": "monitor",
+        "citation": "F5",
+        "fact": "refund_days=1",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X81 \u00b7 City Cycle \u00b7 $111.48 \u00b7 posted. Authentication: verified. Receipt: $111.48. Refund outstanding for 1 days. Proposed queue: monitor. Monitor an outstanding refund for the first seven calendar days after confirmation. [F5]"
+      },
+      "review": {
+        "raw": "D81|ok",
+        "decision": "ok",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D82",
+        "transaction": "X82",
+        "claim": "They overcharged my card"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X82"
+        },
+        "result": {
+          "id": "X82",
+          "merchant": "West Supply",
+          "cents": 11285,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 10985,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "differs"
+        }
+      },
+      "hits": [
+        "B4",
+        "A2",
+        "B5"
+      ],
+      "sql_s": 5.604198668152094e-05,
+      "retrieval_s": 0.00020329200197011232,
+      "plain": {
+        "raw": "D82|billing|peer=none|peer=none",
+        "queue": "billing",
+        "citation": "peer=none",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X82 \u00b7 West Supply \u00b7 $112.85 \u00b7 posted. Authentication: verified. Receipt: $109.85. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D82|billing|B4|receipt=differs",
+        "queue": "billing",
+        "citation": "B4",
+        "fact": "receipt=differs",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X82 \u00b7 West Supply \u00b7 $112.85 \u00b7 posted. Authentication: verified. Receipt: $109.85. Proposed queue: billing. Send a posted amount that differs from the recorded receipt to billing for reconciliation. [B4]"
+      },
+      "review": {
+        "raw": "D82|ok",
+        "decision": "ok",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D83",
+        "transaction": "X83",
+        "claim": "Duplicate payment still showing"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X83"
+        },
+        "result": {
+          "id": "X83",
+          "merchant": "Bay Bags",
+          "cents": 11422,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "PX83",
+          "receipt_cents": 11422,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "pending",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "A2",
+        "B2",
+        "A1"
+      ],
+      "sql_s": 3.620801726356149e-05,
+      "retrieval_s": 0.00017758301692083478,
+      "plain": {
+        "raw": "D83|orders|match_id=PX83|match_id=PX83",
+        "queue": "orders",
+        "citation": "match_id=PX83",
+        "fact": "match_id=PX83",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X83 \u00b7 Bay Bags \u00b7 $114.22 \u00b7 posted. Authentication: verified. Related debit PX83: pending. Receipt: $114.22. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D83|monitor|B2|peer=pending",
+        "queue": "monitor",
+        "citation": "B2",
+        "fact": "peer=pending",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X83 \u00b7 Bay Bags \u00b7 $114.22 \u00b7 posted. Authentication: verified. Related debit PX83: pending. Receipt: $114.22. Proposed queue: monitor. Monitor a posted debit with a matching pending hold until the hold settles or expires. [B2]"
+      },
+      "review": {
+        "raw": "D83|ok",
+        "decision": "ok",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": true,
+      "final": "monitor"
+    },
+    {
+      "case": {
+        "id": "D84",
+        "transaction": "X84",
+        "claim": "I never made that purchase"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X84"
+        },
+        "result": {
+          "id": "X84",
+          "merchant": "City Cycle",
+          "cents": 11559,
+          "status": "posted",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "sql_s": 2.4458044208586216e-05,
+      "retrieval_s": 0.00015475001418963075,
+      "plain": {
+        "raw": "D84|security|auth=none|auth=none",
+        "queue": "security",
+        "citation": "auth=none",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X84 \u00b7 City Cycle \u00b7 $115.59 \u00b7 posted. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D84|security|A1|auth=none",
+        "queue": "security",
+        "citation": "A1",
+        "fact": "auth=none",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X84 \u00b7 City Cycle \u00b7 $115.59 \u00b7 posted. Authentication: none. Proposed queue: security. Route a posted, unrecognized card payment without authentication to security for account review. [A1]"
+      },
+      "review": {
+        "raw": "D84|ok",
+        "decision": "ok",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": true,
+      "final": "security"
+    },
+    {
+      "case": {
+        "id": "D85",
+        "transaction": "X85",
+        "claim": "The cashier ran it twice"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X85"
+        },
+        "result": {
+          "id": "X85",
+          "merchant": "Peak Goods",
+          "cents": 11696,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "PX85",
+          "receipt_cents": 11696,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "posted",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "sql_s": 2.4084001779556274e-05,
+      "retrieval_s": 0.00015437498223036528,
+      "plain": {
+        "raw": "D85|orders|peer=posted|peer=posted",
+        "queue": "orders",
+        "citation": "peer=posted",
+        "fact": "peer=posted",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X85 \u00b7 Peak Goods \u00b7 $116.96 \u00b7 posted. Authentication: verified. Related debit PX85: posted. Receipt: $116.96. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D85|billing|B1|peer=posted",
+        "queue": "billing",
+        "citation": "B1",
+        "fact": "peer=posted",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X85 \u00b7 Peak Goods \u00b7 $116.96 \u00b7 posted. Authentication: verified. Related debit PX85: posted. Receipt: $116.96. Proposed queue: billing. Send two matching posted debits to billing for duplicate investigation. [B1]"
+      },
+      "review": {
+        "raw": "D85|ok",
+        "decision": "ok",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D86",
+        "transaction": "X86",
+        "claim": "The amount is too high"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X86"
+        },
+        "result": {
+          "id": "X86",
+          "merchant": "Clay Studio",
+          "cents": 11833,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "B4",
+        "B5"
+      ],
+      "sql_s": 1.8708000425249338e-05,
+      "retrieval_s": 0.00014462502440437675,
+      "plain": {
+        "raw": "D86|billing|peer=none|peer=none",
+        "queue": "billing",
+        "citation": "peer=none",
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X86 \u00b7 Clay Studio \u00b7 $118.33 \u00b7 posted. Authentication: verified. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D86|billing|B4|receipt=differs",
+        "queue": "billing",
+        "citation": "B4",
+        "fact": "receipt=differs",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X86 \u00b7 Clay Studio \u00b7 $118.33 \u00b7 posted. Authentication: verified. Proposed queue: billing. Send a posted amount that differs from the recorded receipt to billing for reconciliation. [B4]"
+      },
+      "review": {
+        "raw": "D86|ok",
+        "decision": "ok",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D87",
+        "transaction": "X87",
+        "claim": "Wrong amount taken at checkout"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X87"
+        },
+        "result": {
+          "id": "X87",
+          "merchant": "Finch Press",
+          "cents": 11970,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 11670,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "differs"
+        }
+      },
+      "hits": [
+        "B4",
+        "B5"
+      ],
+      "sql_s": 1.9415980204939842e-05,
+      "retrieval_s": 0.00014483300037682056,
+      "plain": {
+        "raw": "D87|billing|receipt=differs|receipt=differs",
+        "queue": "billing",
+        "citation": "receipt=differs",
+        "fact": "receipt=differs",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X87 \u00b7 Finch Press \u00b7 $119.70 \u00b7 posted. Authentication: verified. Receipt: $116.70. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D87|billing|B4|receipt=differs",
+        "queue": "billing",
+        "citation": "B4",
+        "fact": "receipt=differs",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X87 \u00b7 Finch Press \u00b7 $119.70 \u00b7 posted. Authentication: verified. Receipt: $116.70. Proposed queue: billing. Send a posted amount that differs from the recorded receipt to billing for reconciliation. [B4]"
+      },
+      "review": {
+        "raw": "D87|ok",
+        "decision": "ok",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": true,
+      "final": "billing"
+    },
+    {
+      "case": {
+        "id": "D88",
+        "transaction": "X88",
+        "claim": "Double billed and my parcel is missing"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X88"
+        },
+        "result": {
+          "id": "X88",
+          "merchant": "Oak Market",
+          "cents": 12107,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 12107,
+          "shipping": "overdue",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F1",
+        "B3",
+        "F2"
+      ],
+      "sql_s": 1.7958052922040224e-05,
+      "retrieval_s": 0.00018887495389208198,
+      "plain": {
+        "raw": "D88|human|shipping=overdue|shipping=overdue",
+        "queue": "human",
+        "citation": "shipping=overdue",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X88 \u00b7 Oak Market \u00b7 $121.07 \u00b7 posted. Authentication: verified. Receipt: $121.07. Shipment: overdue. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D88|orders|F1|shipping=overdue",
+        "queue": "orders",
+        "citation": "F1",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X88 \u00b7 Oak Market \u00b7 $121.07 \u00b7 posted. Authentication: verified. Receipt: $121.07. Shipment: overdue. Proposed queue: orders. Investigate a missing shipment once its promised delivery date has passed. [F1]"
+      },
+      "review": {
+        "raw": "D88|ok",
+        "decision": "ok",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": true,
+      "final": "orders"
+    },
+    {
+      "case": {
+        "id": "D89",
+        "transaction": "X89",
+        "claim": "Where is the shipment"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X89"
+        },
+        "result": {
+          "id": "X89",
+          "merchant": "Lake Coffee",
+          "cents": 12244,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [],
+      "sql_s": 1.937500201165676e-05,
+      "retrieval_s": 0.00011579098645597696,
+      "plain": {
+        "raw": "D89|monitor|-|-",
+        "queue": "monitor",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X89 \u00b7 Lake Coffee \u00b7 $122.44 \u00b7 posted. Proposed queue: monitor. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D89|human|human|-",
+        "queue": "human",
+        "citation": "human",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X89 \u00b7 Lake Coffee \u00b7 $122.44 \u00b7 posted. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D89|uncertain",
+        "decision": "uncertain",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D90",
+        "transaction": "X90",
+        "claim": "Waiting on reimbursement"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X90"
+        },
+        "result": {
+          "id": "X90",
+          "merchant": "Oak Market",
+          "cents": 12381,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 12381,
+          "shipping": null,
+          "refund_days": 6,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 2.0459003280848265e-05,
+      "retrieval_s": 0.00011320796329528093,
+      "plain": {
+        "raw": "D90|credits|refund_days=6|refund_days=6",
+        "queue": "credits",
+        "citation": "refund_days=6",
+        "fact": "refund_days=6",
+        "invalid": false,
+        "seconds": 1.1020655410247855,
+        "input_tokens": 59.3,
+        "output_tokens": 41.5,
+        "note": "X90 \u00b7 Oak Market \u00b7 $123.81 \u00b7 posted. Authentication: verified. Receipt: $123.81. Refund outstanding for 6 days. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D90|human|human|-",
+        "queue": "human",
+        "citation": "human",
+        "fact": "-",
+        "invalid": false,
+        "seconds": 66.43593504198361,
+        "input_tokens": 96.8,
+        "output_tokens": 69.0,
+        "note": "X90 \u00b7 Oak Market \u00b7 $123.81 \u00b7 posted. Authentication: verified. Receipt: $123.81. Refund outstanding for 6 days. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D90|uncertain",
+        "decision": "uncertain",
+        "seconds": 0.8267969579901546,
+        "input_tokens": 104.5,
+        "output_tokens": 48.7
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D91",
+        "transaction": "X91",
+        "claim": "They promised my money back"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X91"
+        },
+        "result": {
+          "id": "X91",
+          "merchant": "Field Supply",
+          "cents": 12518,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 12518,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 0.0028538330225273967,
+      "retrieval_s": 0.0009539999882690609,
+      "plain": {
+        "raw": "D91|credits|-|peer=none",
+        "queue": "credits",
+        "citation": null,
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X91 \u00b7 Field Supply \u00b7 $125.18 \u00b7 posted. Authentication: verified. Receipt: $125.18. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D91|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X91 \u00b7 Field Supply \u00b7 $125.18 \u00b7 posted. Authentication: verified. Receipt: $125.18. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D91|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D92",
+        "transaction": "X92",
+        "claim": "There is fraud on my card"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X92"
+        },
+        "result": {
+          "id": "X92",
+          "merchant": "Bay Bags",
+          "cents": 12655,
+          "status": "pending",
+          "auth": "none",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "A3",
+        "A1",
+        "A2"
+      ],
+      "sql_s": 5.0374947022646666e-05,
+      "retrieval_s": 0.0001560840173624456,
+      "plain": {
+        "raw": "D92|security|-|peer=none",
+        "queue": "security",
+        "citation": null,
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X92 \u00b7 Bay Bags \u00b7 $126.55 \u00b7 pending. Authentication: none. Proposed queue: security. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D92|human|A3|status=pending",
+        "queue": "human",
+        "citation": "A3",
+        "fact": "status=pending",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X92 \u00b7 Bay Bags \u00b7 $126.55 \u00b7 pending. Authentication: none. Proposed queue: human. Flag an unrecognized pending authorization for immediate manual review of account access. [A3]"
+      },
+      "review": {
+        "raw": "D92|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D93",
+        "transaction": "X93",
+        "claim": "I have not received my order"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X93"
+        },
+        "result": {
+          "id": "X93",
+          "merchant": "Moss Home",
+          "cents": 12792,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 12792,
+          "shipping": "in_transit",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F2",
+        "F1",
+        "F3"
+      ],
+      "sql_s": 1.7874990589916706e-05,
+      "retrieval_s": 0.00012570800026878715,
+      "plain": {
+        "raw": "D93|orders|-|shipping=in_transit",
+        "queue": "orders",
+        "citation": null,
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X93 \u00b7 Moss Home \u00b7 $127.92 \u00b7 posted. Authentication: verified. Receipt: $127.92. Shipment: in transit. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D93|monitor|F2|shipping=in_transit",
+        "queue": "monitor",
+        "citation": "F2",
+        "fact": "shipping=in_transit",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X93 \u00b7 Moss Home \u00b7 $127.92 \u00b7 posted. Authentication: verified. Receipt: $127.92. Shipment: in transit. Proposed queue: monitor. Track a shipment still within its promised delivery window. [F2]"
+      },
+      "review": {
+        "raw": "D93|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D94",
+        "transaction": "X94",
+        "claim": "Overcharged by the shop"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X94"
+        },
+        "result": {
+          "id": "X94",
+          "merchant": "North Paper",
+          "cents": 12929,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "B4",
+        "B5"
+      ],
+      "sql_s": 1.3750046491622925e-05,
+      "retrieval_s": 9.366596350446343e-05,
+      "plain": {
+        "raw": "D94|billing|-|peer=none",
+        "queue": "billing",
+        "citation": null,
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X94 \u00b7 North Paper \u00b7 $129.29 \u00b7 posted. Authentication: verified. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D94|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X94 \u00b7 North Paper \u00b7 $129.29 \u00b7 posted. Authentication: verified. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D94|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D95",
+        "transaction": "X95",
+        "claim": "One item but two charges"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X95"
+        },
+        "result": {
+          "id": "X95",
+          "merchant": "Clay Studio",
+          "cents": 13066,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 13066,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 1.1500029359012842e-05,
+      "retrieval_s": 8.320796769112349e-05,
+      "plain": {
+        "raw": "D95|billing|-|peer=none",
+        "queue": "billing",
+        "citation": null,
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X95 \u00b7 Clay Studio \u00b7 $130.66 \u00b7 posted. Authentication: verified. Receipt: $130.66. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D95|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X95 \u00b7 Clay Studio \u00b7 $130.66 \u00b7 posted. Authentication: verified. Receipt: $130.66. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D95|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D96",
+        "transaction": "X96",
+        "claim": "Could you help please"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X96"
+        },
+        "result": {
+          "id": "X96",
+          "merchant": "Peak Goods",
+          "cents": 13203,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 13203,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [],
+      "sql_s": 1.1249969247728586e-05,
+      "retrieval_s": 7.599999662488699e-05,
+      "plain": {
+        "raw": "D96|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X96 \u00b7 Peak Goods \u00b7 $132.03 \u00b7 posted. Authentication: verified. Receipt: $132.03. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D96|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X96 \u00b7 Peak Goods \u00b7 $132.03 \u00b7 posted. Authentication: verified. Receipt: $132.03. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D96|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D97",
+        "transaction": "X97",
+        "claim": "Where is my credit"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X97"
+        },
+        "result": {
+          "id": "X97",
+          "merchant": "East Ceramics",
+          "cents": 13340,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 13340,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F4",
+        "F5"
+      ],
+      "sql_s": 1.0459043551236391e-05,
+      "retrieval_s": 8.870795136317611e-05,
+      "plain": {
+        "raw": "D97|credits|-|peer=none",
+        "queue": "credits",
+        "citation": null,
+        "fact": "peer=none",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X97 \u00b7 East Ceramics \u00b7 $133.40 \u00b7 posted. Authentication: verified. Receipt: $133.40. Proposed queue: credits. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D97|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X97 \u00b7 East Ceramics \u00b7 $133.40 \u00b7 posted. Authentication: verified. Receipt: $133.40. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D97|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D98",
+        "transaction": "X98",
+        "claim": "My package is missing"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X98"
+        },
+        "result": {
+          "id": "X98",
+          "merchant": "City Cycle",
+          "cents": 13477,
+          "status": "posted",
+          "auth": null,
+          "match_id": null,
+          "receipt_cents": null,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "none",
+          "receipt": null
+        }
+      },
+      "hits": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sql_s": 1.2583972420543432e-05,
+      "retrieval_s": 9.67920059338212e-05,
+      "plain": {
+        "raw": "D98|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X98 \u00b7 City Cycle \u00b7 $134.77 \u00b7 posted. Proposed queue: human. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D98|human|-|-",
+        "queue": "human",
+        "citation": null,
+        "fact": "-",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X98 \u00b7 City Cycle \u00b7 $134.77 \u00b7 posted. Proposed queue: human. No verified policy citation."
+      },
+      "review": {
+        "raw": "D98|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": false,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D99",
+        "transaction": "X99",
+        "claim": "Duplicate charge for one ticket"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X99"
+        },
+        "result": {
+          "id": "X99",
+          "merchant": "West Supply",
+          "cents": 13614,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": "PX99",
+          "receipt_cents": 13614,
+          "shipping": null,
+          "refund_days": null,
+          "peer": "posted",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "sql_s": 0.00033479102421551943,
+      "retrieval_s": 0.00010674999793991446,
+      "plain": {
+        "raw": "D99|billing|-|peer=posted",
+        "queue": "billing",
+        "citation": null,
+        "fact": "peer=posted",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X99 \u00b7 West Supply \u00b7 $136.14 \u00b7 posted. Authentication: verified. Related debit PX99: posted. Receipt: $136.14. Proposed queue: billing. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D99|billing|B1|peer=posted",
+        "queue": "billing",
+        "citation": "B1",
+        "fact": "peer=posted",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X99 \u00b7 West Supply \u00b7 $136.14 \u00b7 posted. Authentication: verified. Related debit PX99: posted. Receipt: $136.14. Proposed queue: billing. Send two matching posted debits to billing for duplicate investigation. [B1]"
+      },
+      "review": {
+        "raw": "D99|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": true,
+      "final": "human"
+    },
+    {
+      "case": {
+        "id": "D100",
+        "transaction": "X100",
+        "claim": "Delivery was due last week"
+      },
+      "tool": {
+        "name": "lookup_transaction",
+        "arguments": {
+          "transaction_id": "X100"
+        },
+        "result": {
+          "id": "X100",
+          "merchant": "Bay Bags",
+          "cents": 13751,
+          "status": "posted",
+          "auth": "verified",
+          "match_id": null,
+          "receipt_cents": 13751,
+          "shipping": "overdue",
+          "refund_days": null,
+          "peer": "none",
+          "receipt": "matches"
+        }
+      },
+      "hits": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "sql_s": 1.2792006600648165e-05,
+      "retrieval_s": 9.862496517598629e-05,
+      "plain": {
+        "raw": "D100|orders|-|shipping=overdue",
+        "queue": "orders",
+        "citation": null,
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 1.075899167044554,
+        "input_tokens": 58.2,
+        "output_tokens": 42.9,
+        "note": "X100 \u00b7 Bay Bags \u00b7 $137.51 \u00b7 posted. Authentication: verified. Receipt: $137.51. Shipment: overdue. Proposed queue: orders. No verified policy citation."
+      },
+      "rag": {
+        "raw": "D100|orders|F1|shipping=overdue",
+        "queue": "orders",
+        "citation": "F1",
+        "fact": "shipping=overdue",
+        "invalid": false,
+        "seconds": 0.975216958031524,
+        "input_tokens": 98.7,
+        "output_tokens": 53.3,
+        "note": "X100 \u00b7 Bay Bags \u00b7 $137.51 \u00b7 posted. Authentication: verified. Receipt: $137.51. Shipment: overdue. Proposed queue: orders. Investigate a missing shipment once its promised delivery date has passed. [F1]"
+      },
+      "review": {
+        "raw": "D100|uncertain",
+        "decision": "uncertain",
+        "seconds": 1.1030499589978717,
+        "input_tokens": 103.9,
+        "output_tokens": 54.9
+      },
+      "verified": true,
+      "final": "human"
+    }
+  ]
+}

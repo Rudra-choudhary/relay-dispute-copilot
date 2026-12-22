@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute review · Evaluation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#18273c;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:32px 4%}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:32px;letter-spacing:-1.1px}h2{font-size:20px;letter-spacing:-.5px}
+h3,small{font-size:12px;font-weight:650;letter-spacing:1px;text-transform:uppercase;color:#586779}
+strong{color:#02695e}small{color:#046e65}
+section,article,aside{border:1px solid #dce2e8;background:white;border-radius:14px;overflow:hidden}
+section{margin:18px 0}summary,button,select{cursor:pointer}
+summary{padding:12px 20px;color:#47586b;font-weight:550}
+#stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:18px 20px;border-right:1px solid #e7edf1;border-bottom:1px solid #e7edf1}
+.stat b{display:block;font-size:27px;letter-spacing:-1px}
+.muted,footer{color:#586779;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 20px;border-top:1px solid #edf0f3}
+nav{margin:24px 0 12px}button,select{background:white;border:1px solid #ccd4dd;border-radius:8px;color:inherit;padding:8px 13px;font:inherit}
+button[aria-pressed=true]{background:#17364c;color:white;border-color:#17364c}
+.grid{display:grid;grid-template-columns:32% 1fr;gap:16px;align-items:start}
+aside{max-height:660px;overflow:auto}aside button{display:block;text-align:left;width:100%;border:none;border-bottom:1px solid #e6ebef;border-radius:0;padding:14px 18px}
+aside button[aria-pressed=true]{color:#123d40;background:#e3f4f1;box-shadow:inset 4px 0 #078274}
+aside button span:last-child{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+article{padding:24px}article h2{margin:14px 0 22px}
+.tag{background:#dff5ef;color:#006153;font-size:13px;padding:3px 9px;border-radius:6px;font-weight:600}
+.flag{background:#fff1d8;color:#895309}
+.box{background:#f4f7fa;padding:15px;border-radius:8px;margin:10px 0 20px}
+pre{white-space:pre-wrap;font-size:13px}article summary{padding:9px 0}
+hr{border:0;border-top:1px solid #e6ebef;margin:18px 0}
+footer{margin:20px 0}code{font-size:13px}a{color:#00695d}
+@media(max-width:740px){#stats{grid-template-columns:1fr 1fr}.grid{display:block}aside{max-height:190px;margin-bottom:12px}article{padding:16px}td,th{padding:5px;font-size:13px}.stat{padding:12px}}
+</style>
+<main>
+<header><div><small>Payments &nbsp; / &nbsp; Evaluation lab</small><h1>Dispute triage</h1></div><span class="muted">20 synthetic cases &nbsp; · &nbsp; 3 mock policies</span></header>
+<section><div id="stats"></div><details><summary>Compare all metrics</summary><table id="metrics"></table></details></section>
+<nav><div><button id="rag">RAG</button> <button id="base">No RAG</button></div>
+<select id="filter" aria-label="Filter cases"><option>All cases</option><option>Human review</option><option>Routed</option><option>Routing errors</option></select></nav>
+<div class="grid"><aside id="list"></aside><article id="detail"></article></div>
+<footer>Offline evaluation on hand-authored examples. Both modes use the same SQL tool. The reviewer refers unsupported drafts to a human. Scores describe these fixtures only.</footer>
+</main>
+<script>
+const data=/*REPORT*/;
+const el=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const fmt=([n,d])=>d?Math.round(100*n/d)+'% ('+n+'/'+d+')':'—'
+const summary=data.RAG.summary, baseline=data['No RAG'].summary
+el('stats').innerHTML=['Passage recall @3','Citation recall','SQL tool accuracy','Reviewed routing'].map(k=>
+'<div class="stat"><small>'+k+'</small><b>'+summary[k].join(' / ')+'</b><span class="muted">No RAG &nbsp; '+baseline[k].join(' / ')+'</span></div>').join('')
+el('metrics').innerHTML='<tr><th>Metric</th><th>RAG</th><th>No RAG</th></tr>'+Object.keys(summary).map(k=>'<tr><td>'+k+'</td><td>'+fmt(summary[k])+'</td><td>'+fmt(baseline[k])+'</td></tr>').join('')
+let mode='RAG',selected='D04'
+const tag=v=>'<span class="tag '+(v.human?'flag':'')+'">'+(v.human?'Human review':esc(v.queue))+'</span>'
+function render(){
+ el('rag').setAttribute('aria-pressed',mode==='RAG')
+ el('base').setAttribute('aria-pressed',mode==='No RAG')
+ const rows=data[mode].results.filter(r=>[true,r.review.human,!r.review.human,r.gold.queue!==r.review.queue][el('filter').selectedIndex])
+ const r=rows.find(x=>x.case.id===selected)||rows[0]
+ if(!r){el('list').innerHTML='';el('detail').textContent='No cases match this filter.';return}
+ selected=r.case.id
+ el('list').innerHTML=rows.map(x=>`<button aria-pressed="${x===r}"><span class="line"><b>${esc(x.case.id)}</b>${tag(x.review)}</span><span>${esc(x.case.claim)}</span></button>`).join('')
+ Array.from(el('list').children).forEach((b,i)=>b.onclick=()=>{selected=rows[i].case.id;render()})
+ const d=r.draft,t=r.tool,g=r.gold,v=r.review
+ el('detail').innerHTML=`<div class="line"><small>${esc(selected)} &nbsp; / &nbsp; ${esc(r.case.transaction)}</small>${tag(v)}</div>
+ <h2>“${esc(r.case.claim)}”</h2>
+ <h3>Triage draft · ${esc(d.queue)}</h3><p>${esc(d.note)}</p>
+ <div class="box"><strong>Reviewer</strong> &nbsp; ${esc(v.reason)}<br>
+ <span class="muted">Expected queue · ${esc(g.queue)} &nbsp; / &nbsp; Expected citation · ${esc(g.citation||'none')}</span></div>
+ <details><summary>SQL evidence · lookup_transaction("${esc(t.arguments.transaction_id)}")</summary><pre>${esc(JSON.stringify(t.result,null,2))}</pre></details>
+ <hr><h3>Retrieved passages</h3>`+
+ (Object.entries(r.retrieved).map(([id,p])=>`<details ${id===d.citation?'open':''}><summary>[${esc(id)}] &nbsp; ${esc(p.source)} ${id===d.citation?' · Cited':''}</summary><p>${esc(p.quote)}</p><code>${esc(p.conditions)}</code></details>`).join('')|| (mode==='RAG'?'No lexical matches.':'Retrieval disabled.'))
+}
+el('rag').onclick=()=>{mode='RAG';render()}
+el('base').onclick=()=>{mode='No RAG';render()}
+el('filter').onchange=render
+render()
+</script></html>

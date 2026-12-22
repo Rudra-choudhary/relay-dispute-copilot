@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: relay-dispute-copilot
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: relay-disputes
+          property: connectionString
+      - key: RELAY_PASSWORD
+        generateValue: true
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: PYTHON_VERSION
+        value: 3.14.7
+databases:
+  - name: relay-disputes
+    region: oregon
+    plan: free
+    ipAllowList: []

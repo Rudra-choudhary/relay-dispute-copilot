@@ -1,0 +1,21 @@
+id,lookup,merchant,cents,status,peer,passages,citation,queue
+D01,T21,Peak Goods,4220,posted,none,A1,A1,security
+D02,T22,Clay Studio,5900,posted,none,A2,A2,human
+D03,T23,Finch Press,1650,pending,none,A3,A3,human
+D04,T24,Oak Market,2150,posted,posted,B1,B1,billing
+D05,T25,Lake Coffee,650,posted,pending,B2,B2,monitor
+D06,T26,Oak Market,3220,posted,none,B3,B3,human
+D07,T27,Field Supply,4500,posted,none,B4,B4,billing
+D08,T28,Bay Bags,9000,posted,none,B5,B5,human
+D09,T29,Moss Home,8500,posted,none,F1,F1,orders
+D10,T30,North Paper,1400,posted,none,F2,F2,monitor
+D11,T31,Clay Studio,3950,posted,none,F3,F3,human
+D12,T32,Peak Goods,6900,posted,none,F4,F4,credits
+D13,T33,East Ceramics,3200,posted,none,F5,F5,monitor
+D14,T34,City Cycle,11799,posted,none,F4,F4,credits
+D15,T35,West Supply,2750,posted,none,A1 A2,,human
+D16,T36,Bay Bags,7100,posted,none,B4 B5,,human
+D17,T37,City Cycle,8450,posted,none,F4 F5,,human
+D18,T99,,,,,B1 B2 B3,,human
+D19,T39,Peak Goods,1500,posted,none,,,human
+D20,T40,Moss Home,3700,posted,posted,A1 B1,,human

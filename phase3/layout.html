@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute review · Evaluation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#18273c;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:32px 4%}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:32px;letter-spacing:-1.1px}h2{font-size:20px;letter-spacing:-.5px}
+h3,small{font-size:12px;font-weight:650;letter-spacing:1px;text-transform:uppercase;color:#586779}
+strong{color:#02695e}small{color:#046e65}
+section,article,aside{border:1px solid #dce2e8;background:white;border-radius:14px;overflow:hidden}
+section{margin:18px 0}summary,button,select{cursor:pointer}
+summary{padding:12px 20px;color:#47586b;font-weight:550}
+#stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:18px 20px;border-right:1px solid #e7edf1;border-bottom:1px solid #e7edf1}
+.stat b{display:block;font-size:27px;letter-spacing:-1px}
+.muted,footer{color:#586779;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 20px;border-top:1px solid #edf0f3}
+nav{margin:24px 0 12px}button,select{background:white;border:1px solid #ccd4dd;border-radius:8px;color:inherit;padding:8px 13px;font:inherit}
+button[aria-pressed=true]{background:#17364c;color:white;border-color:#17364c}
+.grid{display:grid;grid-template-columns:32% 1fr;gap:16px;align-items:start}
+aside{max-height:660px;overflow:auto}aside button{display:block;text-align:left;width:100%;border:none;border-bottom:1px solid #e6ebef;border-radius:0;padding:14px 18px}
+aside button[aria-pressed=true]{color:#123d40;background:#e3f4f1;box-shadow:inset 4px 0 #078274}
+aside button span:last-child{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+article{padding:24px}article h2{margin:14px 0 22px}
+.tag{background:#dff5ef;color:#006153;font-size:13px;padding:3px 9px;border-radius:6px;font-weight:600}
+.flag{background:#fff1d8;color:#895309}
+.box{background:#f4f7fa;padding:15px;border-radius:8px;margin:10px 0 20px}
+pre{white-space:pre-wrap;font-size:13px}article summary{padding:9px 0}
+hr{border:0;border-top:1px solid #e6ebef;margin:18px 0}
+footer{margin:20px 0}code{font-size:13px}a{color:#00695d}
+@media(max-width:740px){#stats{grid-template-columns:1fr 1fr}.grid{display:block}aside{max-height:190px;margin-bottom:12px}article{padding:16px}td,th{padding:5px;font-size:13px}.stat{padding:12px}}
+</style>
+<style>
+body{background:#f4f5f1;color:#172e32}
+main{max-width:1240px}
+#stats{grid-template-columns:repeat(3,1fr)}
+.stat b{font-size:34px}
+.bar{height:8px;background:#e6edeb;border-radius:7px;overflow:hidden;margin:6px 0}
+.bar div{background:#64819a;height:100%}
+.best div{background:#008071}
+td{width:23%;vertical-align:middle;padding:14px 18px}
+td:first-child{width:31%}
+td b{display:block;font-weight:600}
+td small{letter-spacing:0;text-transform:none}
+h2{margin-top:26px}
+section h2{margin:18px}
+article h2{font-size:19px}
+.line{gap:4px}
+aside{max-height:500px}
+footer{line-height:1.7}
+@media(max-width:740px){#stats{grid-template-columns:1fr}.stat b{font-size:24px}td,th{font-size:12px;padding:8px}aside{max-height:190px}}
+</style>
+<main>
+<header><div><small>Dispute lab &nbsp; / &nbsp; Phase 03</small><h1>Retrieval &amp; human review</h1></div><select id="split" aria-label="Synthetic sample"><option value="all">All 500 synthetic cases</option><option value="original">Original 100 cases</option><option value="added">Added 400 cases</option></select></header>
+<p class="muted">Offline evaluation · Nomic embeddings · 13 policy passages · No new Groq inference</p>
+<section id="stats"></section>
+<h2>How often did retrieval find the right policy?</h2>
+<p class="muted">The first two columns cover the selected synthetic cases. The last column uses 100 public complaints without linked transactions.</p>
+<section><table><thead><tr><th>Strategy</th><th>Passage recall @3</th><th>Relevant first result</th><th>Public family hit @3</th></tr></thead><tbody id="retrieval"></tbody></table></section>
+<p id="publicnote" class="muted"></p>
+<h2>What changed after the additional checks?</h2>
+<p class="muted">The first two rows simulate routing from policy rules on the selected synthetic set. The last two replay the original 100 hosted decisions. The new checks can send a decision to a human or withhold a citation.</p>
+<section><table><thead><tr><th>Decision source</th><th>Correct queue</th><th>Required referrals caught</th><th>Citation precision</th></tr></thead><tbody id="routes"></tbody></table></section>
+<nav><h2>Inspect a dispute</h2><select id="filter" aria-label="Review filter"><option>All cases</option><option>Incorrect queue</option><option>Incorrect citation</option><option>Multiple issues</option><option>Low confidence</option><option>Saved route changed</option></select></nav>
+<div class="grid"><aside id="list"></aside><article id="detail"></article></div>
+<footer>The 400 additional cases reuse scenario templates. The checks were refined after inspecting errors. These are development results. The confidence score is a heuristic, not a calibrated probability. The public sample contains 89 unrecognized purchases and 11 overcharges. All 100 lacked matching SQL records and were routed to manual review.</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const pct=([n,d])=>d?(100*n/d).toFixed(1)+'%':'—'
+const names={keyword:'Keyword + SQL',semantic:'Embeddings only',hybrid:'Hybrid',reranked:'Hybrid + reranking'}
+const card=(label,p)=>`<div class="stat"><small>${label}</small><b>${pct(p)}</b><span class="muted">${p.join(' of ')}</span></div>`
+const bar=(p,top=false)=>`<td><b>${pct(p)}</b><div class="bar ${top?'best':''}"><div style="width:${pct(p)}"></div></div><small>${p.join(' / ')}</small></td>`
+let selected='D54'
+function render(){
+ const key=el('split').value, s=data.summary[key],p=data.summary.public.retrieval
+ el('stats').innerHTML=card('Passage recall @3',s.retrieval.reranked.recall)+card('SQL accuracy',s.sql)+card('Required referrals caught',s.routing.guarded.human_recall)
+ el('retrieval').innerHTML=Object.entries(names).map(([m,n])=>'<tr><td>'+n+'</td>'+bar(s.retrieval[m].recall,m==='reranked')+bar(s.retrieval[m].first,m==='reranked')+bar(p[m].hit,m==='semantic')+'</tr>').join('')
+ el('publicnote').textContent='The public sample tests whether any of the top three passages belongs to the labeled family. It cannot establish the correct queue or exact citation.'
+ const routes=[['Initial rules',s.routing.initial],['Additional checks',s.routing.guarded],['Saved Groq decisions',data.summary.original.routing.saved],['Saved + checks',data.summary.original.routing.replay]]
+ el('routes').innerHTML=routes.map(([n,r],i)=>'<tr><td>'+n+'</td>'+bar(r.accuracy,i%2)+bar(r.human_recall,i%2)+bar(r.precision,i%2)+'</tr>').join('')
+ const rows=data.rows.filter((x,i)=>(key==='all'||(key==='original'?i<100:i>=100))&&[true,x.expected!==x.guarded,x.guarded_cite&&x.guarded_cite!==x.gold,['multiple issues','compound complaint'].includes(x.guarded_reason),x.guarded_reason==='low confidence',x.saved&&x.saved!==x.replay][el('filter').selectedIndex])
+ const r=rows.find(x=>x.id===selected)||rows[0]
+ el('list').innerHTML=rows.map(x=>`<button aria-pressed="${x===r}"><span class="line"><b>${x.id}</b><span class="tag ${x.expected!==x.guarded?'flag':''}">${esc(x.guarded)}</span></span><span>${esc(x.claim)}</span></button>`).join('')
+ if(!r){el('detail').textContent='No matching cases in this sample.';return}
+ selected=r.id
+ Array.from(el('list').children).forEach((b,i)=>b.onclick=()=>{selected=rows[i].id;render()})
+ el('detail').innerHTML=`<small>${r.id} · Confidence ${r.confidence}</small><h2>“${esc(r.claim)}”</h2>
+ <p>Expected <b>${esc(r.expected)}</b> · Relevant passages <b>${esc(r.passages||'none')}</b></p>
+ <div class="box">Offline route &nbsp;<strong>${esc(r.guarded)}</strong> · ${esc(r.guarded_reason)}<br>Citation &nbsp;${esc(r.guarded_cite||'withheld')}<br>Detected topics &nbsp;${esc(r.cues.join(', ')||'none')}</div>`+
+ (r.saved?'<p>Saved Groq route &nbsp; '+esc(r.saved)+' → <b>'+esc(r.replay)+'</b> after checks</p>':'')+
+ Object.entries(names).map(([m,n])=>'<hr><div class="line"><b>'+n+'</b><span>'+r[m].map(i=>'<span class="tag '+(r.passages.split(' ').includes(i)?'':'flag')+'">'+esc(i)+'</span>').join(' ')+'</span></div>').join('')
+}
+el('split').onchange=el('filter').onchange=()=>{render();el('list').scrollTop=0}
+render()
+</script></html>

@@ -1,0 +1,101 @@
+id,transaction,claim
+D01,T21,I did not make this unauthorized card purchase.
+D02,T22,This payment is unfamiliar to me.
+D03,T23,My card was stolen and I see an unrecognized payment.
+D04,T24,My card was charged twice for one item.
+D05,T25,Why do I see a duplicate debit?
+D06,T26,I see a double charge.
+D07,T27,The total is wrong on this purchase.
+D08,T28,I was overcharged for my bag.
+D09,T29,My package never arrived.
+D10,T30,Still waiting for delivery.
+D11,T31,The parcel is missing.
+D12,T32,Where is my refund?
+D13,T33,I haven't seen my credit yet.
+D14,T34,The promised refund hasn't come through.
+D15,T35,My payment was unauthorized.
+D16,T36,The price is incorrect.
+D17,T37,My refund is missing.
+D18,T99,There is a duplicate debit.
+D19,T39,Please help me with this.
+D20,T40,An unauthorized purchase and a duplicate debit.
+D21,X21,Waiting to get my money back
+D22,X22,My statement seems odd
+D23,X23,This debit was unauthorized
+D24,X24,Delivery overdue
+D25,X25,The receipt shows less than the debit
+D26,X26,I don't recognize this merchant
+D27,X27,The credit has not appeared
+D28,X28,Unauthorized debit on my statement
+D29,X29,Where is the reversal
+D30,X30,Package not at the door
+D31,X31,Still no refund after returning it
+D32,X32,Still waiting for the goods
+D33,X33,They say delivered but I received nothing
+D34,X34,Store promised a credit
+D35,X35,Price higher than advertised
+D36,X36,My order never arrived
+D37,X37,Incorrect amount billed
+D38,X38,The parcel isn't here
+D39,X39,Delivery scan but no box
+D40,X40,Unrecognized payment today
+D41,X41,I didn't authorize this payment
+D42,X42,My stolen card was used online
+D43,X43,They took my money twice
+D44,X44,When is delivery
+D45,X45,I have a repeated debit
+D46,X46,Charged twice at lunch
+D47,X47,Refund never came
+D48,X48,Reversal has not appeared
+D49,X49,Waiting on my shipment
+D50,X50,There are two entries for one booking
+D51,X51,My order never showed up
+D52,X52,I didn't approve this hold
+D53,X53,Where is my parcel
+D54,X54,Overcharged and no refund
+D55,X55,No refund yet
+D56,X56,Refund promised but absent
+D57,X57,One sale shows up twice
+D58,X58,Two identical charges for a single meal
+D59,X59,They billed more than we agreed
+D60,X60,Order still hasn't arrived
+D61,X61,An unfamiliar authorization is showing
+D62,X62,I was double billed
+D63,X63,Incorrect price on statement
+D64,X64,I agreed to pay less
+D65,X65,This purchase looks like fraud
+D66,X66,Same debit twice
+D67,X67,Need an explanation
+D68,X68,How long until my package arrives
+D69,X69,Unfamiliar transaction
+D70,X70,Unrecognized charge yesterday
+D71,X71,My card was stolen last night and used
+D72,X72,I'm not sure what happened
+D73,X73,Someone stole my card and used it
+D74,X74,The seller overcharged me
+D75,X75,The total doesn't match the invoice
+D76,X76,Stolen card and incorrect price
+D77,X77,Duplicate purchase on the statement
+D78,X78,Unauthorized charge and duplicate debit
+D79,X79,Someone used my card without permission
+D80,X80,Fraudulent purchase on my card
+D81,X81,When will I get my refund
+D82,X82,They overcharged my card
+D83,X83,Duplicate payment still showing
+D84,X84,I never made that purchase
+D85,X85,The cashier ran it twice
+D86,X86,The amount is too high
+D87,X87,Wrong amount taken at checkout
+D88,X88,Double billed and my parcel is missing
+D89,X89,Where is the shipment
+D90,X90,Waiting on reimbursement
+D91,X91,They promised my money back
+D92,X92,There is fraud on my card
+D93,X93,I have not received my order
+D94,X94,Overcharged by the shop
+D95,X95,One item but two charges
+D96,X96,Could you help please
+D97,X97,Where is my credit
+D98,X98,My package is missing
+D99,X99,Duplicate charge for one ticket
+D100,X100,Delivery was due last week

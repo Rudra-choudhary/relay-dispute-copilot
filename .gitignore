@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.partial
+app/node_modules/
+reviews.sqlite3*
+.venv/
+
+.reviewer

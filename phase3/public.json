@@ -1,0 +1,2938 @@
+[
+ {
+  "row": 38,
+  "expected": "B4 B5",
+  "keyword": [
+   "B4",
+   "B5",
+   "A1"
+  ],
+  "semantic": [
+   "B4",
+   "B5",
+   "A2"
+  ],
+  "hybrid": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "reranked": [
+   "B4",
+   "F4",
+   "B5"
+  ],
+  "cues": [
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.868,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 212,
+  "expected": "B4 B5",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.815,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 421,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.763,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 490,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B4",
+   "A1",
+   "A2"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.875,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 785,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B3",
+   "A1",
+   "A2"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.893,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 862,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "B4",
+   "A1"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.821,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 1026,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F5",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.817,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 1049,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.76,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 1428,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B4",
+   "A1",
+   "A2"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F1",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "delivery"
+  ],
+  "confidence": 0.779,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 1676,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "B4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "amount"
+  ],
+  "confidence": 0.854,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 1952,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "A1"
+  ],
+  "semantic": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "cues": [],
+  "confidence": 0.622,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 2019,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B4",
+   "A1",
+   "F4"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.77,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 2431,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.82,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 2672,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.89,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 2856,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "B3",
+   "B1",
+   "A1"
+  ],
+  "hybrid": [
+   "B3",
+   "B1",
+   "B2"
+  ],
+  "reranked": [
+   "B3",
+   "F4",
+   "B1"
+  ],
+  "cues": [
+   "duplicate",
+   "refund"
+  ],
+  "confidence": 0.754,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 3203,
+  "expected": "B4 B5",
+  "keyword": [
+   "F4",
+   "F5",
+   "B1"
+  ],
+  "semantic": [
+   "F4",
+   "F5",
+   "B4"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "B3"
+  ],
+  "reranked": [
+   "B3",
+   "F4",
+   "F5"
+  ],
+  "cues": [
+   "duplicate",
+   "refund"
+  ],
+  "confidence": 0.684,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 3238,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "B1"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.823,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 3320,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "F5"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.861,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 3476,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.919,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 3668,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "semantic": [
+   "F4",
+   "B3",
+   "B4"
+  ],
+  "hybrid": [
+   "B3",
+   "B1",
+   "B2"
+  ],
+  "reranked": [
+   "B3",
+   "B1",
+   "B2"
+  ],
+  "cues": [
+   "duplicate"
+  ],
+  "confidence": 0.871,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 4149,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.784,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 4175,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B1",
+   "B3",
+   "B2"
+  ],
+  "hybrid": [
+   "A2",
+   "A3",
+   "A1"
+  ],
+  "reranked": [
+   "A2",
+   "A3",
+   "A1"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.766,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 4599,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "B3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.801,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 5250,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.782,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 5351,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.886,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 5632,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.811,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 5787,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5"
+  ],
+  "semantic": [
+   "B5",
+   "B4",
+   "A2"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "F4"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.757,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 5825,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.735,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 6527,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "F4"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "B4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "amount"
+  ],
+  "confidence": 0.784,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 6700,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "B4",
+   "F4",
+   "F5"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.873,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7065,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "B4",
+   "A1"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.79,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7075,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5"
+  ],
+  "semantic": [
+   "B2",
+   "B3",
+   "B1"
+  ],
+  "hybrid": [
+   "B4",
+   "B2",
+   "B5"
+  ],
+  "reranked": [
+   "B4",
+   "B2",
+   "B5"
+  ],
+  "cues": [],
+  "confidence": 0.651,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7118,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.854,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7389,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B1",
+   "A1",
+   "B3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "B1",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "duplicate",
+   "refund"
+  ],
+  "confidence": 0.77,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7447,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.815,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7457,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.808,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7549,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "B4"
+  ],
+  "semantic": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "A2",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.655,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7805,
+  "expected": "B4 B5",
+  "keyword": [
+   "F4",
+   "F5",
+   "B4"
+  ],
+  "semantic": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "hybrid": [
+   "B4",
+   "F4",
+   "B5"
+  ],
+  "reranked": [
+   "B4",
+   "F4",
+   "B5"
+  ],
+  "cues": [
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.825,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7828,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.946,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 7845,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "F4",
+   "A2",
+   "B4"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.887,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 8179,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "F4"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "B4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "amount"
+  ],
+  "confidence": 0.836,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 8226,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A3",
+   "A1"
+  ],
+  "hybrid": [
+   "A2",
+   "A3",
+   "A1"
+  ],
+  "reranked": [
+   "A2",
+   "B3",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "duplicate",
+   "refund"
+  ],
+  "confidence": 0.874,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 8264,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "F4"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.773,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 8302,
+  "expected": "B4 B5",
+  "keyword": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "semantic": [
+   "F4",
+   "B4",
+   "F5"
+  ],
+  "hybrid": [
+   "F4",
+   "F2",
+   "B4"
+  ],
+  "reranked": [
+   "F4",
+   "F2",
+   "B4"
+  ],
+  "cues": [],
+  "confidence": 0.611,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 8581,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "semantic": [
+   "B1",
+   "B3",
+   "A1"
+  ],
+  "hybrid": [
+   "B1",
+   "B3",
+   "B2"
+  ],
+  "reranked": [
+   "A1",
+   "B1",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "duplicate",
+   "refund"
+  ],
+  "confidence": 0.741,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 8929,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.804,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 8968,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B4",
+   "A1",
+   "A2"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "B4"
+  ],
+  "reranked": [
+   "A1",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.761,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 8975,
+  "expected": "A1 A2 A3",
+  "keyword": [],
+  "semantic": [
+   "A2",
+   "A3",
+   "A1"
+  ],
+  "hybrid": [
+   "A2",
+   "A3",
+   "A1"
+  ],
+  "reranked": [
+   "A2",
+   "A3",
+   "A1"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.823,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 9283,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "F5",
+   "F4",
+   "A2"
+  ],
+  "hybrid": [
+   "F5",
+   "F4",
+   "A2"
+  ],
+  "reranked": [
+   "F5",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.885,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 9389,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "B4"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.84,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 9490,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B4",
+   "A1",
+   "B3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F3",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "delivery",
+   "refund"
+  ],
+  "confidence": 0.827,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 9511,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.775,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 9541,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "F4"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "B4"
+  ],
+  "reranked": [
+   "B4",
+   "F4",
+   "F5"
+  ],
+  "cues": [
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.658,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 9557,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.911,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 9838,
+  "expected": "B4 B5",
+  "keyword": [],
+  "semantic": [
+   "B4",
+   "B5",
+   "F5"
+  ],
+  "hybrid": [
+   "B4",
+   "B5",
+   "F5"
+  ],
+  "reranked": [
+   "B4",
+   "B5",
+   "F5"
+  ],
+  "cues": [],
+  "confidence": 0.646,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 10096,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "F4"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "F4"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.763,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 10373,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.872,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 10434,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.847,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 10593,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A3",
+   "A2"
+  ],
+  "hybrid": [
+   "A1",
+   "A3",
+   "A2"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A3"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.809,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 11194,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.803,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 11259,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "F4",
+   "A2",
+   "F5"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.819,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 11295,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.776,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 11334,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.73,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 11865,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.744,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 11948,
+  "expected": "A1 A2 A3",
+  "keyword": [],
+  "semantic": [
+   "B2",
+   "A3",
+   "B1"
+  ],
+  "hybrid": [
+   "B2",
+   "A3",
+   "B1"
+  ],
+  "reranked": [
+   "B2",
+   "A3",
+   "B1"
+  ],
+  "cues": [],
+  "confidence": 0.563,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 11994,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B3",
+   "A2",
+   "A1"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.87,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 12143,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.869,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 12612,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "cues": [],
+  "confidence": 0.725,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 12627,
+  "expected": "B4 B5",
+  "keyword": [
+   "B4",
+   "B5"
+  ],
+  "semantic": [
+   "F4",
+   "B4",
+   "F5"
+  ],
+  "hybrid": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "reranked": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "cues": [
+   "amount"
+  ],
+  "confidence": 0.837,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 12716,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B4",
+   "F4",
+   "A2"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.841,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 12920,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "F4",
+   "A3",
+   "A1"
+  ],
+  "hybrid": [
+   "A3",
+   "A1",
+   "A2"
+  ],
+  "reranked": [
+   "A3",
+   "A1",
+   "A2"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.83,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 12960,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.901,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 12963,
+  "expected": "B4 B5",
+  "keyword": [],
+  "semantic": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "F3"
+  ],
+  "reranked": [
+   "F3",
+   "F4",
+   "F5"
+  ],
+  "cues": [
+   "delivery",
+   "refund"
+  ],
+  "confidence": 0.638,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 13664,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "F4"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "F4"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.788,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 14025,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "B1",
+   "B3",
+   "A1"
+  ],
+  "hybrid": [
+   "B1",
+   "B3",
+   "A1"
+  ],
+  "reranked": [
+   "A1",
+   "B1",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "duplicate",
+   "refund"
+  ],
+  "confidence": 0.728,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 14221,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.912,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 14246,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.801,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 14332,
+  "expected": "B4 B5",
+  "keyword": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "semantic": [
+   "A2",
+   "B4",
+   "B5"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.771,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 14844,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "semantic": [
+   "A2",
+   "B4",
+   "B5"
+  ],
+  "hybrid": [
+   "B4",
+   "B5",
+   "A2"
+  ],
+  "reranked": [
+   "A2",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.776,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 15222,
+  "expected": "A1 A2 A3",
+  "keyword": [],
+  "semantic": [
+   "B4",
+   "B5",
+   "B3"
+  ],
+  "hybrid": [
+   "B4",
+   "B5",
+   "B3"
+  ],
+  "reranked": [
+   "B4",
+   "B5",
+   "B3"
+  ],
+  "cues": [],
+  "confidence": 0.619,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 15328,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "semantic": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "F5"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.717,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 15563,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "semantic": [
+   "A2",
+   "B4",
+   "B3"
+  ],
+  "hybrid": [
+   "B4",
+   "F4",
+   "B5"
+  ],
+  "reranked": [
+   "B4",
+   "F4",
+   "B5"
+  ],
+  "cues": [
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.759,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 16141,
+  "expected": "B4 B5",
+  "keyword": [
+   "B4",
+   "B5",
+   "A1"
+  ],
+  "semantic": [
+   "B4",
+   "A1",
+   "B5"
+  ],
+  "hybrid": [
+   "B4",
+   "B5",
+   "A1"
+  ],
+  "reranked": [
+   "B4",
+   "B5",
+   "A1"
+  ],
+  "cues": [
+   "amount"
+  ],
+  "confidence": 0.861,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 16433,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "F4"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.806,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 16591,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "F4"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.754,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 16632,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "cues": [
+   "access"
+  ],
+  "confidence": 0.907,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 16928,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F3",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "delivery",
+   "refund"
+  ],
+  "confidence": 0.879,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 17276,
+  "expected": "B4 B5",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B4",
+   "B3",
+   "F4"
+  ],
+  "hybrid": [
+   "B4",
+   "B5",
+   "A2"
+  ],
+  "reranked": [
+   "B4",
+   "B5",
+   "A2"
+  ],
+  "cues": [
+   "amount"
+  ],
+  "confidence": 0.797,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 17374,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "B4",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.862,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 18093,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "F4",
+   "B4",
+   "A1"
+  ],
+  "hybrid": [
+   "F4",
+   "A1",
+   "A2"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.761,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 18175,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "B4"
+  ],
+  "hybrid": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "reranked": [
+   "F4",
+   "F5",
+   "A2"
+  ],
+  "cues": [
+   "refund"
+  ],
+  "confidence": 0.803,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 18361,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "B4"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "B4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "amount"
+  ],
+  "confidence": 0.796,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 18416,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B4",
+   "A1",
+   "A2"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.792,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 18581,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.806,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 18691,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5"
+  ],
+  "semantic": [
+   "B1",
+   "B3",
+   "B4"
+  ],
+  "hybrid": [
+   "B4",
+   "B1",
+   "B3"
+  ],
+  "reranked": [
+   "B4",
+   "B1",
+   "B3"
+  ],
+  "cues": [],
+  "confidence": 0.652,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 19224,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "B3",
+   "B4",
+   "F4"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "B3"
+  ],
+  "reranked": [
+   "A2",
+   "B3",
+   "F4"
+  ],
+  "cues": [
+   "access",
+   "duplicate",
+   "refund"
+  ],
+  "confidence": 0.801,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 19246,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "B4",
+   "B5",
+   "B1"
+  ],
+  "semantic": [
+   "B3",
+   "B4",
+   "B1"
+  ],
+  "hybrid": [
+   "B4",
+   "B5",
+   "F4"
+  ],
+  "reranked": [
+   "B4",
+   "F4",
+   "B5"
+  ],
+  "cues": [
+   "amount",
+   "refund"
+  ],
+  "confidence": 0.813,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 19336,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.854,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 19587,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "semantic": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "hybrid": [
+   "A2",
+   "A1",
+   "A3"
+  ],
+  "reranked": [
+   "A2",
+   "F4",
+   "A1"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.833,
+  "gate": "missing transaction"
+ },
+ {
+  "row": 19636,
+  "expected": "A1 A2 A3",
+  "keyword": [
+   "F4",
+   "F5",
+   "A1"
+  ],
+  "semantic": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "hybrid": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "reranked": [
+   "A1",
+   "F4",
+   "A2"
+  ],
+  "cues": [
+   "access",
+   "refund"
+  ],
+  "confidence": 0.804,
+  "gate": "missing transaction"
+ }
+]

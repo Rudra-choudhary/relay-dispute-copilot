@@ -11,7 +11,7 @@ Relay helps a reviewer answer two questions. **Where should this dispute go, and
 | Component | Responsibility |
 | --- | --- |
 | [React workspace](app/main.jsx) | Search 500 cases, compare charges, inspect citations and export decision history. |
-| [FastAPI](server.py) and [SQLite](copilot.py) | Authenticate the reviewer, look up the payment with parameterized SQL and check any linked debit. |
+| [FastAPI](server.py) and [SQLite](copilot.py) | Protect shared actions, look up the payment with parameterized SQL and check any linked debit. |
 | [Hybrid retrieval](hybrid.py) | Combine lexical matches and cached Nomic embedding similarities, then rerank passages using transaction facts. |
 | [Live inference](live.py) | On request, call GPT-OSS 120B twice through Groq. The first call drafts a route with evidence. The second checks it. |
 | [Review history](storage.py) | Store decisions and model runs in PostgreSQL on Render or SQLite locally. Reject stale approvals. |
@@ -63,7 +63,7 @@ python3 -m venv .venv
 .venv/bin/python server.py
 ```
 
-Open [the local inbox](http://127.0.0.1:8765) and set your reviewer password. The hosted demo requires sign-in. To enable optional live inference, set `GROQ_API_KEY` privately as described in the [setup guide](app/README.md). Never commit credentials.
+Open [the local inbox](http://127.0.0.1:8765) to try the demo without signing in. Guest decisions stay in your tab. Choose **Reviewer** to access shared history or live inference. To enable optional live inference, set `GROQ_API_KEY` privately as described in the [setup guide](app/README.md). Never commit credentials.
 
 ### Reproduce the saved results without API calls
 

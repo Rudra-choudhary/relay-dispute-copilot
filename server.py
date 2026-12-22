@@ -85,9 +85,22 @@ def health():
     return {'ok':True}
 
 
+def demo_enabled():
+    return os.getenv('RELAY_PUBLIC_DEMO','1')=='1'
+
+
+@app.get('/api/demo')
+def demo():
+    if not demo_enabled():
+        raise HTTPException(403,'Demo disabled.')
+    # Only synthetic fixtures and public benchmark data. No calls to the review store.
+    return dict(cases=list(cases.values()),policies=lib,metrics=metrics,
+                guest=True,events=[],runs=[],groq=False)
+
+
 @app.get('/api/session')
 def session(request:Request):
-    return dict(authenticated=access.signed_in(request),setup=access.setup_needed())
+    return dict(authenticated=access.signed_in(request),setup=access.setup_needed(),demo=demo_enabled())
 
 
 app.post('/api/login')(access.login)

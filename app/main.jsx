@@ -2,6 +2,7 @@ import React,{useState as state,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Inbox,History,ChartNoAxesColumn,BookOpen,Search,SlidersHorizontal,ChevronDown,ChevronRight,ChevronLeft,Sparkles,Check,X,Database,Store,ShieldCheck,ShoppingBag,Leaf,Coffee,Bike,Book,Package,Flower,Palette,Mountain,ArrowUpRight,ArrowLeft,RotateCcw,MessageSquareText,Layers,FlaskConical,Clock3,ReceiptText,Info,FileText,ClipboardCheck,AlertCircle,LogOut,Download} from 'lucide-react'
 import './style.css'
+import {guestEvent,guestHistory,saveGuestHistory} from './guest.js'
 
 const routes={human:'Human review',security:'Security',billing:'Billing',orders:'Orders',monitor:'Monitoring',credits:'Credits'}
 const labels={access:'Unauthorized payment',duplicate:'Duplicate charge',delivery:'Missing delivery',amount:'Incorrect amount',refund:'Missing refund'}
@@ -50,7 +51,7 @@ function Recommendation({c,data,act,done,setTab}){
  <summary>How this was checked <ChevronDown/></summary>
  <small>Policy match · {Math.round(c.confidence*100)}% · This measures similarity, not the likelihood of a correct decision.</small>
  {live?<div className="liveinfo"><b>{live.model}</b> · {new Date(live.created).toLocaleString()}<br/>Draft · {routes[live.proposed]} {live.citation&&'['+live.citation+']'} · Evidence · {live.fact}<br/>Reviewer · {live.review} · {live.accepted?'Checks passed':'Withheld'} · {live.tokens} tokens</div>:<small>Relay checked the customer’s words and payment details against the available policies.</small>}
- </details>{!done&&<button className="link" title={data.groq?'Uses two API calls':'Groq is not configured'} disabled={!data.groq} onClick={()=>act('infer')}><Sparkles/>{live?'Run again':'Run live Groq'}</button>}</div>
+ </details>{!done&&!data.guest&&<button className="link" title={data.groq?'Uses two API calls':'Groq is not configured'} disabled={!data.groq} onClick={()=>act('infer')}><Sparkles/>{live?'Run again':'Run live Groq'}</button>}</div>
  </section>
 }
 function Detail({c,data,events,act,back,step,prev,next,nextOpen}){
@@ -66,15 +67,15 @@ function Detail({c,data,events,act,back,step,prev,next,nextOpen}){
  <Evidence c={c}/>
  </>:tab==='Policy matches'?<section><h3><BookOpen/>Policy matches</h3><p>{d.citation?'Only the cited policy supports this recommendation.':'No policy was confirmed. These are the closest matches.'}</p>{c.hits.map(i=><Passage key={i} id={i} p={data.policies[i]} active={i===d.citation}/>)}</section>:<section><h3><History/>Review history</h3><Events list={events}/>
  {c.saved&&<details className="archive"><summary><History/>Earlier Groq draft<ChevronDown className="end"/></summary><p>{c.saved.note}</p><small>Reviewer · {c.saved.review} · Final queue · {routes[c.saved.final]}</small></details>}{data.runs.filter(r=>r.cid===c.id).map(r=><p key={r.seq}>Groq · {new Date(r.created).toLocaleString()} · {routes[r.decision.queue]} · {r.review}</p>)}</section>}
- </div><footer>{done?<><button onClick={()=>act('reopen')}><RotateCcw/>Reopen</button><button className="end primary" onClick={nextOpen}>Next open case <ChevronRight/></button></>:<><span className="hint"><ShieldCheck/>No funds will move</span><button className="end" onClick={()=>act('reject')}><X/>Reject</button><button className="primary" onClick={()=>act('approve')}><Check/>Approve {manual?'referral':'route'}</button></>}</footer></div>
+ </div><footer>{done?<><button onClick={()=>act('reopen')}><RotateCcw/>Reopen</button><button className="end primary" onClick={nextOpen}>Next open case <ChevronRight/></button></>:<><span className="hint"><ShieldCheck/>{data.guest?'Demo · This tab only':'No funds will move'}</span><button className="end" onClick={()=>act('reject')}><X/>Reject</button><button className="primary" onClick={()=>act('approve')}><Check/>Approve {manual?'referral':'route'}</button></>}</footer></div>
 }
-function Modal({c,action,close,submit}){
+function Modal({c,action,close,submit,guest}){
  const [note,setNote]=state(''),[error,setError]=state(''),[busy,setBusy]=state(false)
  const ref=useRef()
  useEffect(()=>{ref.current.showModal()},[])
  const verb={infer:'Run live Groq',approve:'Approve',reject:'Reject',reopen:'Reopen'}[action]
  return <dialog ref={ref} onCancel={e=>{e.preventDefault();if(!busy)close()}}><form onSubmit={async e=>{e.preventDefault();setBusy(true);try{await submit(note)}catch(err){setBusy(false);setError(err.message)}}}>
- <h2>{verb} · {c.id}</h2><p>{action==='infer'?'Groq will check this claim, payment and policies using two API calls. The result replaces the current recommendation.':action==='approve'?'Record the proposed route to '+routes[c.decision.queue]+'.':action==='reject'?'Reject the suggestion and mark this case for human review.':'Return this dispute to the open inbox.'}</p>
+ <h2>{verb} · {c.id}</h2><p>{action==='infer'?'Groq will check this claim, payment and policies using two API calls. The result replaces the current recommendation.':action==='approve'?'Record the proposed route to '+routes[c.decision.queue]+'.':action==='reject'?'Reject the suggestion and mark this case for human review.':'Return this dispute to the open inbox.'}{guest&&' This demo decision stays in this tab.'}</p>
  {action!=='infer'&&<label>Review note {action==='reject'?'(required)':'(optional)'}<textarea autoFocus maxLength={1000} rows={4} placeholder="Explain your decision…" value={note} onChange={e=>setNote(e.target.value)}/></label>}
  {error&&<p role="alert">{error}</p>}<div className="row"><button className="end" disabled={busy} type="button" onClick={close}>Cancel</button><button className="primary" disabled={busy||(action==='reject'&&!note.trim())}>{busy?'Working…':verb}</button></div></form></dialog>
 }
@@ -83,7 +84,7 @@ function Other({page,data,open}){
  return <main className="other"><h1>{page}</h1>{page==='Activity'?<section><h3><History/>Review log<button className="link end" onClick={()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({events:data.events,runs:data.runs},null,2)],{type:'application/json'}));a.download='relay-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}><Download/>Export history</button></h3><Events list={data.events} open={open}/></section>:page==='Policies'?Object.entries(fileNames).map(([file,name])=><section key={file}><h3><BookOpen/>{name}</h3>{Object.entries(data.policies).filter(([i,p])=>p.source===file).map(([i,p])=><Passage key={i} id={i} p={p}/>)}</section>):<>
  <p>500 sample disputes · 100 public complaints</p>
  <section><h3><ChartNoAxesColumn/>Policy retrieval</h3><p>Share of relevant passages found in the first three results.</p>{Object.entries(m.all.retrieval).map(([k,v])=><div className="bar" key={k}><span>{{keyword:'Keyword',semantic:'Semantic',hybrid:'Hybrid',reranked:'Reranked'}[k]}</span><div><div style={{width:pct(v.recall)}}/></div><b>{pct(v.recall)}</b></div>)}</section>
- <section><h3><ClipboardCheck/>Review progress</h3><p>{data.cases.filter(c=>closed(data.events.find(e=>e.cid===c.id))).length} of {data.cases.length} disputes reviewed. Decisions are saved automatically.</p></section>
+ <section><h3><ClipboardCheck/>Review progress</h3><p>{data.cases.filter(c=>closed(data.events.find(e=>e.cid===c.id))).length} of {data.cases.length} disputes reviewed. {data.guest?'Demo decisions stay in this tab.':'Decisions are saved automatically.'}</p></section>
  <section><h3><Info/>Public complaint sample</h3><p>Embedding search found the labeled policy family in {m.public.retrieval.semantic.hit[0]} of 100 cases. No matching SQL records were available.</p></section></>}</main>
 }
 async function post(url,body){
@@ -93,24 +94,35 @@ async function post(url,body){
  if(!res.ok)throw Error(typeof result.detail==='string'?result.detail:'Unable to complete the request.')
  return result
 }
-function Login({create,load}){
+function Login({create,load,back}){
  const [password,set]=state(''),[error,fail]=state(''),[busy,wait]=state(false)
  return <main className="auth"><form onSubmit={async e=>{e.preventDefault();wait(true);try{await post('/api/login',{password,create});await load()}catch(err){fail(err.message)}finally{wait(false)}}}>
  <div className="row"><ShieldCheck/>Relay · Dispute operations</div>
  <h1>{create?'Set up local access':'Reviewer sign-in'}</h1>
- <p>{create?'Create a password of at least 15 characters for this local workspace.':'Enter the reviewer password to open the dispute inbox.'}</p>
+ <p>{create?'Create a password of at least 15 characters for this local workspace.':'Enter the reviewer password to use live Groq and shared review history.'}</p>
  <label>Password<input autoFocus required minLength={create?15:1} maxLength={256} type="password" autoComplete={create?'new-password':'current-password'} value={password} onChange={e=>set(e.target.value)}/></label>
- {error&&<p role="alert">{error}</p>}<button className="primary" disabled={busy}>{create?'Create password':'Sign in'}<ChevronRight/></button></form></main>
+ {error&&<p role="alert">{error}</p>}<button className="primary" disabled={busy}>{create?'Create password':'Sign in'}<ChevronRight/></button>{back&&<button className="link reset" type="button" onClick={back}>Back to demo</button>}</form></main>
 }
 function App(){
- const [session,auth]=state(null)
+ const [session,auth]=state(null),[login,showLogin]=state(false)
 
  const [data,setData]=state(null),[page,setPage]=state('Inbox'),[selected,select]=state('D04'),[filter,setFilter]=state('Open'),[q,query]=state(''),[route,setRoute]=state(''),[showFilter,toggle]=state(false),[action,act]=state(null),[focus,setFocus]=state(false),[failed,fail]=state(false)
  const search=useRef(),list=useRef()
- async function load(){try{const status=await (await fetch('/api/session')).json();auth(status);if(!status.authenticated){setData(null);return}const r=await fetch('/api/workspace');if(!r.ok)throw Error();setData(await r.json());fail(false)}catch{fail(true)}}
+ async function load(){
+  try{
+   const status=await (await fetch('/api/session')).json()
+   auth(status)
+   if(!status.authenticated&&!status.demo){setData(null);fail(false);return}
+   const r=await fetch(status.authenticated?'/api/workspace':'/api/demo')
+   if(!r.ok)throw Error()
+   const payload=await r.json()
+   if(payload.guest)payload.events=guestHistory()
+   setData(payload);showLogin(false);fail(false)
+  }catch{fail(true)}
+ }
  useEffect(()=>{load();const key=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'&&search.current){e.preventDefault();search.current.focus()}};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key)},[])
  if(failed)return <button onClick={load}>Workspace unavailable · Retry</button>
- if(session&&!session.authenticated)return <Login create={session.setup} load={load}/>
+ if(session&&!session.authenticated&&(login||!session.demo))return <Login create={session.setup} load={load} back={session.demo?()=>showLogin(false):null}/>
  if(!data)return <div className="empty">Opening Relay…</div>
  const latest=new Map(data.events.slice().reverse().map(e=>[e.cid,e]))
  const pending=data.cases.filter(c=>!closed(latest.get(c.id))).length
@@ -125,15 +137,17 @@ function App(){
  async function submit(note){
  const version={version:events[0]?.seq||0,run:c.live?.seq||0}
  if(action==='infer'){
+  if(data.guest)throw Error('Live inference requires reviewer access.')
   const run=await post('/api/cases/'+c.id+'/infer',version)
   setData({...data,runs:[run,...data.runs]});act(null);setRoute('');select(c.id);return
  }
- const event=await post('/api/cases/'+c.id+'/review',{action,note,...version})
+ const event=data.guest?guestEvent(c,action,note,data.events):await post('/api/cases/'+c.id+'/review',{action,note,...version})
+ if(data.guest)saveGuestHistory([event,...data.events])
  setData({...data,events:[event,...data.events]});act(null);setFilter('All');select(c.id)
  }
  return <><header><div className="logo"><svg viewBox="0 0 36 36" width="34"><path fill="#94f5d5" d="M2 18 12 4h12L14 18l10 14H12z"/><path fill="#8d9eff" d="M17 18 27 4h8L25 18l10 14h-8z"/></svg>Relay</div>
  <nav>{Object.entries(nav).map(([name,Icon])=><button key={name} onClick={()=>{setPage(name);setFocus(false)}} className={page===name?'current':''}><Icon/>{name}</button>)}</nav>
- <div className="end demo"><FlaskConical/>Synthetic data</div><button className="logout" title="Sign out" aria-label="Sign out" onClick={async()=>{await post('/api/logout',{});location.reload()}}><LogOut/></button></header>
+ <div className="end demo"><FlaskConical/>{data.guest?'Public demo':'Synthetic data'}</div>{data.guest?<button className="logout access" title="Live Groq and shared history" onClick={()=>showLogin(true)}><ShieldCheck/>Reviewer</button>:<button className="logout"  title="Sign out" aria-label="Sign out" onClick={async()=>{await post('/api/logout',{});location.reload()}}><LogOut/></button>}</header>
  {page==='Inbox'?<main className={'workspace '+(focus?'focus':'')}><aside><div className="tools">
  <div className="row"><h2>Dispute inbox</h2><button className={'end '+(route?'active':'')} aria-label={route?'Clear route filter':'Filter by route'} aria-expanded={showFilter||!!route} onClick={()=>{if(route){setRoute('');toggle(false)}else toggle(!showFilter)}}>{route?<X/>:<SlidersHorizontal/>}</button></div>
  <div className="search"><Search/><input ref={search} placeholder="Search disputes" aria-label="Search disputes" value={q} onChange={e=>{query(e.target.value);list.current.scrollTop=0}}/>{q?<button aria-label="Clear search" onClick={()=>query('')}><X/></button>:<kbd>⌘ K</kbd>}</div>
@@ -143,7 +157,7 @@ function App(){
  {!visible.length&&<div className="empty">No matching disputes.<button className="link reset" onClick={reset}>Clear filters</button></div>}</div></aside>
  {c?<Detail key={c.id} {...{c,data,events,act}} nextOpen={()=>{const i=all.findIndex(x=>x.id===c.id);const target=[...all.slice(i+1),...all.slice(0,i)].find(x=>!closed(latest.get(x.id)));reset();setFilter('Open');if(target)choose(target.id)}} prev={ix>0} next={ix<visible.length-1} step={n=>choose(visible[ix+n].id)} back={()=>setFocus(false)}/>:<div className="empty">Choose another filter to see disputes.</div>}
  </main>:<Other {...{page,data,open}}/>}
- {action&&<Modal {...{c,action,submit}} close={()=>act(null)}/>}</>
+ {action&&<Modal guest={data.guest} {...{c,action,submit}} close={()=>act(null)}/>}</>
 }
 export {Detail,Other,Login,Modal}
 if(typeof document!=='undefined')createRoot(document.getElementById('root')).render(<App/>)

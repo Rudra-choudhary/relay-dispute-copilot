@@ -22,6 +22,30 @@ class Workspace(unittest.TestCase):
         self.assertEqual(self.api.get('/api/workspace').status_code,401)
         self.assertEqual(self.api.post('/api/login',json={'password':os.environ['RELAY_PASSWORD']}).status_code,200)
 
+    def test_public_demo(self):
+        self.assertEqual(self.post(note='private example').status_code,200)
+        self.api.post('/api/logout',json={})
+        self.assertTrue(self.api.get('/api/session').json()['demo'])
+        with patch.object(server.storage,'connect',side_effect=AssertionError):
+            response=self.api.get('/api/demo')
+        self.assertEqual(response.status_code,200)
+        data=response.json()
+        self.assertTrue(data['guest'])
+        self.assertEqual(len(data['cases']),500)
+        self.assertNotIn('private example',response.text)
+        self.assertEqual((data['runs'],data['events'],data['groq']),([],[],False))
+        self.assertEqual(self.api.get('/api/workspace').status_code,401)
+        self.assertEqual(self.post().status_code,401)
+        with patch.object(server.live,'infer') as mock:
+            self.assertEqual(self.api.post('/api/cases/D04/infer',json={'version':0}).status_code,401)
+            mock.assert_not_called()
+
+    def test_disable_demo(self):
+        with patch.dict(os.environ,RELAY_PUBLIC_DEMO='0'):
+            self.assertFalse(self.api.get('/api/session').json()['demo'])
+            self.assertEqual(self.api.get('/api/demo').status_code,403)
+            self.assertEqual(self.api.get('/api/workspace').status_code,200)
+
     def test_logout(self):
         self.api.post('/api/logout',json={})
         self.assertEqual(self.post().status_code,401)

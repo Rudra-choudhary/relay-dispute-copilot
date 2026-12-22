@@ -33,3 +33,16 @@ for(const page of ['Activity','Analytics','Policies'])assert.ok(show(Other,{data
 assert.match(show(Login,{}),/Reviewer sign-in/)
 assert.match(show(Modal,{c:d,action:'infer'}),/two API calls/)
 console.log('500 case views, 13 policy explanations, live and completed states passed')
+
+const guest=show(Detail,{c:d,data:{...data,guest:true,groq:false},events:[]})
+assert.doesNotMatch(guest,/Run live Groq|Reviewer sign-in/)
+assert.match(guest,/Approve route/)
+const sandbox={exports:{}}
+new Function('module',esbuild.buildSync({entryPoints:['guest.js'],bundle:true,format:'cjs',write:false}).outputFiles[0].text)(sandbox)
+const {guestEvent}=sandbox.exports
+const approved=guestEvent(d,'approve','test',[])
+assert.equal(approved.route,'billing')
+assert.equal(guestEvent(d,'reopen','',[approved]).seq,2)
+assert.equal(guestEvent(d,'reject','check',[]).route,'human')
+assert.throws(()=>guestEvent(d,'reject','',[]))
+console.log('Guest view and tab-only review actions passed')

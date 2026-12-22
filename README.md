@@ -1,19 +1,48 @@
-# Payment dispute triage lab
+# Relay · Payment dispute triage
 
-**Phase 5** — [Sign-in, live Groq and Render setup](app/README.md). Live requests are optional. Use Activity to export review history.
+[Open the hosted demo](https://relay-dispute-copilot.onrender.com) · Reviewer sign-in required.
 
+A React and FastAPI workspace for investigating synthetic payment disputes. Compare the complaint with SQL transaction evidence, inspect the cited mock policies, then approve a route or refer it for human review. Optional Groq inference checks one dispute at a time.
 
-**Phase 4** — [Launch Relay](app/README.md), the local React and FastAPI review workspace. The frontend is prebuilt. The server does not use Groq quota.
+[Setup and deployment](app/README.md) · [Offline evaluation](phase3/README.md) · [Deterministic prototype](offline.md)
 
+## Quick start
 
-**Phase 3** — Open retrieval-report.html for the expanded offline comparison or see [the reproducibility guide](phase3/README.md).
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python server.py
+```
 
+Open [the local inbox](http://127.0.0.1:8765) and create a reviewer password. Start with D04 for a duplicate charge, D54 for multiple allegations or D18 for missing evidence. Use Activity → Export history to retain review decisions and model runs.
 
-Open **hosted-report.html** for the saved Groq experiment. Choose New cases to inspect the 80 additional synthetic disputes. Filter by final routing errors and select a row for the claim, SQL evidence, policy excerpts, model responses and expected answer. Nothing in the report calls a service.
+## Results
 
-## Run with Python 3.10+
+| Experiment | Result |
+| --- | --- |
+| 100 synthetic disputes · no retrieval | 39/100 correct routes |
+| Same disputes · Groq with retrieval | 88/100 correct routes |
+| Same disputes · Groq with retrieval and review | 88/100 correct routes, 49/53 correct citations |
+| Saved decisions replayed through extra checks | 91/100 correct routes, 59/59 required referrals |
+| 500 synthetic cases · offline reranked retrieval | 670/672 relevant passages in the top three |
+| 100 public complaints · embedding search | 91/100 correct policy families in the top three |
 
-Use a terminal in this folder. There are no Python package dependencies. For an extracted ZIP without an existing .env, copy .env.example to .env and set GROQ_API_KEY in that private file. An environment variable also works. The default model is openai/gpt-oss-120b. Use only mock inputs. Running agents.py uses hosted quota unless --local is supplied.
+The public sample lacks transaction evidence. Synthetic cases include repeated templates and development examples. These results do not estimate production accuracy.
+
+## Reproduce without API calls
+
+```sh
+python3 benchmark.py
+python3 offline_eval.py
+python3 evaluate.py
+python3 -m unittest
+```
+
+These commands generate hosted-report.html, retrieval-report.html and report.html from the included data. Open the files locally to explore the individual cases.
+
+## Optional hosted benchmark
+
+For an extracted ZIP without an existing .env, copy .env.example to .env and set GROQ_API_KEY in that private file. An environment variable also works. The default model is openai/gpt-oss-120b. Use only mock inputs. Running agents.py uses hosted quota unless --local is supplied.
 
 ```sh
 # One synthetic case, using three model calls
@@ -30,7 +59,7 @@ python3 -m unittest -v
 
 The full run replaces lab/hosted.json after all batches complete. Use --limit 10 for a separate sample output. --batch 1 isolates cases at higher request volume. The default batch of ten shares a union of policy passages within a prompt, with a per-row allowlist enforced after generation. This can introduce cross-case effects. The benchmark is exploratory.
 
-For optional local runs, start Ollama with qwen3.5:9b available and use python3 agents.py --local followed by python3 benchmark.py --local. The included local trial predates an explicit output-format example added for Groq. Model and prompt both differ. Local response format failures made those results unreliable for model comparisons.
+For optional local runs, start Ollama with qwen3.5:9b available and use python3 agents.py --local followed by python3 benchmark.py --local. The earlier local trial predates an explicit output-format example added for Groq. Model and prompt both differ. Local response format failures made those results unreliable for model comparisons.
 
 ## Workflow and evaluation
 

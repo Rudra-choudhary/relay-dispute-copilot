@@ -1,12 +1,61 @@
-# Relay · Payment dispute triage
+# Relay · Payment dispute triage copilot
 
-[Open the hosted demo](https://relay-dispute-copilot.onrender.com) · Reviewer sign-in required.
+[Live app](https://relay-dispute-copilot.onrender.com) · [16-second walkthrough](docs/walkthrough.mp4) · [Architecture](docs/architecture.svg) · [Setup guide](app/README.md)
 
-A React and FastAPI workspace for investigating synthetic payment disputes. Compare the complaint with SQL transaction evidence, inspect the cited mock policies, then approve a route or refer it for human review. Optional Groq inference checks one dispute at a time.
+Relay helps a reviewer answer two questions. **Where should this dispute go, and what evidence supports that route?** It pairs the customer’s claim with payment records and a cited policy. A reviewer can approve, reject or reopen a recommendation. The demo uses synthetic payments and fictional policies. No money moves.
 
-[Setup and deployment](app/README.md) · [Offline evaluation](phase3/README.md) · [Deterministic prototype](offline.md)
+## Architecture
 
-## Quick start
+![A React inbox calls FastAPI. SQLite facts and policy passages feed hybrid search. The optional Groq draft and review pass through evidence checks before a human decides. PostgreSQL stores the history.](docs/architecture.svg)
+
+| Component | Responsibility |
+| --- | --- |
+| [React workspace](app/main.jsx) | Search 500 cases, compare charges, inspect citations and export decision history. |
+| [FastAPI](server.py) and [SQLite](copilot.py) | Authenticate the reviewer, look up the payment with parameterized SQL and check any linked debit. |
+| [Hybrid retrieval](hybrid.py) | Combine lexical matches and cached Nomic embedding similarities, then rerank passages using transaction facts. |
+| [Live inference](live.py) | On request, call GPT-OSS 120B twice through Groq. The first call drafts a route with evidence. The second checks it. |
+| [Review history](storage.py) | Store decisions and model runs in PostgreSQL on Render or SQLite locally. Reject stale approvals. |
+
+**When does Relay escalate?** A missing payment, multiple issues or weak policy match can trigger manual review. In live mode, Relay also checks the suggested queue, citation and fact against the retrieved policies and SQL record. If those checks fail, Relay withholds the citation and refers the case to a person.
+
+## Follow a dispute
+
+For **D04**, the customer reports one purchase. Two $21.50 debits posted at Oak Market. [Policy B1](policies/billing.md) supports a Billing investigation. A reviewer still needs to establish whether both charges came from one purchase.
+
+![Illustrated walkthrough of D04 from complaint through two matching SQL records to policy B1 and human review](docs/walkthrough.gif)
+
+Other useful cases include **D05**, where the second debit is pending, **D18**, where the transaction is missing, and **D54**, where the complaint combines an overcharge with a missing refund.
+
+## Evaluation
+
+### Routing and citations · 100 synthetic disputes
+
+All three runs used the same SQL evidence. The saved Groq benchmark used keyword retrieval with SQL reranking. The expanded hybrid experiment below was evaluated separately.
+
+| Configuration | Correct routes | Correct citations / citations issued | Required referrals caught |
+| --- | ---: | ---: | ---: |
+| No retrieval | 39/100 | 0/8 | 13/59 |
+| Retrieval-augmented generation (RAG) | 88/100 | 54/77 | 51/59 |
+| RAG + reviewer + evidence checks | 88/100 | 49/53 | 56/59 |
+
+Retrieval improved routing accuracy by **49 percentage points**. Review raised citation precision from **70.1% to 92.5%** while reducing citation recall from 54/66 to 49/66. Routing accuracy stayed at 88%. [Inspect the case-level decisions](lab/hosted-decisions.csv).
+
+### Retrieval · 500 synthetic disputes and 100 public complaints
+
+| Search method | Synthetic passage recall@3 | Public policy-family hit rate@3 |
+| --- | ---: | ---: |
+| Keyword + SQL | 465/672 | 77/100 |
+| Embeddings | 595/672 | **91/100** |
+| Hybrid | 651/672 | 87/100 |
+| Hybrid + reranking | **670/672** | 88/100 |
+
+The synthetic set includes the original 100 cases and 400 template-based variations. Some cases have multiple relevant passages. The [public CFPB sample](phase3/README.md) contains 89 unrecognized purchases and 11 overcharges without linked payment records. Its score counts complaints with at least one relevant policy family among the first three results. It cannot measure real-world routing accuracy.
+
+The rules were refined on these examples. Treat the results as development benchmarks. [Metrics](phase3/metrics.json) · [Scoring and limitations](docs/evaluation.md)
+
+## Run locally
+
+Use Python 3.11 or newer. The React build is included. The default workflow requires no model service or API key.
 
 ```sh
 python3 -m venv .venv
@@ -14,22 +63,9 @@ python3 -m venv .venv
 .venv/bin/python server.py
 ```
 
-Open [the local inbox](http://127.0.0.1:8765) and create a reviewer password. Start with D04 for a duplicate charge, D54 for multiple allegations or D18 for missing evidence. Use Activity → Export history to retain review decisions and model runs.
+Open [the local inbox](http://127.0.0.1:8765) and set your reviewer password. The hosted demo requires sign-in. To enable optional live inference, set `GROQ_API_KEY` privately as described in the [setup guide](app/README.md). Never commit credentials.
 
-## Results
-
-| Experiment | Result |
-| --- | --- |
-| 100 synthetic disputes · no retrieval | 39/100 correct routes |
-| Same disputes · Groq with retrieval | 88/100 correct routes |
-| Same disputes · Groq with retrieval and review | 88/100 correct routes, 49/53 correct citations |
-| Saved decisions replayed through extra checks | 91/100 correct routes, 59/59 required referrals |
-| 500 synthetic cases · offline reranked retrieval | 670/672 relevant passages in the top three |
-| 100 public complaints · embedding search | 91/100 correct policy families in the top three |
-
-The public sample lacks transaction evidence. Synthetic cases include repeated templates and development examples. These results do not estimate production accuracy.
-
-## Reproduce without API calls
+### Reproduce the saved results without API calls
 
 ```sh
 python3 benchmark.py
@@ -38,45 +74,4 @@ python3 evaluate.py
 python3 -m unittest
 ```
 
-These commands generate hosted-report.html, retrieval-report.html and report.html from the included data. Open the files locally to explore the individual cases.
-
-## Optional hosted benchmark
-
-For an extracted ZIP without an existing .env, copy .env.example to .env and set GROQ_API_KEY in that private file. An environment variable also works. The default model is openai/gpt-oss-120b. Use only mock inputs. Running agents.py uses hosted quota unless --local is supplied.
-
-```sh
-# One synthetic case, using three model calls
-python3 agents.py --case D04
-
-# Full experiment, 30 successful model calls at the default batch size
-python3 agents.py
-python3 benchmark.py
-
-# Rebuild metrics and the report from saved responses without inference
-python3 benchmark.py
-python3 -m unittest -v
-```
-
-The full run replaces lab/hosted.json after all batches complete. Use --limit 10 for a separate sample output. --batch 1 isolates cases at higher request volume. The default batch of ten shares a union of policy passages within a prompt, with a per-row allowlist enforced after generation. This can introduce cross-case effects. The benchmark is exploratory.
-
-For optional local runs, start Ollama with qwen3.5:9b available and use python3 agents.py --local followed by python3 benchmark.py --local. The earlier local trial predates an explicit output-format example added for Groq. Model and prompt both differ. Local response format failures made those results unreliable for model comparisons.
-
-## Workflow and evaluation
-
-- lab/cases.csv and lab/transactions.csv contain the 20 initial cases plus 80 new complaints, including paraphrases, unclear requests, simultaneous issues and missing facts. The synthetic labels in lab/labels.csv are read by the scorer only. The additional cases are hand-authored using the same rules. They are not an independently labeled validation cohort.
-- The orchestrator calls a parameterized, read-only SQLite tool once per case. All modes share its result. Tool accuracy checks the argument and selected result fields against labels, including absent rows. It does not test a model's choice of tool.
-- No RAG receives the claim and SQL only. RAG adds the top three or fewer lexical passages reranked with SQL conditions. The model selects a queue, citation and fact. Python renders the note using the verified transaction fields and the verbatim retrieved passage. A draft can contain a wrong recommendation.
-- Review reuses the RAG draft. A second call to the same model checks topic, evidence and uncertainty. A deterministic check also requires an allowed passage, matching SQL conditions, matching route and a fact present in the SQL output. Rejections become human referrals with the draft citation withheld. The reviewer can miss conflicting intents. No payment or account actions are taken.
-- Output parsing normalizes swapped fact and citation fields, omitted blank baseline citations and repeated baseline facts. Malformed or duplicate rows default to human. lab/hosted.json preserves the initial parse and raw matched lines. benchmark.py reparses those lines for the final report and metrics.
-- Passage recall pools all relevant passage IDs. Citation precision uses emitted IDs and recall uses cases requiring a unique citation. Unsupported claims counts cases with an incorrect or unretrieved citation or a fact absent from SQL. This narrow hallucination proxy cannot measure every reasoning error. Silence does not count as a fabricated claim. Human recall measures required escalations captured. Human precision measures how often escalations were required.
-- Latency is mean request time experienced by each batched case, including rate-limit waits, excluding other modes. Request ordering can skew this comparison. Review includes both calls. Token costs are shared equally within each batch. Estimated standard USD per million tokens are 0.15 input and 0.60 output for the selected hosted model, per [Groq](https://console.groq.com/docs/models). These figures are not a billing statement.
-
-## Public complaint check
-
-See lab/public.json for row references and results. The [CFPB database](https://www.consumerfinance.gov/data-research/consumer-complaints/) is the original source. The [historical third-party CSV](https://huggingface.co/datasets/Johnade/consumer_complaints_cfpb) provides narratives and sub-issues. The sample uses the first 20 matching rows within the first 4 MB at the pinned revision, comprising 17 unrecognized purchases and three overcharges. It is small and unrepresentative. The script removes numbers and email-like strings and uses up to 600 characters per complaint. Only row numbers and evaluation fields are saved. Narratives are excluded from the project and Groq prompts.
-
-Run python3 public_check.py to fetch the sample and repeat the check locally with Ollama. The two sub-issues map to access passages A1–A3 and amount passages B4–B5. Top-three family hit rate measures the presence of any mapped passage. No verified transaction linkage exists, so the only supported action is a human referral. No real-world routing accuracy is inferred.
-
-## Earlier deterministic prototype
-
-See offline.md and report.html for the separate 20-case reference implementation. Its tests and data remain available. Its no-RAG baseline has a mandatory citation gate, unlike the unreviewed LLM baseline here.
+Open the generated `hosted-report.html`, `retrieval-report.html` and `report.html` locally. See the [experiment guide](docs/evaluation.md) to run fresh inference or the [Render blueprint](render.yaml) to deploy.

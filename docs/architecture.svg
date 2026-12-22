@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="792" viewBox="0 0 1120 792" role="img" aria-labelledby="title desc">
+<title id="title">Relay payment dispute architecture</title>
+<desc id="desc">The React inbox calls FastAPI. SQL evidence and policy passages feed hybrid retrieval. Evidence checks compare optional Groq proposals with the offline recommendation. A human decides the route. PostgreSQL stores the history on Render.</desc>
+<rect width="1120" height="792" rx="20" fill="#f4f7fb"/>
+<path fill="#13213b" d="M20 0H1100Q1120 0 1120 20V100H0V20Q0 0 20 0"/>
+<path fill="#94f5d5" d="M34 50 51 26h18L52 50l17 24H51z"/><path fill="#99a4ff" d="M58 50 75 26h14L72 50l17 24H75z"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="110" y="61" font-size="36" font-weight="700" fill="white" text-anchor="start">Relay</text>
+<text x="236" y="60" font-size="25" font-weight="400" fill="#d1dbef" text-anchor="start">Payment dispute architecture</text>
+<text x="1080" y="58" font-size="17" font-weight="600" fill="#a4f1db" text-anchor="end">React  /  FastAPI  /  Render</text>
+<rect x="34" y="134" width="300" height="140" rx="15" fill="white" stroke="#d3deeb" stroke-width="1.5"/>
+<text x="55" y="164" font-size="15" font-weight="700" fill="#425574" text-anchor="start">01   /   REACT</text>
+<text x="55" y="197" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">Dispute inbox</text>
+<text x="55" y="228" font-size="17" font-weight="400" fill="#425574" text-anchor="start">Select a synthetic claim</text>
+<text x="55" y="252" font-size="17" font-weight="400" fill="#425574" text-anchor="start">and inspect the payment.</text>
+<rect x="396" y="134" width="328" height="140" rx="15" fill="white" stroke="#d3deeb" stroke-width="1.5"/>
+<text x="417" y="164" font-size="15" font-weight="700" fill="#425574" text-anchor="start">02   /   PYTHON</text>
+<text x="417" y="197" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">FastAPI</text>
+<text x="417" y="228" font-size="17" font-weight="400" fill="#425574" text-anchor="start">Authenticate the reviewer</text>
+<text x="417" y="252" font-size="17" font-weight="400" fill="#425574" text-anchor="start">and load the case evidence.</text>
+<rect x="786" y="134" width="300" height="140" rx="15" fill="white" stroke="#d3deeb" stroke-width="1.5"/>
+<text x="807" y="164" font-size="15" font-weight="700" fill="#425574" text-anchor="start">STORAGE</text>
+<text x="807" y="197" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">Review history</text>
+<text x="807" y="228" font-size="17" font-weight="400" fill="#425574" text-anchor="start">PostgreSQL on Render</text>
+<text x="807" y="252" font-size="17" font-weight="400" fill="#425574" text-anchor="start">SQLite for local reviews</text>
+<path d="M334 204H386" stroke="#7385a2" stroke-width="2.7" fill="none" /><path d="M0 0l-11 -6v12z" fill="#7385a2" transform="translate(393 204) rotate(0)"/>
+<path d="M724 204H776" stroke="#7385a2" stroke-width="2.7" fill="none" /><path d="M0 0l-11 -6v12z" fill="#7385a2" transform="translate(783 204) rotate(0)"/>
+<path d="M560 274V349" stroke="#7385a2" stroke-width="2.7" fill="none" /><path d="M0 0l-11 -6v12z" fill="#7385a2" transform="translate(560 355) rotate(90)"/>
+<text x="575" y="321" font-size="16" font-weight="400" fill="#425574" text-anchor="start">Claim + transaction ID</text>
+<rect x="34" y="304" width="300" height="125" rx="15" fill="white" stroke="#d3deeb" stroke-width="1.5"/>
+<text x="55" y="334" font-size="15" font-weight="700" fill="#425574" text-anchor="start">READ-ONLY SQL</text>
+<text x="55" y="367" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">SQLite lookup</text>
+<text x="55" y="398" font-size="17" font-weight="400" fill="#425574" text-anchor="start">Payment + matching debit</text>
+<rect x="34" y="449" width="300" height="125" rx="15" fill="white" stroke="#d3deeb" stroke-width="1.5"/>
+<text x="55" y="479" font-size="15" font-weight="700" fill="#425574" text-anchor="start">MOCK POLICIES</text>
+<text x="55" y="512" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">3 documents</text>
+<text x="55" y="543" font-size="17" font-weight="400" fill="#425574" text-anchor="start">13 citable passages</text>
+<rect x="396" y="358" width="328" height="174" rx="15" fill="#e6f7f3" stroke="#99d6c9" stroke-width="1.5"/>
+<text x="417" y="388" font-size="15" font-weight="700" fill="#007666" text-anchor="start">03   /   RETRIEVAL</text>
+<text x="417" y="421" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">Hybrid search</text>
+<text x="417" y="452" font-size="17" font-weight="400" fill="#425574" text-anchor="start">Combine keywords and cached</text>
+<text x="417" y="476" font-size="17" font-weight="400" fill="#425574" text-anchor="start">Nomic similarities. Rerank</text>
+<text x="417" y="500" font-size="17" font-weight="400" fill="#425574" text-anchor="start">with SQL facts. Keep 3 hits.</text>
+<path d="M334 392H386" stroke="#7385a2" stroke-width="2.7" fill="none" /><path d="M0 0l-11 -6v12z" fill="#7385a2" transform="translate(393 392) rotate(0)"/>
+<path d="M334 495H386" stroke="#7385a2" stroke-width="2.7" fill="none" /><path d="M0 0l-11 -6v12z" fill="#7385a2" transform="translate(393 495) rotate(0)"/>
+<rect x="786" y="358" width="300" height="174" rx="15" fill="#eeecff" stroke="#c8c1fa" stroke-width="1.5"/>
+<text x="807" y="388" font-size="15" font-weight="700" fill="#5443b4" text-anchor="start">OPTIONAL   /   GROQ</text>
+<text x="807" y="421" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">Two model calls</text>
+<text x="807" y="452" font-size="17" font-weight="400" fill="#425574" text-anchor="start">1. Propose a route and cite</text>
+<text x="807" y="476" font-size="17" font-weight="400" fill="#425574" text-anchor="start">    a retrieved passage.</text>
+<text x="807" y="500" font-size="17" font-weight="400" fill="#425574" text-anchor="start">2. Review the draft.</text>
+<path d="M724 442H776" stroke="#5443b4" stroke-width="2.7" fill="none" stroke-dasharray="7 6"/><path d="M0 0l-11 -6v12z" fill="#5443b4" transform="translate(783 442) rotate(0)"/>
+<path d="M560 532V596" stroke="#007666" stroke-width="2.7" fill="none" /><path d="M0 0l-11 -6v12z" fill="#007666" transform="translate(560 604) rotate(90)"/>
+<text x="576" y="575" font-size="16" font-weight="600" fill="#007666" text-anchor="start">Offline route</text>
+<rect x="396" y="607" width="328" height="146" rx="15" fill="#e6f7f3" stroke="#99d6c9" stroke-width="1.5"/>
+<text x="417" y="637" font-size="15" font-weight="700" fill="#007666" text-anchor="start">04   /   VALIDATION</text>
+<text x="417" y="670" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">Evidence checks</text>
+<text x="417" y="701" font-size="17" font-weight="400" fill="#425574" text-anchor="start">Check facts and citations.</text>
+<text x="417" y="725" font-size="17" font-weight="400" fill="#425574" text-anchor="start">Refer uncertain cases.</text>
+<path d="M936 532V665Q936 680 921 680H734" stroke="#5443b4" stroke-width="2.7" fill="none" stroke-dasharray="7 6"/><path d="M0 0l-11 -6v12z" fill="#5443b4" transform="translate(727 680) rotate(180)"/>
+<text x="916" y="590" font-size="16" font-weight="600" fill="#5443b4" text-anchor="end">Draft + verdict</text>
+<rect x="34" y="607" width="300" height="146" rx="15" fill="white" stroke="#d3deeb" stroke-width="1.5"/>
+<text x="55" y="637" font-size="15" font-weight="700" fill="#425574" text-anchor="start">05   /   REVIEWER</text>
+<text x="55" y="670" font-size="23" font-weight="700" fill="#13213b" text-anchor="start">Human decision</text>
+<text x="55" y="701" font-size="17" font-weight="400" fill="#425574" text-anchor="start">Approve, reject or reopen.</text>
+<text x="55" y="725" font-size="17" font-weight="400" fill="#425574" text-anchor="start">No funds move.</text>
+<path d="M396 680H344" stroke="#007666" stroke-width="2.7" fill="none" /><path d="M0 0l-11 -6v12z" fill="#007666" transform="translate(337 680) rotate(180)"/>
+<text x="1085" y="750" font-size="16" font-weight="400" fill="#425574" text-anchor="end">Dashed path runs on request.</text>
+</g></svg>
